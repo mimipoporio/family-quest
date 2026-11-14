@@ -785,6 +785,29 @@ nav.tabs .dot{top:2px;left:calc(50% + 8px)}
 .evc .tg{position:absolute;top:6px;left:6px;font-size:.68rem;background:var(--pink);color:#fff;border-radius:999px;padding:1px 7px}
 .spfx .sp-ground{animation:none}
 .spfx .sp-crack{display:none}
+.kindseg{display:flex;gap:6px;margin-bottom:12px}
+.kindseg button{flex:1;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 6px;font-size:.88rem;color:var(--sub)}
+.kindseg button.on{border-color:var(--pink);background:var(--pink-soft);color:var(--ink);font-weight:700}
+.chip.personal{background:#EAF2FF;color:#2B5AA8}
+.chip.claim{background:#FFF3CF;color:#7A5A00}
+.guild{background:linear-gradient(160deg,#FFF6E6,#FFEFD2);border:2px solid #E8C98A;border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:0 5px 0 #E3C07A}
+:root[data-theme="dark"] .guild{background:#3A2E1E;border-color:#6B5430;box-shadow:0 5px 0 #4A3A22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .guild{background:#3A2E1E;border-color:#6B5430;box-shadow:0 5px 0 #4A3A22}}
+.guild .gh{display:flex;align-items:center;justify-content:space-between;font-family:var(--head);font-size:1.05rem;margin-bottom:6px}
+.guild .gh small{font-family:var(--body);font-size:.75rem;color:var(--sub)}
+.guild .gi{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed #E3C07A;font-size:.9rem}
+.guild .gi:first-of-type{border-top:none}
+.guild .gi b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.guild .gi small{color:var(--sub);white-space:nowrap}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pvi{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--field);border:2px solid var(--line)}
+.pvi img{width:100%;height:100%;object-fit:cover}
+.pvx{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
+.qphotos{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.qphotos .qphoto{width:92px;height:92px;margin:0}
+.qphotos .qphoto img{width:100%;height:100%;object-fit:cover}
+.chip.forced{background:#FFE4E4;color:#C0392B;font-weight:700}
+.card.q.forced{border-color:#FF9A9A}
 .rknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 10px;font-family:var(--head)}
 .wkt{width:100%;border-collapse:collapse;font-size:.85rem;min-width:280px}
 .wkt th,.wkt td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -1960,7 +1983,7 @@ let db=null, ref=null, assets=null, offline=false, state=null, loaded=false;
 /* ---------- Firebase (앱용 공유 DB) ----------
    방 코드(8자리)가 곧 가족의 열쇠예요. 모든 데이터는 rooms/<방코드>/ 아래에 저장돼요. */
 const FB_CONFIG={apiKey:"AIzaSyC7PcW2jG32Ebb78UDaEQ2IPyt9MDelAs8",authDomain:"family-quest-ad893.firebaseapp.com",projectId:"family-quest-ad893",storageBucket:"family-quest-ad893.firebasestorage.app",messagingSenderId:"649105509020",appId:"1:649105509020:web:4968ea04c5e6215f1c3b59"};
-const FB_VER="13.0.0"; const APP_VER="v94";
+const FB_VER="13.0.0"; const APP_VER="v99";
 let netFail=false; let fb=null, fs=null, roomCode=null, gate=false, gateBusy=false, backend="none";
 const roomNorm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const roomValid=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
@@ -2004,7 +2027,7 @@ function cloudinaryAssets(){ if(!CLOUDINARY.cloud||/여기에/.test(CLOUDINARY.c
     },
     delete:()=>Promise.resolve() }; }
 function blobURL(id){ return /^https:\/\//.test(id||"")?id:`/_blob/${id}`; }
-let pendingPhoto=null, dropPhoto=false;
+let pendingPhoto=null, dropPhoto=false, pendingPhotos=[]; const MAX_PHOTOS=3;
 let rkPeriod="week", rkCat="total", rkOff=0;
 let albumSort="grade"; let openCat="all", openSort="new"; let tab="home", questSeg="open", ckCat="all", setSeg="me", petSeg="char", bagSeg="tickets", albumOf=null;
 let viewerId=null, saveChain=Promise.resolve();
@@ -2170,7 +2193,7 @@ const CORE="app/state", SHARDS=["pets","ledger","qarch","oarch","stats"];
 const monthOf=ts=>dkey(ts||Date.now()).slice(0,7);
 function archivable(q,now){
   if(q.status==="done") return !(q.result&&q.result.seen===false&&now-(q.doneAt||0)<3*86400000);
-  if(q.status==="expired"){ if(q.ext&&(q.ext.status==="requested"||q.ext.status==="offered")) return false; if(q.repeatId&&q.daily&&q.result?.seen!==false) return true; return now-(q.expiredAt||0)>8*86400000; }
+  if(q.status==="expired"){ if(q.ext&&(q.ext.status==="requested"||q.ext.status==="offered")) return false; if((q.daily||q.forced||q.claim||q.creatorId===q.assigneeId)&&q.result?.seen!==false) return true; return now-(q.expiredAt||0)>8*86400000; }
   return false; }
 const orderDone=(o,now)=>(o.status==="confirmed"||o.status==="cancelled")&&now-(o.confirmedAt||o.deliveredAt||o.ts||0)>7*86400000;
 const CORE_MAX=230*1024, byteLen=v=>new Blob([JSON.stringify(v)]).size;
@@ -2219,29 +2242,51 @@ const noT=d=>{ if(!d||typeof d!=="object") return d; const {_t,...r}=d; return r
 const stamp=d=>({...d,_t:Date.now()});
 async function writeSplit(P,st){ let out=split(st); coreBytes=byteLen(out[CORE]);
   if(coreBytes>CORE_MAX){ out=split(slimCore(st)); coreBytes=byteLen(out[CORE]); if(coreBytes>250*1024) throw {code:"too_big"}; }
-  for(const [path,d] of Object.entries(out)) if(path!==CORE&&!same(noT(plain(P[path]??null)),d)){ const sd=stamp(d); await retry(()=>db.doc(path).set(sd)); parts[path]=sd; }
-  for(const path of Object.keys(P)) if(path!==CORE&&!(path in out)){ await retry(()=>db.doc(path).delete()); delete parts[path]; }
-  if(!same(noT(plain(P[CORE]??null)),out[CORE])){ const sd=stamp(out[CORE]); await retry(()=>ref.set(sd)); parts[CORE]=sd; } }
+  const sets=[], dels=[];
+  for(const [path,d] of Object.entries(out)) if(!same(noT(plain(P[path]??null)),d)) sets.push([path,stamp(d)]);
+  for(const path of Object.keys(P)) if(!(path in out)) dels.push(path);
+  if(!sets.length&&!dels.length) return;
+  if(backend==="fb"){
+    // 트랜잭션: 내가 읽은 뒤(_t) 누가 먼저 바꿨으면 'conflict'로 실패 → flush가 다시 읽어서 재적용해요. 서로 덮어쓰는 일이 없어요.
+    const paths=[...sets.map(x=>x[0]),...dels];
+    await fs.runTransaction(async tx=>{
+      const snaps=await Promise.all(paths.map(p=>tx.get(db.doc(p))));
+      snaps.forEach((sn,i)=>{ const cur=sn.exists?(sn.data()._t||0):0, mine=P[paths[i]]?(P[paths[i]]._t||0):0; if(cur!==mine) throw {code:"conflict",path:paths[i]}; });
+      sets.forEach(([p,d])=>tx.set(db.doc(p),d)); dels.forEach(p=>tx.delete(db.doc(p))); });
+  } else {
+    for(const [path,d] of sets) await retry(()=>db.doc(path).set(d));
+    for(const path of dels) await retry(()=>db.doc(path).delete());
+  }
+  sets.forEach(([p,d])=>{ parts[p]=d; }); dels.forEach(p=>{ delete parts[p]; }); }
 // 다시 읽은 문서가 실시간으로 받아 둔 것보다 오래됐으면(캐시 등) 더 새 쪽을 써요 — 밥 준 직후 수치가 되돌아가는 일 방지
-function newest(P){ const out={...P}; for(const [k,v] of Object.entries(parts)){ const a=out[k]; if(!a||((v&&v._t)||0)>((a&&a._t)||0)) out[k]=v; } return out; }
+function newest(P){ const out={...P}; for(const [k,v] of Object.entries(parts)){ const a=out[k]; if(!a){ delete parts[k]; continue; } if(((v&&v._t)||0)>((a&&a._t)||0)) out[k]=v; } return out; } // 서버에 없는 문서는 되살리지 않아요
+const LOCK_TTL=15000; let lockBeat=null;
 async function takeLock(){ const L=db.doc("app/lock");
-  for(let i=0;i<25;i++){ try{ if(backend==="fb"){ if(await lockAcquire(tabId,4000)) return; } else { const r=await L.acquire({holder:tabId,ttlMs:4000}); if(r.acquired) return; } }catch(e){ return; } await sleep(120+Math.random()*220); } }
-function freeLock(){ try{ if(backend==="fb") lockRelease(tabId); else db.doc("app/lock").acquire({holder:tabId,ttlMs:1000}).catch(()=>{}); }catch(e){} }
+  for(let i=0;i<30;i++){ try{ if(backend==="fb"){ if(await lockAcquire(tabId,LOCK_TTL)){ startLockBeat(); return; } } else { const r=await L.acquire({holder:tabId,ttlMs:4000}); if(r.acquired) return; } }catch(e){ await sleep(300); } await sleep(150+Math.random()*250); }
+  // 잠금을 못 얻어도 진행해요: 쓰기는 트랜잭션이 충돌을 잡아 주니 덮어쓰진 않아요
+}
+function startLockBeat(){ stopLockBeat(); lockBeat=setInterval(()=>{ lockAcquire(tabId,LOCK_TTL).catch(()=>{}); },Math.floor(LOCK_TTL/3)); }
+function stopLockBeat(){ if(lockBeat){ clearInterval(lockBeat); lockBeat=null; } }
+function freeLock(){ stopLockBeat(); try{ if(backend==="fb") lockRelease(tabId); else db.doc("app/lock").acquire({holder:tabId,ttlMs:1000}).catch(()=>{}); }catch(e){} }
 async function retry(fn){ try{ return await fn(); }catch(e){ if(e&&e.code==="unavailable"){ await sleep(400+Math.random()*600); return await fn(); } throw e; } }
 async function flush(){
   if(flushing||!ref) return; flushing=true; let spliced=true, batchN=0;
   try{
     while(pend.length){
       const batch=pend.slice(); spliced=false; batchN=batch.length; await takeLock();
-      const P=newest(await readAll());
-      let fresh=P[CORE]?join(P):null, lost=0;
-      for(const op of batch){
-        if(op.full){ fresh=structuredClone(op.full); continue; }
-        if(!fresh){ lost++; continue; }
-        try{ if(op.fn){ const t=structuredClone(fresh), b=structuredClone(fresh); replaying=true; try{ op.fn(t); } finally{ replaying=false; } logCoins(b,t,op.reason); if(!op.neg&&broke(fresh,t)) brokeN++; else fresh=t; }
-          else { const t=applyDiff(structuredClone(fresh),op.d); if(!t) lost++; else if(!op.neg&&broke(fresh,t)) brokeN++; else fresh=t; } }catch(e){ lost++; }
+      let fresh=null, lost=0, P=null;
+      for(let attempt=0;attempt<6;attempt++){ // 충돌하면 최신을 다시 읽어서 같은 작업을 다시 적용해요
+        P=newest(await readAll()); fresh=P[CORE]?join(P):null; lost=0; brokeN=0;
+        for(const op of batch){
+          if(op.full){ fresh=structuredClone(op.full); continue; }
+          if(!fresh){ lost++; continue; }
+          try{ if(op.fn){ const t=structuredClone(fresh), b=structuredClone(fresh); replaying=true; try{ op.fn(t); } finally{ replaying=false; } logCoins(b,t,op.reason); if(!op.neg&&broke(fresh,t)) brokeN++; else fresh=t; }
+            else { const t=applyDiff(structuredClone(fresh),op.d); if(!t) lost++; else if(!op.neg&&broke(fresh,t)) brokeN++; else fresh=t; } }catch(e){ lost++; }
+        }
+        if(!fresh) break;
+        try{ await writeSplit(P,fresh); break; } // 실제로 써진 뒤에야 대기 목록에서 지워요 (쓰기 실패 시 '다시 시도' 가능)
+        catch(e){ const conflict=e&&(e.code==="conflict"||e.code==="aborted"||e.code==="failed-precondition"); if(!conflict||attempt===5) throw e; await sleep(200+Math.random()*400+attempt*200); }
       }
-      if(fresh) await writeSplit(P,fresh); // 실제로 써진 뒤에야 대기 목록에서 지워요 (쓰기 실패 시 '다시 시도' 가능)
       pend.splice(0,batch.length); spliced=true;
       if(fresh){ server=fresh; lastServer=join(parts); const nx=rebase(); if(!same(nx,state)){ state=nx; fixViewer(); renderSoon(); } } // 방금 쓴 결과를 바로 기준으로 삼아요 (실시간 echo 지연으로 수치가 두 번 바뀌지 않게)
       freeLock(); if(saveFail){ saveFail=null; hideSaveBar(); toast("저장됐어요."); }
@@ -2486,27 +2531,30 @@ function questCard(q){
   let actions="", extra="";
   const mine=q.creatorId===viewerId;
   if(q.status==="open") actions=mine?`${isOwner(me())?`<button class="btn mint sm" data-act="accept" data-id="${q.id}">🙋 내가 할게요</button>`:""}<button class="btn ghost sm" data-act="qeOpen" data-id="${q.id}">✏️ 수정</button><button class="btn ghost sm" data-act="cancelQuest" data-id="${q.id}">등록 취소</button>`:`<button class="btn mint sm" data-act="accept" data-id="${q.id}">수락하기</button>`;
-  if(q.status==="in_progress"&&q.assigneeId===viewerId) actions=q.edit?"":`<button class="btn pink sm" data-act="submit" data-id="${q.id}">완료 제출</button><button class="btn ghost sm" data-act="giveup" data-id="${q.id}">포기</button>`;
+  if(q.status==="in_progress"&&q.assigneeId===viewerId) actions=q.edit?"":`<button class="btn pink sm" data-act="submit" data-id="${q.id}">완료 제출</button>${q.forced?"":`<button class="btn ghost sm" data-act="giveup" data-id="${q.id}">포기</button>`}`;
   if(isOwner(me())&&!mine&&q.status!=="done"&&(isMaster(me())||!isMaster(member(q.creatorId)))) actions+=`<button class="btn ghost sm" data-act="qRemove" data-id="${q.id}">🗑 내리기</button>`;
   if(q.status==="in_progress"&&mine&&!q.edit&&q.assigneeId!==viewerId) actions+=`<button class="btn ghost sm" data-act="qeOpen" data-id="${q.id}">✏️ 수정 요청</button>`;
-  if(q.status==="review"&&mine) actions=`<button class="btn mint sm" data-act="approve" data-id="${q.id}">승인하고 보상 주기</button><button class="btn ghost sm" data-act="reject" data-id="${q.id}">반려</button>`;
+  if(q.status==="review"&&(mine||(q.claim&&isOwner(me())))) actions=q.claim?`<button class="btn mint sm" data-act="claimApprove" data-id="${q.id}">💰 보상 정하고 승인</button><button class="btn ghost sm" data-act="reject" data-id="${q.id}">반려</button>`:`<button class="btn mint sm" data-act="approve" data-id="${q.id}">승인하고 보상 주기</button><button class="btn ghost sm" data-act="reject" data-id="${q.id}">반려</button>`;
   if(q.rejectNote&&q.status==="in_progress") extra+=`<div class="note bad">반려 사유: ${esc(q.rejectNote)}</div>`;
   if(q.submitNote&&(q.status==="review"||q.status==="done")) extra+=`<div class="note">제출 메모: ${esc(q.submitNote)}</div>`;
-  if(isBlob(q.submitPhoto)&&(q.status==="review"||q.status==="done"||q.rejectNote)) extra+=`<button class="qphoto" data-act="viewPhoto" data-id="${q.submitPhoto}" aria-label="완료 사진 크게 보기"><img src="${blobURL(q.submitPhoto)}" alt="완료 사진" loading="lazy" onerror="this.parentNode.remove()"></button>`;
+  { const PH=qPhotos(q); if(PH.length&&(q.status==="review"||q.status==="done"||q.rejectNote)) extra+=`<div class="qphotos">${PH.map((id,i)=>`<button class="qphoto" data-act="viewPhoto" data-id="${id}" aria-label="완료 사진 ${i+1} 크게 보기"><img src="${blobURL(id)}" alt="완료 사진 ${i+1}" loading="lazy" onerror="this.parentNode.remove()"></button>`).join("")}</div>`; }
   if(failOf(q)>0&&(q.status==="open"||q.status==="in_progress")) extra+=`<div class="rewards"><span class="chip pen">⚠️ 안 하면 코인 -${failOf(q)}</span>${q.status==="in_progress"&&giveupBase(q)?`<span class="chip">${nearFail(q)?`지금 포기하면 -${giveupBase(q)}`:`마감 3시간 전부터 포기하면 -${giveupBase(q)}`}</span>`:""}</div>`;
   if(nearFail(q)&&q.assigneeId===viewerId) extra+=`<div class="note bad">⏰ 마감까지 ${Math.max(1,Math.ceil((q.due-Date.now())/60000))<60?Math.max(1,Math.ceil((q.due-Date.now())/60000))+"분":Math.ceil((q.due-Date.now())/3600000)+"시간"} 남았어요! 안 하면 실패${failOf(q)?`하고 코인 -${failOf(q)}`:"해요"}.</div>`;
   if(ownerDoing(q)) extra+=`<div class="note ownwarn">👑 ${esc(nameOf(q.assigneeId))} 님(방장)이 하는 중이에요. ${q.rewardCoins>0?`방장이 끝내면 멤버 모두 코인 -${q.rewardCoins}씩!`:"먼저 끝내면 내가 보상을 받아요."}</div>`;
-  if(ownerDoing(q)&&me()?.role==="member") actions+=`<button class="btn pink sm" data-act="steal" data-id="${q.id}">🏃 내가 먼저 해서 제출</button>`;
+  if(stealable(q)) actions+=`<button class="btn pink sm" data-act="steal" data-id="${q.id}">🏃 내가 먼저 해서 제출</button>`;
   let meta=`${esc(nameOf(q.creatorId))} 님이 등록`;
   if(q.assigneeId) meta+=` · ${q.status==="done"?"완료":"수행"}: ${esc(nameOf(q.assigneeId))}`;
   const cls=q.status==="review"?"review":(q.rejectNote&&q.status==="in_progress"?"rejected":"");
-  const st={open:"모집 중",in_progress:"진행 중",review:"심사 중",done:"완료",expired:"기한 지남"}[q.status];
+  const st={open:"모집 중",in_progress:"진행 중",review:"심사 중",done:"완료",expired:q.claim?"반려됨":"기한 지남"}[q.status];
   if(q.overdue&&q.status!=="done"&&q.status!=="expired") extra=`<div class="rewards"><span class="chip late">⏰ 연체 중 · 아직 아무도 안 했어요</span>${q.repeatId?'<span class="chip rep">🔁 매주</span>':""}</div>`+extra;
   else if(q.due&&q.status!=="done"&&q.status!=="expired"){ const left=q.due-Date.now(); extra=`<div class="rewards"><span class="chip due ${left<3*3600000?"hot":""}">⏰ ${dueText(q)}</span>${q.repeatId?'<span class="chip rep">🔁 반복</span>':""}${q.late?`<span class="chip late" title="원래 마감 ${fmtTime(q.late)}">🕰 늦게 올라옴</span>`:""}</div>`+extra; }
-  const stamp=q.status==="expired"?'<span class="stamp bad">기한 지남</span>':q.status==="review"?'<span class="stamp">심사중</span>':q.status==="done"?`<span class="stamp ok">${q.selfClear?"셀프 클리어":"완료"}</span>`:(q.rejectNote&&q.status==="in_progress")?'<span class="stamp bad">반려</span>':"";
+  const stamp=q.status==="expired"?`<span class="stamp bad">${q.claim?"반려":"기한 지남"}</span>`:q.status==="review"?'<span class="stamp">심사중</span>':q.status==="done"?`<span class="stamp ok">${q.selfClear?"셀프 클리어":"완료"}</span>`:(q.rejectNote&&q.status==="in_progress")?'<span class="stamp bad">반려</span>':"";
   if(q.ext?.status==="accepted"&&q.status!=="expired") extra=`<div class="rewards"><span class="chip ext">⏳ 연장됨 · 보상 조정</span></div>`+extra;
   extra+=extBlock(q)+editBlock(q);
-  return `<article class="card q ${cls}" data-qid="${q.id}">${stamp}<div class="qt">${esc(q.title)}</div><div class="meta">${st} · ${meta}</div>
+  if(q.claim) extra=`<div class="rewards"><span class="chip claim">💰 코인 요청 · ${esc(nameOf(q.assigneeId))}</span>${q.status==="review"?'<span class="chip">보상은 방장이 정해요</span>':""}</div>`+extra;
+  else if(q.kind==="personal") extra=`<div class="rewards"><span class="chip personal">📜 개인 의뢰 · ${esc(nameOf(q.creatorId))}</span></div>`+extra;
+  if(q.forced&&q.status!=="done") extra=`<div class="rewards"><span class="chip forced">🚨 강제 퀘스트 · ${esc(nameOf(q.assigneeId))}</span>${[q.failCoins?`코인 -${q.failCoins}`:"",q.failXp?`경험치 -${q.failXp}`:"",q.failPet?`캐릭터 -${q.failPet}`:""].filter(Boolean).map(t=>`<span class="chip pen">⚠️ ${t}</span>`).join("")}</div>`+extra;
+  return `<article class="card q ${cls} ${q.forced?"forced":""}" data-qid="${q.id}">${stamp}<div class="qt">${esc(q.title)}</div><div class="meta">${st} · ${meta}</div>
   ${q.desc?`<div class="desc">${esc(q.desc)}</div>`:""}${rewardChips(q)}${extra}${actions?`<div class="actions">${actions}</div>`:""}</article>`;
 }
 const qlist=(a,e)=>a.length?a.map(questCard).join(""):`<div class="empty">${e}</div>`;
@@ -2570,9 +2618,10 @@ function homeHTML(){
   const doing=Q.filter(q=>q.assigneeId===viewerId&&q.status==="in_progress");
   const waiting=Q.filter(q=>q.assigneeId===viewerId&&q.status==="review");
   const judge=Q.filter(q=>q.creatorId===viewerId&&(q.status==="review"||(q.status==="expired"&&q.ext?.status==="requested")));
-  const late=Q.filter(q=>q.assigneeId===viewerId&&q.status==="expired"&&(!q.ext||q.ext.status==="requested"||q.ext.status==="offered")&&Date.now()-(q.expiredAt||0)<7*86400000);
+  const late=myProgress().late;
   const ownJobs=m.role==="member"?Q.filter(q=>ownerDoing(q)):[];
-  let alerts=ownJobs.map(q=>`<button class="alert ownalert" data-act="goQuestOpen" data-id="${q.id}">👑 <span><b>방장이 ‘${esc(q.title)}’ 퀘스트를 수행 중이에요!</b><br>먼저 처리하고 보고하세요. ${q.rewardCoins>0?`방장이 끝내면 멤버 모두 코인 -${q.rewardCoins}`:"먼저 끝내면 내가 보상을 받아요"} · 다 했으면 눌러서 제출</span></button>`).join("")+needyPets().map(({p,n})=>`<button class="alert petalert lv${n.lv}" data-act="goPet" data-id="${p.id}"><span class="pa-pic">${petPicHTML(p)}</span><span><b>${needLine(p,n)}</b><br>눌러서 바로 밥 주러 가요.</span></button>`).join("");
+  const forcedMine=Q.filter(q=>q.forced&&q.status==="in_progress"&&q.assigneeId===viewerId);
+  let alerts=forcedMine.map(q=>`<button class="alert failalert" data-act="goQuests" data-k="progress">🚨 <span><b>강제 퀘스트: ‘${esc(q.title)}’</b><br>${q.due?`${dueText(q)} · `:""}${[q.failCoins?`코인 -${q.failCoins}`:"",q.failXp?`경험치 -${q.failXp}`:"",q.failPet?`캐릭터 상태 -${q.failPet}`:""].filter(Boolean).join(", ")||"꼭 해 주세요"}</span></button>`).join("")+ownJobs.map(q=>`<button class="alert ownalert" data-act="goQuestOpen" data-id="${q.id}">👑 <span><b>방장이 ‘${esc(q.title)}’ 퀘스트를 수행 중이에요!</b><br>먼저 처리하고 보고하세요. ${q.rewardCoins>0?`방장이 끝내면 멤버 모두 코인 -${q.rewardCoins}`:"먼저 끝내면 내가 보상을 받아요"} · 다 했으면 눌러서 제출</span></button>`).join("")+needyPets().map(({p,n})=>`<button class="alert petalert lv${n.lv}" data-act="goPet" data-id="${p.id}"><span class="pa-pic">${petPicHTML(p)}</span><span><b>${needLine(p,n)}</b><br>눌러서 바로 밥 주러 가요.</span></button>`).join("");
   alerts=Q.filter(q=>q.assigneeId===viewerId&&nearFail(q)).map(q=>`<button class="alert failalert" data-act="goQuestId" data-id="${q.id}">⏰ <span><b>‘${esc(q.title)}’ 곧 실패해요!</b><br>마감 ${fmtDue(q.due)}${failOf(q)?` · 안 하면 코인 -${failOf(q)}`:""}${giveupPen(q)?` · 못 하면 지금 포기 -${giveupPen(q)}`:""}</span></button>`).join("")+alerts;
   if(owner&&pendingForOwner()) alerts+=`<button class="alert" data-act="goOrders">🔔 <span><b>구매 요청 ${pendingForOwner()}건</b><br>물건을 주고 ‘지급 완료’를 눌러 주세요.</span></button>`;
   const eReq=Q.filter(q=>q.assigneeId===viewerId&&q.status==="in_progress"&&q.edit).length;
@@ -2584,14 +2633,16 @@ function homeHTML(){
   const ns=state.notices.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
   const noticeHTML=`<h2>공지 ${owner?'<button class="h2btn" data-act="noticeNew">＋ 공지 쓰기</button>':""}</h2>
     ${ns.length?ns.slice(0,3).map(n=>noticeCard(n,m)).join("")+(ns.length>3?`<button class="morebtn" data-act="noticeAll">공지 ${ns.length}개 모두 보기</button>`:""):`<div class="empty">${owner?"가족에게 알릴 소식을 올려 보세요.":"아직 공지가 없어요."}</div>`}`;
-  return profileHTML(m)+attendCard(m)+alerts+noticeHTML+checkHTML();
+  const guild=(()=>{ const L=Q.filter(q=>q.status==="open"&&q.kind==="personal").sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)); if(!L.length) return "";
+    return `<div class="guild"><div class="gh"><span>📜 길드 게시판</span><small>개인 의뢰 ${L.length}건</small></div>${L.slice(0,3).map(q=>`<div class="gi"><b>${esc(q.title)}</b><small>${esc(nameOf(q.creatorId))} · ${q.rewardCoins?`● ${q.rewardCoins}`:""}${q.rewardXp?` ✦ ${q.rewardXp}`:""}${q.due?` · ${dueText(q)}`:""}</small></div>`).join("")}<div class="actions" style="margin-top:8px"><button class="btn sm" data-act="goGuild">게시판 보기</button><button class="btn ghost sm" data-act="newQuestKind" data-k="personal">의뢰 올리기</button></div></div>`; })();
+  return profileHTML(m)+attendCard(m)+alerts+guild+noticeHTML+checkHTML();
 }
 function myProgress(){ const Q=state.quests; return {
   doing:Q.filter(q=>q.assigneeId===viewerId&&q.status==="in_progress"),
   waiting:Q.filter(q=>q.assigneeId===viewerId&&q.status==="review"),
-  late:Q.filter(q=>q.assigneeId===viewerId&&q.status==="expired"&&(!q.ext||q.ext.status==="requested"||q.ext.status==="offered")&&Date.now()-(q.expiredAt||0)<7*86400000&&!(isDailyQ(q)&&q.result?.seen!==false)) }; } // 연장이 안 되는 매일 반복은 결과를 본 뒤 바로 기록으로
+  late:Q.filter(q=>q.assigneeId===viewerId&&q.status==="expired"&&(!q.ext||q.ext.status==="requested"||q.ext.status==="offered")&&Date.now()-(q.expiredAt||0)<7*86400000&&!(noExt(q)&&q.result?.seen!==false)) }; } // 연장이 안 되는 매일 반복은 결과를 본 뒤 바로 기록으로
 const progressN=()=>{ const p=myProgress(); return p.doing.length+p.waiting.length+p.late.length; };
-function reviewList(){ const Q=state.quests; return Q.filter(q=>q.creatorId===viewerId&&(q.status==="review"||(q.status==="expired"&&q.ext?.status==="requested"))); }
+function reviewList(){ const Q=state.quests, ow=isOwner(me()); return Q.filter(q=>(q.creatorId===viewerId||(q.claim&&ow))&&(q.status==="review"||(q.status==="expired"&&q.ext?.status==="requested"))); }
 function segHTML(){ const pn=progressN(), rn=reviewList().length; return [["progress",`내 진행${pn?`<span class="dot">${pn}</span>`:""}`],["open","모집 중"],...(isOwner(me())?[["board","현황"]]:[]),["review",`심사${rn?`<span class="dot">${rn}</span>`:""}`],["mine","내가 올린"],["done","기록"]].map(([k,l])=>`<button class="${questSeg===k?"on":""}" data-act="qseg" data-k="${k}">${l}</button>`).join(""); }
 function boardHTML(){ const Q=state.quests, now=Date.now();
   const rows=state.members.map(m=>{ const doing=Q.filter(q=>q.assigneeId===m.id&&q.status==="in_progress"), rev=Q.filter(q=>q.assigneeId===m.id&&q.status==="review");
@@ -2609,8 +2660,8 @@ function questsHTML(){
       `<h2 style="margin-top:4px">진행 중 <span class="count">${p.doing.length}</span></h2>${qlist(p.doing,"‘모집 중’에서 수락한 퀘스트가 여기에 와요.")}`+
       `<h2>심사 받는 중 <span class="count">${p.waiting.length}</span></h2>${qlist(p.waiting,"완료 제출한 퀘스트가 여기서 심사를 기다려요.")}`; }
   let openBar="";
-  if(questSeg==="open"){ const all=Q.filter(q=>q.status==="open"), catOf=q=>q.overdue||q.reopened?"again":q.repeatId?"repeat":"once";
-    const cats=[["all","전체"],["repeat","반복"],["once","일회성"],["again","다시 올라온"]];
+  if(questSeg==="open"){ const all=Q.filter(q=>q.status==="open"), catOf=q=>q.kind==="personal"?"personal":q.overdue||q.reopened?"again":q.repeatId?"repeat":"once";
+    const cats=[["all","전체"],["repeat","반복"],["once","일회성"],["personal","📜 의뢰"],["again","다시 올라온"]];
     if(!cats.some(c=>c[0]===openCat)) openCat="all";
     a=openCat==="all"?all:all.filter(q=>catOf(q)===openCat);
     const val=q=>effCoins(q,viewerId)*10+effXp(q,viewerId);
@@ -2623,8 +2674,8 @@ function questsHTML(){
   else a=Q.filter(q=>q.status==="done"||q.status==="expired").slice(-30).reverse();
   const seg=segHTML();
   const e={open:"모집 중인 퀘스트가 없어요. ＋ 버튼으로 올려 보세요.",review:"심사할 퀘스트가 없어요. 가족이 완료를 제출하면 여기에 와요.",mine:"직접 올린 퀘스트가 아직 없어요. (심사 대기 중인 것은 ‘심사’에 있어요)",done:"완료된 퀘스트가 여기에 쌓여요."}[questSeg];
-  const od=questSeg==="open"&&me()?.role==="member"?Q.filter(q=>ownerDoing(q)):[];
-  return `<div class="seg">${seg}</div>${od.length?`<h2 style="margin-top:8px">👑 방장이 하는 중 <span class="count">${od.length}</span></h2><p class="hint" style="margin-top:-4px">코인 보상이 있는 퀘스트는 방장이 끝내면 멤버 모두 코인이 빠져요. 내가 먼저 끝냈다면 ‘내가 먼저 해서 제출’로 보고하세요!</p>${od.map(questCard).join("")}<h2>모집 중</h2>`:""}${openBar}${qlist(a,openCat!=="all"&&questSeg==="open"?"이 분류에는 모집 중인 퀘스트가 없어요.":e)}`;
+  const od=questSeg==="open"?Q.filter(stealable).sort((a,b)=>(ownerDoing(b)?1:0)-(ownerDoing(a)?1:0)):[];
+  return `<div class="seg">${seg}</div>${od.length?`<h2 style="margin-top:8px">🏃 다른 사람이 하는 중 <span class="count">${od.length}</span></h2><p class="hint" style="margin-top:-4px">내가 먼저 끝냈다면 사진과 함께 ‘내가 먼저 해서 제출’로 보고하세요. 승인되면 보상은 내 것이에요.${od.some(ownerDoing)?" 👑 방장이 하는 퀘스트는 방장이 끝내면 멤버 모두 코인이 빠져요!":""}</p>${od.map(questCard).join("")}<h2>모집 중</h2>`:""}${openBar}${qlist(a,openCat!=="all"&&questSeg==="open"?"이 분류에는 모집 중인 퀘스트가 없어요.":e)}`;
 }
 
 /* ---------- shop ---------- */
@@ -3196,6 +3247,8 @@ function extBlock(q){
   if(q.status!=="expired"||!q.assigneeId) return "";
   const E=q.ext, mineA=q.assigneeId===viewerId, mineC=q.creatorId===viewerId;
   if(!E&&isDailyQ(q)) return mineA?`<div class="extbox"><div>⏰ 기한이 지났어요. 매일 반복 퀘스트는 연장할 수 없어요. 내일 새로 올라오면 다시 도전해 주세요.</div></div>`:"";
+  if(!E&&q.forced) return mineA?`<div class="extbox"><div>🚨 강제 퀘스트는 연장할 수 없어요. 기한이 지나 벌칙이 적용됐어요.</div></div>`:"";
+  if(!E&&q.creatorId===q.assigneeId) return mineA?`<div class="extbox"><div>⏰ 기한이 지났어요. 내가 올린 퀘스트는 연장 신청이 없어요. 필요하면 새로 올려 주세요.</div></div>`:"";
   if(!E){ const leftMs=extWinMs()-(Date.now()-(q.expiredAt||0)), leftH=Math.max(0,Math.ceil(leftMs/3600000)); return mineA?`<div class="extbox"><div>⏰ 기한이 지났어요. ${esc(nameOf(q.creatorId))} 님에게 기한을 늘려 달라고 부탁할 수 있어요. <b>${leftH}시간</b> 안에 신청하지 않으면 다시 모집 중으로 올라가요.</div><div class="actions"><button class="btn pink sm" data-act="extReq" data-id="${q.id}">⏳ 연장 신청</button></div></div>`:""; }
   if(E.status==="requested") return mineC?`<div class="extbox ask"><b>⏳ ${esc(nameOf(q.assigneeId))} 님의 연장 신청</b><div>원하는 새 기한: ${fmtDue(E.want)}</div>${E.msg?`<div class="extmsg">“${esc(E.msg)}”</div>`:""}
       <div class="actions"><button class="btn pink sm" data-act="extReview" data-id="${q.id}">검토하기</button><button class="btn ghost sm" data-act="extReject" data-id="${q.id}">거절</button></div></div>`
@@ -4202,9 +4255,12 @@ function chapterSheet(cid,chId){
 const isDailyQ=(q,s)=>!!q.repeatId&&(q.daily||((s||state).repeats||[]).find(r=>r.id===q.repeatId)?.freq==="daily");
 const failOf=(q,s)=>{ if(q.failCoins!=null) return q.failCoins|0; const r=q.repeatId&&((s||state).repeats||[]).find(x=>x.id===q.repeatId); return r?(r.failCoins|0):0; };
 // 기한 넘긴 사람 처리 (앱에서 처리했든, 자동 생성 서버가 먼저 '기한 지남'으로 바꿨든 한 번만)
-function applyFail(s,q){ if(q.failDone||!q.assigneeId) return; q.failDone=true; q.failedBy=[...new Set([...(q.failedBy||[]),q.assigneeId])]; const had=q.assigneeId, a=s.members.find(x=>x.id===had), pen=failOf(q,s);
-  if(a){ a.fails=(a.fails||0)+1; if(pen>0) a.coins=(a.coins||0)-pen; }
-  q.result={type:"fail",to:had,note:pen>0?`기한이 지나서 코인 ${pen}개가 깎였어요`:"기한이 지났어요",seen:false}; notify(s,had,"⏰",`‘${q.title}’ 기한이 지났어요${pen>0?` · 코인 -${pen}`:""}`,"q:"+q.id); }
+function applyFail(s,q){ if(q.failDone||!q.assigneeId) return; q.failDone=true; q.failedBy=[...new Set([...(q.failedBy||[]),q.assigneeId])]; const had=q.assigneeId, a=s.members.find(x=>x.id===had), pen=failOf(q,s), px=+q.failXp||0, pp=+q.failPet||0; const parts_=[];
+  if(a){ a.fails=(a.fails||0)+1; if(pen>0){ a.coins=(a.coins||0)-pen; parts_.push(`코인 -${pen}`); }
+    if(px>0){ const l0=levelInfo(a.xp).lvl; a.xp=Math.max(0,(a.xp||0)-px); const l1=levelInfo(a.xp).lvl; a.seenLevel=Math.min(a.seenLevel||l1,l1); parts_.push(`경험치 -${px}${l1<l0?` (Lv.${l0}→${l1})`:""}`); }
+    if(pp>0){ let n=0; (s.pets||[]).filter(p=>p.ownerId===had&&!p.dead).forEach(p=>{ const P=freshen(p); setPetStats(p,{hunger:P.hunger-pp,clean:P.clean-pp,mood:P.mood-pp}); n++; }); if(n) parts_.push(`캐릭터 ${n}명 상태 -${pp}`); } }
+  const note=parts_.length?`기한이 지나서 벌칙: ${parts_.join(", ")}`:"기한이 지났어요";
+  q.result={type:"fail",to:had,note,seen:false}; notify(s,had,q.forced?"🚨":"⏰",`${q.forced?"강제 퀘스트 ":""}‘${q.title}’ 기한이 지났어요${parts_.length?` · ${parts_.join(", ")}`:""}`,"q:"+q.id); }
 const giveupBase=(q,s)=>{ const f=failOf(q,s); return f>0?Math.ceil(f*0.1):0; }; // 실패 벌칙의 10% (올림)
 const giveupPen=(q,s)=>nearFail(q)?giveupBase(q,s):0; // 마감 3시간 전부터 포기하면 깎여요 (다른 사람이 만회할 시간을 뺏으니까)
 const WARN_MS=3*3600000; // 마감 3시간 전에 '곧 실패' 경고
@@ -4213,9 +4269,10 @@ const failPending=q=>q.status==="expired"&&q.assigneeId&&!q.failDone&&!q.ext&&(q
 const FAIL_SINCE=1792637340000; // 이 기능이 생기기 전에 끝난 퀘스트는 다시 깎지 않아요
 // 본인이 실패했던 퀘스트를 다시 받으면 보상(코인·경험치) 30% 줄어요. 다른 사람은 그대로.
 const REOPEN_MS=24*3600000; // 다시 올라온 퀘스트는 하루 안에
+const noExt=(q,s)=>isDailyQ(q,s)||q.creatorId===q.assigneeId||!!q.forced||!!q.claim; // 매일 반복·자기 퀘스트·강제 퀘스트는 연장이 없어요 // 매일 반복·자기 퀘스트(셀프)는 연장이 없어요
 const extWinMs=s=>Math.max(1,+((s||state).extWindowH||24))*3600000; // 기한이 지난 뒤 연장 신청 가능한 시간
 // 연장 신청 없이 시간이 지나면 자동으로 다시 모집 중에 올려요
-const extLapsed=(q,s)=>q.status==="expired"&&!!q.assigneeId&&!q.ext&&!isDailyQ(q,s)&&Date.now()-(q.expiredAt||0)>=extWinMs(s);
+const extLapsed=(q,s)=>q.status==="expired"&&!!q.assigneeId&&!q.ext&&!noExt(q,s)&&Date.now()-(q.expiredAt||0)>=extWinMs(s);
 // 실패한 퀘스트를 모집 중으로 다시 올려요 (연장 거절·연장 포기). 멤버가 올린 퀘스트는 코인을 다시 걸어야 해서 모자라면 못 올려요.
 function reopenQuest(s,q){ const who=q.assigneeId, c=s.members.find(x=>x.id===q.creatorId), need=c&&!isOwner(c)?(q.rewardCoins||0):0;
   if(need&&c.coins<need) return false; if(need) c.coins-=need; if(who) q.failedBy=[...new Set([...(q.failedBy||[]),who])];
@@ -4226,6 +4283,8 @@ const CUT=0.7, cutFor=(q,mid)=>!!mid&&(q.failedBy||[]).includes(mid);
 const effXp=(q,mid)=>cutFor(q,mid)?Math.round((q.rewardXp||0)*CUT):(q.rewardXp||0);
 const effCoins=(q,mid)=>cutFor(q,mid)?Math.round((q.rewardCoins||0)*CUT):(q.rewardCoins||0);
 const ownerDoing=q=>q.status==="in_progress"&&q.assigneeId&&isOwner(member(q.assigneeId)||{});
+// 가로채기 가능: 누군가 진행 중인 퀘스트를, 그 사람도 등록자도 아닌 내가 먼저 끝내서 제출 (강제 퀘스트 포함)
+const stealable=q=>q.status==="in_progress"&&!!q.assigneeId&&q.assigneeId!==viewerId&&q.creatorId!==viewerId&&!q.edit;
 /* ---------- ntfy 푸시 (서버 없이) ----------
    방마다 비밀 주제 이름을 만들어 두고, 가족은 ntfy 앱에서 그 주제를 구독해요. 앱은 피드 알림이 생길 때 ntfy.sh로 바로 보내요. */
 const NTFY_BASE="https://ntfy.sh";
@@ -4239,7 +4298,7 @@ function flushNtfy(){ if(!ntfyQ.length) return; const q=ntfyQ.splice(0); const T
   for(const n of q){ const title=`시스템창 · ${nameOf(viewerId)}`; const targets=new Set();
     if(n.to==="all") targets.add(T.all); else if(n.to==="owners") state.members.filter(isOwner).forEach(m=>{ if(m.id!==viewerId&&T.m[m.id]) targets.add(T.m[m.id]); }); else if(n.to!==viewerId&&T.m[n.to]) targets.add(T.m[n.to]);
     targets.forEach(t=>ntfySend(t,title,`${n.icon||""} ${n.text}`.trim())); } }
-function myFeed(){ const m=me(); if(!m) return []; return (state.feed||[]).filter(f=>f.to===viewerId||f.to==="all"||(f.to==="owners"&&isOwner(m))); }
+function myFeed(){ const m=me(); if(!m) return []; const cut=Math.max(m.feedClear||0,Date.now()-14*86400000); return (state.feed||[]).filter(f=>f.ts>cut&&(f.to===viewerId||f.to==="all"||(f.to==="owners"&&isOwner(m)))); } // 지운 것·2주 지난 것은 숨겨요
 function feedUnread(){ const m=me(); return myFeed().filter(f=>f.ts>(m?.feedSeen||0)).length; }
 /* 알림을 누르면 관련 화면으로 (예전 알림은 아이콘·문구로 짐작해요) */
 function feedRoute(f){ const r=f.ref||"", ic=f.icon||"", t=f.text||"", owner=isOwner(me()||{});
@@ -4283,7 +4342,7 @@ function feedGo(f){ const R=feedRoute(f); if(!R) return;
 function feedSheet(){
   const m=me(), seen=m.feedSeen||0, L=myFeed().slice(0,60);
   openSheet(`<h3>알림</h3>${L.length?L.map(f=>{ const go=!!feedRoute(f), inner=`<span class="fi">${esc(f.icon)}</span><div class="ft"><div>${esc(f.text)}</div><small>${fmtTime(f.ts)}</small></div>`;
-    return go?`<button class="feeditem go ${f.ts>seen?"new":""}" data-act="feedGo" data-id="${esc(f.id||"")}">${inner}<span class="fgo" aria-hidden="true">›</span></button>`:`<div class="feeditem ${f.ts>seen?"new":""}">${inner}</div>`; }).join(""):'<div class="empty">아직 알림이 없어요.</div>'}<div class="actions">${closeBtn}</div>`);
+    return go?`<button class="feeditem go ${f.ts>seen?"new":""}" data-act="feedGo" data-id="${esc(f.id||"")}">${inner}<span class="fgo" aria-hidden="true">›</span></button>`:`<div class="feeditem ${f.ts>seen?"new":""}">${inner}</div>`; }).join(""):'<div class="empty">아직 알림이 없어요.</div>'}<div class="actions">${L.length?'<button class="btn ghost sm" data-act="feedClear">알림 모두 지우기</button>':""}${closeBtn}</div>`);
   if(L.length&&L[0].ts>seen) commit(s=>{ s.members.find(x=>x.id===viewerId).feedSeen=Date.now(); });
 }
 const endOfDay=()=>{ const d=new Date(); d.setHours(23,59,59,0); return d.getTime(); };
@@ -4296,7 +4355,10 @@ function maintenance(s){
     let due=dueToday(r.dueTime), late=null; // 마감 시각이 이미 지났어도 오늘 처음 열렸으면 올리되, 기한은 오늘 자정까지로
     if(due<=now){ late=due; due=dueToday("23:59"); if(due<=now) return; }
     s.quests=s.quests.filter(q=>!(q.repeatId===r.id&&q.status==="open"));
-    s.quests.push({id:uid(),title:r.title,desc:r.desc,creatorId:r.creatorId,rewardXp:r.rewardXp,rewardCoins:r.rewardCoins,rewardTitleId:r.rewardTitleId||null,rewardTickets:r.rewardTickets||null,rewardItems:r.rewardItems||null,status:"open",assigneeId:null,createdAt:now,due,repeatId:r.id,late,daily:r.freq==="daily",failCoins:r.failCoins||0}); });
+    const baseQ={title:r.title,desc:r.desc,kind:r.kind||"chore",creatorId:r.creatorId,rewardXp:r.rewardXp,rewardCoins:r.rewardCoins,rewardTitleId:r.rewardTitleId||null,rewardTickets:r.rewardTickets||null,rewardItems:r.rewardItems||null,createdAt:now,due,repeatId:r.id,late,daily:r.freq==="daily",failCoins:r.failCoins||0,failXp:r.failXp||0,failPet:r.failPet||0};
+    const tg=(r.assignTo||[]).filter(id=>s.members.some(m=>m.id===id));
+    if(tg.length) tg.forEach(mid=>{ const q={id:uid(),...baseQ,status:"in_progress",assigneeId:mid,forced:true}; s.quests.push(q); notify(s,mid,"🚨",`오늘의 강제 퀘스트 ‘${r.title}’이(가) 주어졌어요. ${fmtDue(due)}까지 꼭 해 주세요`,"q:"+q.id); });
+    else s.quests.push({id:uid(),...baseQ,status:"open",assigneeId:null}); });
   s.quests.forEach(q=>{ if(!(q.due&&now>q.due&&(q.status==="open"||q.status==="in_progress"))) return;
     if(q.status==="open"&&q.repeatId){ const r=(s.repeats||[]).find(x=>x.id===q.repeatId); if(r&&r.freq==="weekly"){ if(!q.overdue){ q.overdue=true; notify(s,"all","⏰",`주간 퀘스트 ‘${q.title}’이(가) 아직 아무도 안 해서 연체됐어요. 이번 주 안에 해 주세요`,"q:"+q.id); } return; } } // 주간 반복: 아무도 안 받았으면 없애지 않고 '연체'로 남겨요
     const had=q.assigneeId; q.status="expired"; q.expiredAt=now; if(q.ext&&q.ext.status==="accepted") q.ext=null;
@@ -4324,18 +4386,19 @@ function runMaint(){ if(!state||maintBusy||!needsMaint()) return; maintBusy=true
   commit(s=>maintenance(s),{replay:true,reason:"기한 지남 · 정리",allowNeg:true}); maintBusy=false; dropPhotos(ph); }
 /* 정리되는 기록에 붙은 사진 → 다른 곳에서 안 쓰면 삭제 */
 function prunePhotos(s){ const cut=Date.now()-KEEP_MS, L=[];
-  s.quests.forEach(q=>{ if((q.status==="done"||q.status==="expired")&&(q.doneAt||q.expiredAt||q.createdAt||0)<cut&&q.submitPhoto) L.push(q.submitPhoto); });
+  s.quests.forEach(q=>{ if((q.status==="done"||q.status==="expired")&&(q.doneAt||q.expiredAt||q.createdAt||0)<cut) L.push(...qPhotos(q)); });
   s.orders.forEach(o=>{ if((o.status==="confirmed"||o.status==="cancelled")&&(o.confirmedAt||o.deliveredAt||o.ts||0)<cut&&o.photo) L.push(o.photo); });
   return [...new Set(L)]; }
 function dropPhotos(L){ if(L&&L.length) setTimeout(()=>L.forEach(cleanupPhoto),4000); }
 function dueText(q){ if(!q.due) return ""; const left=q.due-Date.now(); if(left<=0) return "기한 지남";
   const d=new Date(q.due), today=dkey(Date.now())===dkey(q.due); const hm=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
   return `${today?"오늘":`${d.getMonth()+1}/${d.getDate()}`} ${hm}까지${left<3*3600000?` · ${Math.max(1,Math.ceil(left/3600000))}시간 남음`:""}`; }
+const assignNames=r=>(r.assignTo||[]).map(id=>member(id)?.name).filter(Boolean).join(", ");
 function repeatAdminHTML(){
   const R=(state.repeats||[]);
   const todayQ=r=>state.quests.filter(q=>q.repeatId===r.id&&dkey(q.createdAt||0)===dkey(Date.now())).pop();
   const stTxt={open:"모집 중",in_progress:"진행 중",review:"심사 중",done:"완료",expired:"기한 지남"};
-  return R.length?R.map(r=>{ const tq=todayQ(r); return `<div class="card"><div class="qt">${esc(r.title)}</div><div class="meta">🔁 ${r.freq==="daily"?"매일":"매주 "+(r.days||[]).map(i=>DOW[i]).join("·")} · ${esc(r.dueTime||"23:59")}까지 · ${r.paused?"멈춤":"진행 중"}</div>
+  return R.length?R.map(r=>{ const tq=todayQ(r); return `<div class="card"><div class="qt">${esc(r.title)}</div><div class="meta">🔁 ${r.freq==="daily"?"매일":"매주 "+(r.days||[]).map(i=>DOW[i]).join("·")} · ${esc(r.dueTime||"23:59")}까지 · ${r.paused?"멈춤":"진행 중"}${(r.assignTo||[]).length?` · 🚨 강제: ${esc(assignNames(r))}`:""}</div>
     ${r.desc?`<div class="desc">${esc(r.desc)}</div>`:""}${rewardChips(r)}<div class="meta" style="margin-top:6px">오늘: ${tq?`${stTxt[tq.status]||""}${tq.assigneeId?` · ${esc(nameOf(tq.assigneeId))}`:""}`:"올라온 퀘스트 없음"}</div>
     <div class="actions"><button class="btn ghost sm" data-act="repEdit" data-id="${r.id}">✏️ 수정</button><button class="btn ghost sm" data-act="repToggle" data-id="${r.id}">${r.paused?"다시 시작":"잠시 멈추기"}</button><button class="btn ghost sm" data-act="repDel" data-id="${r.id}">삭제</button></div></div>`; }).join("")
     :'<div class="empty">반복 퀘스트가 없어요. ＋ 버튼에서 ‘반복’을 골라 만들어 보세요.</div>';
@@ -4355,7 +4418,9 @@ function repeatSheet(id){ const r=state.repeats.find(x=>x.id===id); if(!r) retur
   <div class="field"><label for="rCareN">개수</label><input id="rCareN" type="number" min="1" value="${r.rewardItems?.count||1}" inputmode="numeric"></div></div>
   <div class="two"><div class="field"><label for="rFreq">반복</label><select id="rFreq"><option value="daily" ${r.freq==="daily"?"selected":""}>매일</option><option value="weekly" ${r.freq==="weekly"?"selected":""}>매주 (요일 고르기)</option></select></div>
   <div class="field"><label for="rTime">마감 시각</label><input id="rTime" type="time" value="${esc(r.dueTime||"23:59")}"></div></div>
-  <div class="field"><label for="rFail">안 하면 깎을 코인</label><input id="rFail" type="number" min="0" max="9999" value="${r.failCoins||0}" inputmode="numeric" style="max-width:140px"></div>
+  ${state.members.some(x=>!isOwner(x))?`<div class="field"><label>🚨 지정 대상 (강제)</label><div class="prefchips">${state.members.filter(x=>!isOwner(x)).map(x=>`<label><input type="checkbox" name="rAssign" value="${x.id}" ${(r.assignTo||[]).includes(x.id)?"checked":""}>${esc(x.name)}</label>`).join("")}</div><p class="hint">고르면 그 요일에 각자에게 ‘진행 중’으로 바로 들어가요.</p></div>`:""}
+  <div class="field"><label>안 하면 받는 벌칙</label><div class="two"><div><label for="rFail" class="hint">코인 −</label><input id="rFail" type="number" min="0" max="9999" value="${r.failCoins||0}" inputmode="numeric"></div><div><label for="rFailXp" class="hint">경험치 −</label><input id="rFailXp" type="number" min="0" max="99999" value="${r.failXp||0}" inputmode="numeric"></div></div>
+  <div class="two" style="margin-top:6px"><div><label for="rFailPet" class="hint">캐릭터 상태 −</label><input id="rFailPet" type="number" min="0" max="100" value="${r.failPet||0}" inputmode="numeric"></div><div></div></div></div>
   <div class="days" id="rDays" ${r.freq==="weekly"?"":"hidden"}>${[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" value="${i}" ${(r.days||[]).includes(i)?"checked":""}><span>${DOW[i]}</span></label>`).join("")}</div>
   ${tq?`<div class="field" style="margin-top:10px"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="rToday" checked style="width:auto"> 오늘 올라와 있는 퀘스트에도 바로 적용</label></div>`:""}
   <p class="hint">누군가 이미 수락한 오늘 퀘스트는 바뀌지 않고, 내일부터 바뀐 내용으로 올라와요.</p>
@@ -4665,10 +4730,14 @@ function openSheet(html){ $("#modalSlot").innerHTML=`<div class="overlay" data-a
 function closeSheet(){ $("#modalSlot").innerHTML=""; }
 const closeBtn='<button class="btn ghost" data-act="closeSheet">닫기</button>';
 
-function newQuestSheet(){
-  const m=me(), owner=isOwner(m);
+let qKind="chore";
+function newQuestSheet(kind){
+  const m=me(), owner=isOwner(m); qKind=kind||"chore";
+  if(qKind==="claim") return claimSheet();
   const titleOpts=state.titles.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("");
-  openSheet(`<h3>퀘스트 등록</h3>
+  openSheet(`<h3>${qKind==="personal"?"개인 의뢰 올리기":"퀘스트 등록"}</h3>
+  <div class="kindseg" role="tablist"><button class="${qKind==="chore"?"on":""}" data-act="qKind" data-k="chore">🧹 집안일 퀘스트</button><button class="${qKind==="personal"?"on":""}" data-act="qKind" data-k="personal">📜 개인 의뢰</button>${owner?"":'<button data-act="qKind" data-k="claim">💰 코인 요청</button>'}</div>
+  ${qKind==="personal"?'<p class="hint" style="margin-top:-6px">공용 집안일이 아닌 개인적인 부탁이에요. 홈의 길드 게시판과 모집 중 → 의뢰 분류에 올라가요.</p>':""}
   <div class="field"><label for="qTitle">퀘스트 이름</label><input id="qTitle" maxlength="40" placeholder="예: 거실 청소하기"></div>
   <div class="field"><label for="qDesc">설명 (선택)</label><textarea id="qDesc" maxlength="300" placeholder="완료 기준을 적어 두면 심사가 쉬워요"></textarea></div>
   ${owner?`<div class="two"><div class="field"><label for="qXp">보상 경험치</label><input id="qXp" type="number" min="0" value="30" inputmode="numeric"></div>
@@ -4685,14 +4754,27 @@ function newQuestSheet(){
   <div class="days" id="repDays" hidden>${[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" value="${i}"><span>${DOW[i]}</span></label>`).join("")}</div>
   <div class="field" id="repTimeBox" hidden style="margin-top:8px"><label for="qRepTime">마감 시각</label><input id="qRepTime" type="time" value="23:59" style="max-width:160px"></div>
   <p class="hint">반복 퀘스트는 그날 마감 시각(기본 밤 11시 59분)까지가 기한이고, 날마다 새로 올라와요.</p></div>`:""}
-  <div class="field"><label for="qFail">안 하면 깎을 코인 (선택)</label><input id="qFail" type="number" min="0" max="9999" value="0" inputmode="numeric" style="max-width:140px"><p class="hint">받아 놓고 기한까지 안 하면 받은 사람의 코인이 이만큼 깎여요. 모자라면 마이너스가 돼요.</p></div>
-  <div class="field" id="dueBox"><label for="qDue">기한 (선택)</label><input id="qDue" type="datetime-local"><p class="hint">기한이 지나면 실패로 끝나요.</p></div>
+  ${owner&&state.members.some(x=>!isOwner(x))?`<div class="field"><label>🚨 지정 대상 (강제 퀘스트, 선택)</label><div class="prefchips" id="qAssign">${state.members.filter(x=>!isOwner(x)).map(x=>`<label><input type="checkbox" name="qAssign" value="${x.id}">${esc(x.name)}</label>`).join("")}</div><p class="hint">고르면 그 사람에게 바로 ‘진행 중’으로 들어가요. 수락·포기·연장 없이 기한 안에 해야 해요. 여러 명을 고르면 각자에게 하나씩 생겨요.</p></div>`:""}
+  ${(()=>{ let L={}; try{ L=JSON.parse(lsGet("fq-lastpen")||"{}")||{}; }catch(e){} return `<div class="field"><label>안 하면 받는 벌칙 (선택)</label><div class="two"><div><label for="qFail" class="hint">코인 −</label><input id="qFail" type="number" min="0" max="9999" value="${+L.c||0}" inputmode="numeric"></div><div><label for="qFailXp" class="hint">경험치 −</label><input id="qFailXp" type="number" min="0" max="99999" value="${owner?(+L.x||0):0}" inputmode="numeric" ${owner?"":"disabled"}></div></div>
+  <div class="two" style="margin-top:6px"><div><label for="qFailPet" class="hint">키우는 캐릭터 상태 −</label><input id="qFailPet" type="number" min="0" max="100" value="${owner?(+L.p||0):0}" inputmode="numeric" ${owner?"":"disabled"}></div><div></div></div>`; })()}
+  <p class="hint">기한까지 안 하면 받은 사람에게 적용돼요. 경험치가 깎이면 레벨이 내려갈 수 있고, 캐릭터 상태는 배부름·청결·기분이 모두 그만큼 떨어져요.</p></div>
+  <div class="field" id="dueBox"><label for="qDue">기한 (선택 · 강제 퀘스트는 필수)</label><input id="qDue" type="datetime-local"><p class="hint">기한이 지나면 실패로 끝나요.</p></div>
   <div class="actions"><button class="btn pink" data-act="createQuest" ${!owner&&m.coins<1?"disabled":""}>등록하기</button>${closeBtn}</div>
   ${!owner&&m.coins<1?'<p class="hint">코인이 없어요. 방장 퀘스트를 깨서 코인을 모아 보세요.</p>':""}`);
 }
+/* 코인 요청: 퀘스트에 없던 일을 했을 때 방장에게 심사를 청해요. 금액은 적지 않고 방장이 정해요. */
+const masterId=()=>(state.members.find(m=>m.role==="owner")||state.members.find(isOwner)||{}).id;
+function claimSheet(){ const m=me(), today=dkey(Date.now()), n=state.quests.filter(q=>q.claim&&q.assigneeId===viewerId&&dkey(q.createdAt)===today).length;
+  openSheet(`<h3>💰 코인 요청</h3>
+  <div class="kindseg" role="tablist"><button data-act="qKind" data-k="chore">🧹 집안일 퀘스트</button><button data-act="qKind" data-k="personal">📜 개인 의뢰</button><button class="on" data-act="qKind" data-k="claim">💰 코인 요청</button></div>
+  <p class="hint" style="margin-top:-6px">퀘스트로 올라오지 않았지만 내가 한 일이 있으면 방장에게 보고하세요. 방장이 보고 보상을 정해요. 오늘 ${n}/3건</p>
+  <div class="field"><label for="cTitle">무슨 일을 했나요?</label><input id="cTitle" maxlength="40" placeholder="예: 분리수거 전부 정리"></div>
+  <div class="field"><label for="cDesc">자세히 (선택)</label><textarea id="cDesc" maxlength="300" placeholder="언제, 어떻게 했는지"></textarea></div>
+  ${photosField("한 일이 보이는 사진을 넣으면 심사가 빨라요")}
+  <div class="actions"><button class="btn pink" data-act="claimSend" ${n>=3?"disabled":""}>보고하기</button>${closeBtn}</div>`); }
 function noteSheet(kind,id){
   const st=kind==="steal", sub=kind==="submit"||st; pendingPhoto=null; dropPhoto=false;
-  openSheet(`<h3>${st?"🏃 내가 먼저 해서 제출":sub?"완료 제출":"반려하기"}</h3>${st?`<p class="hint" style="margin-top:-6px">방장이 하고 있는 ‘${esc(state.quests.find(x=>x.id===id)?.title||"")}’을(를) 내가 먼저 끝냈다면 제출하세요. 심사에서 승인되면 내가 보상을 받고, 멤버 코인은 깎이지 않아요.</p>`:""}${sub?photoField(null,st?"완료한 모습 사진이 꼭 필요해요 (필수)":"완료한 모습을 사진으로 남겨요 (선택)"):""}
+  openSheet(`<h3>${st?"🏃 내가 먼저 해서 제출":sub?"완료 제출":"반려하기"}</h3>${st?(()=>{ const q=state.quests.find(x=>x.id===id); return `<p class="hint" style="margin-top:-6px">${esc(nameOf(q?.assigneeId))} 님이 하고 있는 ‘${esc(q?.title||"")}’을(를) 내가 먼저 끝냈다면 제출하세요. 심사에서 승인되면 내가 보상을 받아요.${ownerDoing(q||{})?" 방장 수행 벌칙도 생기지 않아요.":""}</p>`; })():""}${sub?photosField(st?"먼저 끝냈다는 사진이 꼭 필요해요 (필수)":"완료한 모습을 사진으로 남겨요 (선택)"):""}
   <div class="field"><label for="noteIn">${sub?"한마디 (선택)":"반려 사유"}</label><textarea id="noteIn" maxlength="200" placeholder="${sub?"예: 베란다까지 다 했어요":"예: 베란다도 해 주세요"}"></textarea></div>
   <div class="actions"><button class="btn ${sub?"pink":""}" data-act="${st?"doSteal":sub?"doSubmit":"doReject"}" data-id="${id}">${sub?"제출하기":"반려하기"}</button>${closeBtn}</div>`);
 }
@@ -4703,6 +4785,16 @@ function photoField(cur,note){
   :`<span class="hint" style="margin:0">이 화면에서는 사진을 올릴 수 없어요. 아티팩트 주인 계정으로 열어 주세요.</span>`}
   <span class="hint" style="margin:0">${note}</span></div></div></div>`;
 }
+/* 여러 장(최대 3장) 사진 필드 — 완료 제출·가로채기·코인 요청에서 써요 */
+function photosField(note){ pendingPhotos=[];
+  return `<div class="field"><label>사진 <small class="hint" style="font-weight:400">(최대 ${MAX_PHOTOS}장)</small></label><div class="photos" id="pvs"></div>
+  <div class="btns">${assets?`<label class="btn ghost sm" for="gFiles" style="margin:0" id="gFilesBtn">사진 고르기</label><input type="file" id="gFiles" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>`:`<span class="hint" style="margin:0">이 환경에서는 사진을 올릴 수 없어요.</span>`}
+  <span class="hint" style="margin:0">${note}</span></div></div>`; }
+function renderPvs(){ const box=$("#pvs"); if(!box) return; box.innerHTML=pendingPhotos.map((b,i)=>`<div class="pvi"><img src="${b._url||(b._url=URL.createObjectURL(b))}" alt="사진 ${i+1}"><button type="button" class="pvx" data-act="rmPhoto" data-i="${i}" aria-label="사진 빼기">✕</button></div>`).join(""); const btn=$("#gFilesBtn"); if(btn) btn.hidden=pendingPhotos.length>=MAX_PHOTOS; }
+async function uploadPendingAll(btn,label){ if(!pendingPhotos.length||!assets) return []; const out=[]; btn.disabled=true;
+  try{ for(let i=0;i<pendingPhotos.length;i++){ btn.textContent=`사진 올리는 중… (${i+1}/${pendingPhotos.length})`; const r=await assets.upload(pendingPhotos[i]); out.push(r.id); } return out; }
+  catch(e){ btn.disabled=false; btn.textContent=label; toast(upErr(e,"사진을 올리지 못했어요.")); throw e; } }
+const qPhotos=q=>Array.isArray(q.submitPhotos)&&q.submitPhotos.length?q.submitPhotos.filter(isBlob):(isBlob(q.submitPhoto)?[q.submitPhoto]:[]);
 async function uploadPending(btn,label){
   if(!(pendingPhoto&&assets)) return dropPhoto?null:undefined;
   btn.disabled=true; btn.textContent="사진 올리는 중…";
@@ -4992,7 +5084,7 @@ function showGacha10(pk,list){
 /* ---------- photos ---------- */
 function cleanupPhoto(pid){ // delete only if nothing still points at it
   if(!assets||!pid||!state) return;
-  if((state.events||[]).some(x=>x.photo===pid)||(state.sprouts||[]).some(x=>x.photo===pid)||state.shop.some(g=>g.photo===pid)||state.orders.some(o=>o.photo===pid)||state.packs.some(p=>p.art===pid||p.cards.some(c=>c.photo===pid))||state.quests.some(q=>q.submitPhoto===pid)||state.chars.some(c=>c.photo===pid||c.house===pid||Object.values(c.anim||{}).includes(pid))||Object.values(state.maps||{}).includes(pid)||Object.values(state.examArt||{}).some(L=>(L||[]).includes(pid))||Object.values(state.examBg||{}).includes(pid)||state.pets.some(x=>x.form===pid)||state.chars.some(c=>(c.chapters||[]).some(ch=>ch.choices.some(o=>o.form===pid)))) return;
+  if(state.quests.some(q=>(q.submitPhotos||[]).includes(pid))||(state.events||[]).some(x=>x.photo===pid)||(state.sprouts||[]).some(x=>x.photo===pid)||state.shop.some(g=>g.photo===pid)||state.orders.some(o=>o.photo===pid)||state.packs.some(p=>p.art===pid||p.cards.some(c=>c.photo===pid))||state.quests.some(q=>q.submitPhoto===pid)||state.chars.some(c=>c.photo===pid||c.house===pid||Object.values(c.anim||{}).includes(pid))||Object.values(state.maps||{}).includes(pid)||Object.values(state.examArt||{}).some(L=>(L||[]).includes(pid))||Object.values(state.examBg||{}).includes(pid)||state.pets.some(x=>x.form===pid)||state.chars.some(c=>(c.chapters||[]).some(ch=>ch.choices.some(o=>o.form===pid)))) return;
   assets.delete(pid).catch(()=>{});
 }
 async function shrink(file){
@@ -5071,25 +5163,30 @@ const acts={
     if(repV==="weekly"&&!days.length) return toast("반복할 요일을 골라 주세요.");
     const dueV=$("#qDue").value; const due=!repV&&dueV?new Date(dueV).getTime():null;
     if(due&&due<=Date.now()) return toast("기한은 지금보다 뒤로 정해 주세요.");
-    const failCoins=Math.max(0,Math.min(9999,num("#qFail")));
-    if(repV){ commit(s=>{ s.repeats.push({id:uid(),title,desc,creatorId:viewerId,failCoins,rewardXp:xp,rewardCoins:coins,rewardTitleId:ttl,rewardTickets:tickets,rewardItems:items,freq:repV,days,dueTime:$("#qRepTime")?.value||"23:59",lastSpawn:null,createdAt:Date.now()}); bump(s,viewerId,"questPost"); });
-      closeSheet(); toast(repV==="daily"?"매일 반복 퀘스트를 만들었어요.":"매주 반복 퀘스트를 만들었어요."); return; }
-    commit(s=>{ s.quests.push({id:uid(),title,desc,creatorId:viewerId,failCoins,rewardXp:xp,rewardCoins:coins,rewardTitleId:ttl,rewardTickets:tickets,rewardItems:items,status:"open",assigneeId:null,createdAt:Date.now(),due});
+    const failCoins=Math.max(0,Math.min(9999,num("#qFail"))), failXp=owner?Math.max(0,Math.min(99999,num("#qFailXp"))):0, failPet=owner?Math.max(0,Math.min(100,num("#qFailPet"))):0;
+    lsSet("fq-lastpen",JSON.stringify({c:failCoins,x:failXp,p:failPet})); // 다음 등록 때 기본값으로
+    const assignTo=owner?[...document.querySelectorAll('input[name=qAssign]:checked')].map(x=>x.value):[];
+    if(assignTo.length&&!repV&&!due) return toast("강제 퀘스트는 기한을 꼭 정해 주세요.");
+    if(repV){ commit(s=>{ s.repeats.push({id:uid(),title,desc,kind:qKind==="personal"?"personal":"chore",creatorId:viewerId,failCoins,failXp,failPet,assignTo,rewardXp:xp,rewardCoins:coins,rewardTitleId:ttl,rewardTickets:tickets,rewardItems:items,freq:repV,days,dueTime:$("#qRepTime")?.value||"23:59",lastSpawn:null,createdAt:Date.now()}); bump(s,viewerId,"questPost"); });
+      closeSheet(); toast((repV==="daily"?"매일":"매주")+(assignTo.length?" 강제":" 반복")+" 퀘스트를 만들었어요."); return; }
+    const base={title,desc,kind:qKind==="personal"?"personal":"chore",creatorId:viewerId,failCoins,failXp,failPet,rewardXp:xp,rewardCoins:coins,rewardTitleId:ttl,rewardTickets:tickets,rewardItems:items,createdAt:Date.now(),due};
+    commit(s=>{ if(assignTo.length){ assignTo.forEach(mid=>{ const q={id:uid(),...base,status:"in_progress",assigneeId:mid,forced:true}; s.quests.push(q); notify(s,mid,"🚨",`강제 퀘스트 ‘${title}’이(가) 주어졌어요. ${fmtDue(due)}까지 꼭 해 주세요`,"q:"+q.id); }); }
+      else s.quests.push({id:uid(),...base,status:"open",assigneeId:null});
       if(!owner) s.members.find(x=>x.id===viewerId).coins-=coins; bump(s,viewerId,"questPost"); });
-    closeSheet(); toast(owner?"퀘스트를 등록했어요.":`코인 ${coins}개를 걸고 등록했어요.`);
+    closeSheet(); toast(assignTo.length?`${assignTo.length}명에게 강제 퀘스트를 줬어요.`:qKind==="personal"?"개인 의뢰를 올렸어요. 길드 게시판에 붙었어요.":owner?"퀘스트를 등록했어요.":`코인 ${coins}개를 걸고 등록했어요.`);
   },
   async accept(el){ const q0=state.quests.find(x=>x.id===el.dataset.id); if(!q0) return; const self=q0.creatorId===viewerId; if(self&&!isOwner(me())) return toast("자기가 올린 퀘스트는 직접 할 수 없어요.");
     if(cutFor(q0,viewerId)&&!(await ask(`전에 내가 실패했던 퀘스트라 보상이 30% 줄어요. (코인 ${q0.rewardCoins||0} → ${effCoins(q0,viewerId)}, 경험치 ${q0.rewardXp||0} → ${effXp(q0,viewerId)}) 그래도 받을까요?`,"받을게요",false))) return;
     commit(s=>{const q=s.quests.find(x=>x.id===el.dataset.id); if(q&&q.status==="open"){q.status="in_progress";q.assigneeId=viewerId; if(q.overdue){ q.due=Date.now()+REOPEN_MS; q.overdue=false; q.reopened=q.reopened||Date.now(); } bump(s,viewerId,"questAccept"); if(!self) notify(s,q.creatorId,"🙋",`${nameOf(viewerId)} 님이 ‘${q.title}’을(를) 수락했어요`,"q:"+q.id);
       if(isOwner(me())&&q.rewardCoins>0) s.members.filter(mm=>mm.role==="member").forEach(mm=>{ if(mm.id!==q.creatorId) notify(s,mm.id,"👑",`방장 ${nameOf(viewerId)} 님이 ‘${q.title}’을(를) 시작했어요. 먼저 처리하고 보고하세요! (방장이 끝내면 코인 -${q.rewardCoins})`,"q:"+q.id); else notify(s,mm.id,"👑",`방장 ${nameOf(viewerId)} 님이 내 퀘스트 ‘${q.title}’을(를) 시작했어요. 끝내면 멤버 모두 코인 -${q.rewardCoins}`,"q:"+q.id); });}}); toast(self?"내가 하기로 했어요. 끝나면 ‘완료 제출’을 누르면 바로 클리어돼요.":"수락했어요. 퀘스트 탭 ‘내 진행’에서 볼 수 있어요."); },
-  steal(el){ const q=state.quests.find(x=>x.id===el.dataset.id); if(!q||!ownerDoing(q)) return toast("이미 상황이 바뀌었어요."); if(q.edit) return toast("지금은 수정 요청 중이라 제출할 수 없어요."); noteSheet("steal",q.id); },
+  steal(el){ const q=state.quests.find(x=>x.id===el.dataset.id); if(!q||!stealable(q)) return toast("이미 상황이 바뀌었어요."); noteSheet("steal",q.id); },
   async doSteal(el){ const note=$("#noteIn").value.trim(), qid=el.dataset.id, who=viewerId;
-    { const q0=state.quests.find(x=>x.id===qid); if(!q0||!ownerDoing(q0)||q0.edit) return toast("그 사이 상황이 바뀌어 제출하지 못했어요."); }
-    if(!pendingPhoto) return toast("먼저 끝냈다는 사진을 꼭 넣어 주세요."); if(!assets) return toast("이 환경에서는 사진을 올릴 수 없어 제출할 수 없어요.");
-    let ph; try{ ph=await uploadPending(el,"제출하기"); }catch(e){ return; }
+    { const q0=state.quests.find(x=>x.id===qid); if(!q0||!stealable(q0)) return toast("그 사이 상황이 바뀌어 제출하지 못했어요."); }
+    if(!pendingPhotos.length) return toast("먼저 끝냈다는 사진을 꼭 넣어 주세요."); if(!assets) return toast("이 환경에서는 사진을 올릴 수 없어 제출할 수 없어요.");
+    let phs; try{ phs=await uploadPendingAll(el,"제출하기"); }catch(e){ return; } const ph=phs[0];
     let okd=false;
-    commit(s=>{ const x=s.quests.find(y=>y.id===qid); if(!x||x.status!=="in_progress"||x.edit||!isOwner(s.members.find(m=>m.id===x.assigneeId)||{})||x.creatorId===who) return;
-      const from=x.assigneeId; x.assigneeId=who; x.status="review"; x.submitNote=note; x.rejectNote=""; x.stolenFrom=from; if(ph) x.submitPhoto=ph; okd=true;
+    commit(s=>{ const x=s.quests.find(y=>y.id===qid); if(!x||x.status!=="in_progress"||x.edit||x.assigneeId===who||x.creatorId===who) return;
+      const from=x.assigneeId; x.assigneeId=who; x.status="review"; x.submitNote=note; x.rejectNote=""; x.stolenFrom=from; if(ph){ x.submitPhoto=ph; x.submitPhotos=phs; } okd=true;
       bump(s,who,"questAccept"); bump(s,who,"questSubmit");
       notify(s,from,"🏃",`${nameOf(who)} 님이 ‘${x.title}’을(를) 먼저 끝내고 제출했어요`,"q:"+x.id);
       if(x.creatorId!==from) notify(s,x.creatorId,"📮",`${nameOf(who)} 님이 방장보다 먼저 ‘${x.title}’ 완료를 제출했어요. 심사해 주세요`,"q:"+x.id);
@@ -5146,23 +5243,24 @@ const acts={
   submit(el){ noteSheet("submit",el.dataset.id); },
   async doSubmit(el){ const note=$("#noteIn").value.trim(); const qid=el.dataset.id;
     { const q0=state.quests.find(x=>x.id===qid); if(!q0||q0.status!=="in_progress"||q0.assigneeId!==viewerId) return toast("지금은 제출할 수 없는 퀘스트예요."); if(q0.edit) return toast("등록자가 수정 요청을 보낸 상태예요. 먼저 승낙/거절한 뒤 제출해 주세요."); }
-    let ph; try{ ph=await uploadPending(el,"제출하기"); }catch(e){ return; }
-    { const q1=state.quests.find(x=>x.id===qid); if(!q1||q1.edit||q1.status!=="in_progress"){ if(ph) cleanupPhoto(ph); return toast("그 사이 퀘스트 상태가 바뀌어 제출하지 못했어요."); } }
-    const old=state.quests.find(x=>x.id===qid)?.submitPhoto||null;
+    let phs; try{ phs=await uploadPendingAll(el,"제출하기"); }catch(e){ return; } const ph=phs[0]||undefined;
+    { const q1=state.quests.find(x=>x.id===qid); if(!q1||q1.edit||q1.status!=="in_progress"){ phs.forEach(cleanupPhoto); return toast("그 사이 퀘스트 상태가 바뀌어 제출하지 못했어요."); } }
+    const oldPhs=qPhotos(state.quests.find(x=>x.id===qid)||{}), old=oldPhs[0]||null;
     const self=state.quests.find(x=>x.id===qid)?.creatorId===viewerId;
     const who=viewerId;
-    commit(s=>{const q=s.quests.find(x=>x.id===qid); if(q&&!q.edit&&q.status==="in_progress"&&q.assigneeId===who){ q.submitNote=note;q.rejectNote=""; if(ph) q.submitPhoto=ph; bump(s,who,"questSubmit");
+    commit(s=>{const q=s.quests.find(x=>x.id===qid); if(q&&!q.edit&&q.status==="in_progress"&&q.assigneeId===who){ q.submitNote=note;q.rejectNote=""; if(phs.length){ q.submitPhoto=phs[0]; q.submitPhotos=phs; } bump(s,who,"questSubmit");
       if(self){ q.selfClear=true; grantQuest(s,q); notify(s,"all","🙋",`${nameOf(viewerId)} 님이 자기 퀘스트 ‘${q.title}’을(를) 직접 끝냈어요 (셀프 클리어)`,"q:"+q.id); }
       else { q.status="review"; notify(s,q.creatorId,"📮",`${nameOf(who)} 님이 ‘${q.title}’ 완료를 제출했어요. 심사해 주세요`,"q:"+q.id); } }},{allowNeg:self,reason:self?(isOwner(me())?"퀘스트 보상 (셀프 클리어) · 방장 수행 차감":"퀘스트 보상 (셀프 클리어)"):undefined});
-    if(ph&&old&&old!==ph) cleanupPhoto(old);
-    pendingPhoto=null; closeSheet(); toast(self?"셀프 클리어! 보상을 받았어요.":"제출했어요. 심사를 기다려요."); },
+    if(phs.length) oldPhs.filter(x=>!phs.includes(x)).forEach(cleanupPhoto);
+    pendingPhoto=null; pendingPhotos=[]; closeSheet(); toast(self?"셀프 클리어! 보상을 받았어요.":"제출했어요. 심사를 기다려요."); },
   viewPhoto(el){ openSheet(`<img class="bigphoto" src="${blobURL(esc(el.dataset.id))}" alt="완료 사진"><div class="actions">${closeBtn}</div>`); },
   approve(el){ let who="";
     commit(s=>{const q=s.quests.find(x=>x.id===el.dataset.id); if(!q||q.status!=="review") return; who=grantQuest(s,q); bump(s,viewerId,"questReview"); notify(s,q.assigneeId,"🏆",`‘${q.title}’ 클리어! 보상을 받았어요`,"q:"+q.id);},{allowNeg:true,reason:isOwner(member(state.quests.find(x=>x.id===el.dataset.id)?.assigneeId)||{})?"퀘스트 보상 · 방장 수행 차감":undefined}); toast(`${who} 님에게 보상을 줬어요. 다음에 들어오면 결과가 떠요.`); },
   reject(el){ noteSheet("reject",el.dataset.id); },
   doReject(el){ const note=$("#noteIn").value.trim(); if(!note) return toast("반려 사유를 적어 주세요.");
-    commit(s=>{const q=s.quests.find(x=>x.id===el.dataset.id); if(q){ const by=q.assigneeId; q.status="in_progress";q.rejectNote=note;q.result={type:"fail",to:by,note,seen:false}; bump(s,viewerId,"questReview"); notify(s,by,"🌧️",`‘${q.title}’이(가) 반려됐어요: ${note}`,"q:"+q.id);
-      if(q.stolenFrom&&s.members.some(m=>m.id===q.stolenFrom)){ q.assigneeId=q.stolenFrom; delete q.stolenFrom; q.submitPhoto=null; q.submitNote=""; q.rejectNote=""; notify(s,q.assigneeId,"↩️",`‘${q.title}’ 가로채기 제출이 반려돼서 다시 ${nameOf(q.assigneeId)} 님이 하는 중으로 돌아왔어요`,"q:"+q.id); } }}); closeSheet(); toast("반려했어요."); },
+    commit(s=>{const q=s.quests.find(x=>x.id===el.dataset.id); if(q&&q.claim){ q.status="expired"; q.expiredAt=Date.now(); q.rejectNote=note; q.result={type:"fail",to:q.assigneeId,note:`코인 요청이 반려됐어요: ${note}`,seen:false}; notify(s,q.assigneeId,"🌧️",`코인 요청 ‘${q.title}’이(가) 반려됐어요: ${note}`,"q:"+q.id); return; }
+      if(q){ const by=q.assigneeId; q.status="in_progress";q.rejectNote=note;q.result={type:"fail",to:by,note,seen:false}; bump(s,viewerId,"questReview"); notify(s,by,"🌧️",`‘${q.title}’이(가) 반려됐어요: ${note}`,"q:"+q.id);
+      if(q.stolenFrom&&s.members.some(m=>m.id===q.stolenFrom)){ q.assigneeId=q.stolenFrom; delete q.stolenFrom; q.submitPhoto=null; q.submitPhotos=[]; q.submitNote=""; q.rejectNote=""; notify(s,q.assigneeId,"↩️",`‘${q.title}’ 가로채기 제출이 반려돼서 다시 ${nameOf(q.assigneeId)} 님이 하는 중으로 돌아왔어요`,"q:"+q.id); } }}); closeSheet(); toast("반려했어요."); },
   ackLevel(){ const L=levelInfo(me().xp); closeSheet(); commit(s=>{s.members.find(x=>x.id===viewerId).seenLevel=L.lvl;}); },
   qseg(el){ questSeg=el.dataset.k; render(); },
   sseg(el){ setSeg=el.dataset.k; render(); },
@@ -5241,6 +5339,7 @@ const acts={
     if(old&&("photo" in data)&&data.photo!==old) cleanupPhoto(old);
     pendingPhoto=null; dropPhoto=false; closeSheet(); toast(id?"상품을 수정했어요.":"상품을 올렸어요.");
   },
+  rmPhoto(el){ const i=+el.dataset.i; pendingPhotos.splice(i,1); renderPvs(); },
   clearPhoto(){ pendingPhoto=null; dropPhoto=true; $("#pv").innerHTML="📷"; $("#clrPhoto").hidden=true; const f=$("#gFile"); if(f) f.value=""; },
   async delGoods(el){ if(!(await ask("이 상품을 상점에서 내릴까요? 진행 중인 주문은 그대로 남아요."))) return;
     const old=state.shop.find(x=>x.id===el.dataset.id)?.photo;
@@ -5467,7 +5566,7 @@ const acts={
   sAns(el){ studyAns(el.dataset.v); },
   feedOpen(){ feedSheet(); },
   moneyHelp(el){ openSheet(`<h3>코인과 도토리</h3><p class="hint" style="margin-top:-6px">돈이 두 종류예요. 버는 곳과 쓰는 곳이 달라요.</p>${moneyGuide(el.dataset.k,el.dataset.p)}<div class="actions">${closeBtn}</div>`); },
-  feedGo(el){ const f=(state.feed||[]).find(x=>x.id===el.dataset.id); if(f) feedGo(f); },
+  feedGo(el){ { const f=(state.feed||[]).find(x=>x.id===el.dataset.id); const r=f&&feedRoute(f); if(r&&r.qid&&!state.quests.some(q=>q.id===r.qid)){ toast("이 퀘스트는 이미 끝나서 기록으로 넘어갔어요."); return; } } const f=(state.feed||[]).find(x=>x.id===el.dataset.id); if(f) feedGo(f); },
   extReq(el){ extReqSheet(el.dataset.id); },
   extReqSend(el){ const qid=el.dataset.id, v=$("#exDue").value; const want=v?new Date(v).getTime():0; if(!want||want<=Date.now()) return toast("새 기한은 지금보다 뒤로 정해 주세요.");
     const msg=$("#exMsg").value.trim();
@@ -5510,7 +5609,7 @@ const acts={
     const freq=$("#rFreq").value, days=[...document.querySelectorAll("#rDays input:checked")].map(x=>+x.value); if(freq==="weekly"&&!days.length) return toast("반복할 요일을 골라 주세요.");
     const tp=$("#rPack").value, ci=$("#rCare").value, dueTime=$("#rTime").value||"23:59", today=!!$("#rToday")?.checked;
     const f={title,desc:$("#rDesc").value.trim(),rewardXp:num("#rXp"),rewardCoins:num("#rCoin"),rewardTitleId:$("#rTtl").value||null,
-      rewardTickets:tp?{packId:tp,count:Math.max(1,num("#rTk",1))}:null,rewardItems:ci?{itemId:ci,count:Math.max(1,num("#rCareN",1))}:null,failCoins:Math.max(0,num("#rFail"))};
+      rewardTickets:tp?{packId:tp,count:Math.max(1,num("#rTk",1))}:null,rewardItems:ci?{itemId:ci,count:Math.max(1,num("#rCareN",1))}:null,failCoins:Math.max(0,num("#rFail")),failXp:Math.max(0,num("#rFailXp")),failPet:Math.max(0,Math.min(100,num("#rFailPet"))),assignTo:[...document.querySelectorAll('input[name=rAssign]:checked')].map(x=>x.value)};
     commit(s=>{ const r=s.repeats.find(x=>x.id===id); if(!r) return; Object.assign(r,f,{freq,days:freq==="weekly"?days:[],dueTime});
       if(today){ const q=s.quests.find(x=>x.repeatId===id&&x.status==="open"); if(q){ Object.assign(q,f); const d=dueToday(dueTime); if(d>Date.now()) q.due=d; } } },{replay:true});
     closeSheet(); toast("반복 퀘스트를 고쳤어요."); },
@@ -5613,6 +5712,22 @@ const acts={
   giveCharSheet(el){ giveCharSheet(el.dataset.id); },
   giveChar(el){ const id=el.dataset.id, mid=el.dataset.m; let r=null; commit(s=>{ r=adoptInto(s,mid,id); if(r) notify(s,mid,"🐾",r.dup?`${r.pet.nick}이(가) 성장 +20을 받았어요`:`새 캐릭터 ${r.nick}이(가) 생겼어요`,"p:"+(r.dup?r.pet.id:r.id)); }); petLvQueue.length=0; giveCharSheet(id); toast(r?.dup?`${nameOf(mid)} 님은 이미 키우고 있어서 성장 +20을 줬어요.`:`${nameOf(mid)} 님이 새 캐릭터를 입양했어요.`); },
   rkP(el){ rkPeriod=el.dataset.k; rkOff=0; render(); },
+  qKind(el){ newQuestSheet(el.dataset.k); },
+  newQuestKind(el){ newQuestSheet(el.dataset.k); },
+  goGuild(){ tab="quests"; questSeg="open"; openCat="personal"; render(); window.scrollTo(0,0); },
+  async claimSend(el){ const title=$("#cTitle").value.trim(); if(!title) return toast("무슨 일을 했는지 적어 주세요."); const desc=$("#cDesc").value.trim(); const owner=masterId(); if(!owner) return toast("방장이 없어요.");
+    const today=dkey(Date.now()); if(state.quests.filter(q=>q.claim&&q.assigneeId===viewerId&&dkey(q.createdAt)===today).length>=3) return toast("코인 요청은 하루 3건까지예요.");
+    let phs; try{ phs=await uploadPendingAll(el,"보고하기"); }catch(e){ return; } const who=viewerId;
+    commit(s=>{ const q={id:uid(),title,desc,kind:"claim",claim:true,creatorId:owner,assigneeId:who,status:"review",rewardXp:0,rewardCoins:0,createdAt:Date.now(),submitNote:desc,submitPhoto:phs[0]||null,submitPhotos:phs}; s.quests.push(q); bump(s,who,"questSubmit"); notify(s,"owners","💰",`${nameOf(who)} 님이 코인 요청을 보냈어요: ‘${title}’`,"q:"+q.id); });
+    pendingPhotos=[]; closeSheet(); toast("보고했어요. 방장이 보고 보상을 정해요."); },
+  claimApprove(el){ const q=state.quests.find(x=>x.id===el.dataset.id); if(!q) return;
+    openSheet(`<h3>💰 보상 정하기</h3><p class="hint" style="margin-top:-6px">${esc(nameOf(q.assigneeId))} 님의 ‘${esc(q.title)}’ 보고예요. 얼마를 줄지 정해 주세요.</p>
+    <div class="two"><div class="field"><label for="caCoin">코인</label><input id="caCoin" type="number" min="0" value="10" inputmode="numeric"></div><div class="field"><label for="caXp">경험치</label><input id="caXp" type="number" min="0" value="20" inputmode="numeric"></div></div>
+    <div class="actions"><button class="btn mint" data-act="claimApproveGo" data-id="${q.id}">승인하고 주기</button>${closeBtn}</div>`); },
+  claimApproveGo(el){ const coins=Math.max(0,num("#caCoin")), xp=Math.max(0,num("#caXp")); let who="";
+    commit(s=>{ const q=s.quests.find(x=>x.id===el.dataset.id); if(!q||q.status!=="review"||!q.claim) return; q.rewardCoins=coins; q.rewardXp=xp; q.creatorId=viewerId; who=grantQuest(s,q); bump(s,viewerId,"questReview"); notify(s,q.assigneeId,"🏆",`코인 요청 ‘${q.title}’이(가) 승인됐어요: 코인 ${coins}, 경험치 ${xp}`,"q:"+q.id); },{reason:"코인 요청 승인"});
+    closeSheet(); toast(`${who} 님에게 코인 ${coins}, 경험치 ${xp}를 줬어요.`); },
+  async feedClear(){ if(!(await ask("내 알림 목록을 모두 지울까요? (다른 가족의 알림은 그대로예요)"))) return; commit(s=>{ const m=s.members.find(x=>x.id===viewerId); if(m){ m.feedClear=Date.now(); m.feedSeen=Date.now(); } }); feedSheet(); },
   extWinSave(){ const v=Math.max(1,Math.min(168,parseInt($("#extWinIn").value,10)||24)); commit(s=>{ s.extWindowH=v; }); toast(`연장 신청 가능 시간을 ${v}시간으로 저장했어요.`); },
   rkOff(el){ rkOff=Math.max(0,rkOff+parseInt(el.dataset.d,10)); render(); },
   rkGo(el){ rkOff=parseInt(el.dataset.i,10)||0; render(); window.scrollTo({top:0,behavior:"smooth"}); },
@@ -5689,6 +5804,8 @@ document.addEventListener("change",ev=>{
   if(ev.target.id==="qRep"){ const d=$("#repDays"), b=$("#dueBox"), t=$("#repTimeBox"); if(d) d.hidden=ev.target.value!=="weekly"; if(b) b.hidden=!!ev.target.value; if(t) t.hidden=!ev.target.value; }
   if(ev.target.id==="ci_type"){ const v=ev.target.value; const e=$("#ciEvent"), l=$("#ciLock"); if(e) e.hidden=v!=="event"; if(l) l.hidden=v!=="freeze"; }
   if(ev.target.id==="gKind"){ const v=ev.target.value; [["#tkOpts","ticket"],["#ciOpts","care"],["#chOpts","char"]].forEach(([id,k])=>{ const t=$(id); if(t) t.hidden=v!==k; }); }
+  if(ev.target.id==="gFiles"&&ev.target.files.length){ const fs_=[...ev.target.files].slice(0,Math.max(0,MAX_PHOTOS-pendingPhotos.length)); if(fs_.length<ev.target.files.length) toast(`사진은 ${MAX_PHOTOS}장까지예요.`);
+    Promise.all(fs_.map(f=>shrink(f))).then(bs=>{ pendingPhotos.push(...bs); renderPvs(); }); ev.target.value=""; return; }
   if(ev.target.id==="gFile"&&ev.target.files[0]){
     const f=ev.target.files[0];
     shrink(f).then(b=>{ pendingPhoto=b; dropPhoto=false; const u=URL.createObjectURL(b); $("#pv").innerHTML=`<img src="${u}" alt="미리보기">`; const c=$("#clrPhoto"); if(c) c.hidden=false; });
