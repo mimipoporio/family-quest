@@ -1704,6 +1704,36 @@ body[data-tab="pet"] .bell,body[data-tab="pet"] .viewer select{background:var(--
 .pbg-bar i{display:block;height:100%;border-radius:6px;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 4px,transparent 4px 8px);transition:width .5s}
 .g-food .pbg-bar i{background-color:#FFC86B} .g-clean .pbg-bar i{background-color:#7CC8F2} .g-mood .pbg-bar i{background-color:#F58BB4} .g-grow .pbg-bar i{background-color:#8ED6A4} .g-hp .pbg-bar i{background-color:#FF7A7A} .g-trust .pbg-bar i{background-color:#B49CFF}
 .askbar.crisis{border-color:#F08AA6} .pb-warn .btn{margin-top:6px}
+/* 홈: 오늘 챙길 것 */
+.todo{padding:6px 12px 8px;margin-top:12px} .todo .th{display:flex;align-items:center;gap:8px;padding:6px 2px 4px;font-family:var(--head);font-size:1.05rem}
+.trow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line);padding:9px 2px;font-size:.9rem;color:var(--ink)}
+.trow .ti{width:26px;text-align:center;font-size:1.1rem;flex:none} .trow .tt{flex:1;min-width:0;line-height:1.35} .trow .tc{color:var(--muted);flex:none}
+.trow.urgent .tt{font-weight:700;color:#C8324F} :root[data-theme="dark"] .trow.urgent .tt{color:#FF8FA8} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .trow.urgent .tt{color:#FF8FA8}}
+.gline{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;padding:10px 14px;font-size:.9rem;color:var(--ink)} .gline small{flex:1;min-width:0;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 안내 문구 */
+.tip{display:flex;gap:8px;align-items:flex-start} .tip .tipx{margin-left:auto;flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:.72rem;color:var(--muted)}
+/* 퀘스트 카드 접기 */
+.card.q .qsum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:6px;font-size:.84rem;color:var(--sub)} .card.q .qsum b{color:var(--ink);font-weight:600} .card.q .qsum .hot{color:#C8324F;font-weight:700}
+.card.q .qfoot{display:flex;align-items:center;gap:8px;margin-top:10px} .card.q .qfoot .qtog{margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.78rem;color:var(--sub);flex:none}
+.card.q .qmore{margin-top:4px}
+/* 상점 구분 */
+.shopbar{display:flex;align-items:center;gap:8px;margin-bottom:10px} .shopbar .seg{flex:1;margin:0} .shopbar .coinpill{flex:none;font-family:var(--head);font-size:1.05rem}
+.gbcard .order .pic{font-size:1.6rem} .gbcard .rewards .chip{font-size:.74rem}
+.wheelov{position:fixed;inset:0;z-index:60;background:rgba(20,10,30,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.wheelov h3{color:#fff;margin:0;font-family:var(--head);font-size:1.3rem;text-align:center}
+.wheelwrap{position:relative;width:min(300px,82vw);height:min(300px,82vw)}
+.wheelwrap .ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid #fff;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));z-index:2}
+.wheelwrap svg{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 8px #fff,0 10px 30px rgba(0,0,0,.5);transition:transform 4.2s cubic-bezier(.12,.75,.1,1)}
+.wheelwrap .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.wheelov .legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:360px}
+.wheelov .legend span{background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:3px 9px;font-size:.78rem}
+.wheelov .btn{min-width:160px}
+.slotov .reels{display:flex;gap:10px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.slotov .reel{width:78px;height:92px;border-radius:12px;background:linear-gradient(#f3f3f3,#fff 30%,#fff 70%,#e9e9e9);border:3px solid #FFC94D;display:flex;align-items:center;justify-content:center;font-size:2.6rem;overflow:hidden}
+.slotov .reel.spin{animation:reelblur .12s linear infinite} @keyframes reelblur{0%{transform:translateY(-6px);filter:blur(1px)}100%{transform:translateY(6px);filter:blur(1px)}}
+.slotov .reel.hit{border-color:#FF5C8A;box-shadow:0 0 0 3px rgba(255,92,138,.35)}
+.boxov .bx{font-size:7rem;line-height:1;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))} .boxov .bx.shake{animation:bxshake .9s ease-in-out 2} @keyframes bxshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg) scale(1.1)}80%{transform:rotate(6deg)}}
+.pdrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)} .pdrow:last-child{border-bottom:0} .pdrow .ie{font-size:1.6rem;width:40px;text-align:center} .pdrow .ii{flex:1;min-width:0} .pdrow .ii small{display:block;color:var(--muted);font-size:.75rem}
 .pb-warn{margin-top:10px;border-radius:12px;padding:8px 10px;background:#FFE4EA;color:#B23A5B;font-size:.85rem;border:2px dashed #F08AA6}
 .pbs-more{margin-top:10px;border-top:2px dashed var(--pb-soft);padding-top:8px}
 .pbs-more summary{cursor:pointer;font-size:.82rem;color:var(--pb-sub);list-style:none;text-align:center}
@@ -1984,15 +2014,15 @@ let db=null, ref=null, assets=null, offline=false, state=null, loaded=false;
 /* ---------- Firebase (앱용 공유 DB) ----------
    방 코드(8자리)가 곧 가족의 열쇠예요. 모든 데이터는 rooms/<방코드>/ 아래에 저장돼요. */
 const FB_CONFIG={apiKey:"AIzaSyC7PcW2jG32Ebb78UDaEQ2IPyt9MDelAs8",authDomain:"family-quest-ad893.firebaseapp.com",projectId:"family-quest-ad893",storageBucket:"family-quest-ad893.firebasestorage.app",messagingSenderId:"649105509020",appId:"1:649105509020:web:4968ea04c5e6215f1c3b59"};
-const FB_VER="13.0.0"; const APP_VER="v103";
-let netFail=false; let fb=null, fs=null, roomCode=null, gate=false, gateBusy=false, backend="none";
+const FB_VER="13.0.0"; const APP_VER="v116";
+let netFail=false, previewMode=false, netFailMsg=""; let fb=null, fs=null, roomCode=null, gate=false, gateBusy=false, backend="none";
 const roomNorm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const roomValid=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
 const roomPretty=c=>c?c.slice(0,4)+"-"+c.slice(4):"";
 function showNetBar(){ if($("#netBar")) return; const b=document.createElement("div"); b.id="netBar"; b.setAttribute("role","alert"); b.innerHTML=`<span>📡 인터넷 연결을 확인해 주세요.</span><button class="btn mint" data-act="netRetry">다시 시도</button>`; document.body.appendChild(b); }
 function hideNetBar(){ const b=$("#netBar"); if(b) b.remove(); }
 function renderNetFail(){ $("#tabs").hidden=true; $("#viewerBox").innerHTML="";
-  $("#main").innerHTML=`<div class="netfail"><div><div class="ic">📡</div><h2>인터넷 연결을 확인해 주세요</h2><p>서버에 연결할 수 없어서 방을 불러오지 못했어요.<br>와이파이나 데이터 연결을 확인한 뒤 다시 시도해 주세요.</p><button class="btn pink" data-act="netRetry">다시 시도</button></div></div>`; }
+  $("#main").innerHTML=`<div class="netfail"><div><div class="ic">📡</div><h2>${netFailMsg?"미리보기를 열지 못했어요":"인터넷 연결을 확인해 주세요"}</h2><p>${netFailMsg?esc(netFailMsg):"서버에 연결할 수 없어서 방을 불러오지 못했어요.<br>와이파이나 데이터 연결을 확인한 뒤 다시 시도해 주세요."}</p><button class="btn pink" data-act="netRetry">다시 시도</button></div></div>`; }
 function loadScript(src){ return new Promise((ok,no)=>{ const t=document.createElement("script"); t.src=src; t.onload=ok; t.onerror=()=>no(new Error("load "+src)); document.head.appendChild(t); }); }
 async function loadFirebase(){
   if(window.firebase?.firestore) return true;
@@ -2090,7 +2120,7 @@ function unseenNotices(m){ if(!m||!state) return 0; return state.notices.filter(
 function normalize(s){
   if(!s) return s;
   s.members=s.members||[]; s.quests=s.quests||[]; s.ledger=s.ledger||[]; s.checklists=s.checklists||{};
-  s.titles=s.titles||[]; s.shop=s.shop||[]; s.orders=s.orders||[];
+  s.titles=s.titles||[]; s.shop=s.shop||[]; s.orders=s.orders||[]; s.couponBoxes=s.couponBoxes||[]; s.wheels=s.wheels||[]; s.boxes=s.boxes||[]; s.slots=s.slots||[];
   s.packs=s.packs||[]; s.notices=s.notices||[]; s.repeats=s.repeats||[]; s.feed=s.feed||[]; s.chars=s.chars||[]; s.careItems=s.careItems||[]; if(!s.builtinsAdded&&s.careItems){ s.careItems.push(...BUILTIN_ITEMS.map(x=>({...x}))); s.builtinsAdded=true; }
   if(!s.econ3){ s.econ3=true; seedKitchen(s); }
   if(!Array.isArray(s.shops)) s.shops=JSON.parse(JSON.stringify(DEF_SHOPS));
@@ -2318,21 +2348,27 @@ async function wipeAll(){ while(flushing) await sleep(150); await takeLock(); co
   for(const path of Object.keys(P)) if(path!==CORE) await retry(()=>db.doc(path).delete()).catch(()=>{});
   await retry(()=>ref.delete()).catch(()=>{}); freeLock(); }
 async function init(){
-  netFail=false; hideNetBar(); viewerId=lsGet("fq-viewer"); loginId=lsGet("fq-login"); roomCode=roomNorm(lsGet("fq-room")); if(!roomValid(roomCode)) roomCode=null; render();
-  const hasClaude=typeof claude!=="undefined"&&claude&&typeof claude.use==="function";
+  netFail=false; netFailMsg=""; hideNetBar(); viewerId=lsGet("fq-viewer"); loginId=lsGet("fq-login"); roomCode=roomNorm(lsGet("fq-room")); if(!roomValid(roomCode)) roomCode=null; render();
+  // 아티팩트 뷰어는 window.claude를 조금 늦게 넣기도 해요 → 최대 4초 기다려요
+  const inFrame=(()=>{ try{ return window.top!==window.self; }catch(e){ return true; } })();
+  const okClaude=()=>typeof window.claude!=="undefined"&&window.claude&&typeof window.claude.use==="function";
+  if(!okClaude()&&inFrame) for(let i=0;i<20&&!okClaude();i++) await new Promise(r=>setTimeout(r,200));
+  const hasClaude=okClaude(); let claudeErr=null;
   if(hasClaude) claude.use("downloads").then(d=>{ dlFn=d; }).catch(()=>{ dlFn=null; });
   if(hasClaude) claude.use("sample").then(f=>{ sampleFn=f; if(tab==="pet") render(); }).catch(()=>{ sampleFn=null; });
+  // 0) 클로드 아티팩트 안에서는 아티팩트 저장소로 미리보기 (가족 데이터와는 별개 · 실제 사용은 GitHub Pages/앱에서)
+  if(hasClaude){ claude.use("assets").then(a=>{ assets=a; if($(".photo")) render(); }).catch(()=>{ assets=null; }); try{ db=await claude.use("db"); }catch(e){ db=null; claudeErr=e; console.warn("artifact db failed",e); }
+    if(db){ backend="claude"; previewMode=true; connectRoom(db); return; } }
   // 1) Firebase
   let okFb=false; try{ okFb=await loadFirebase(); }catch(e){ okFb=false; }
   if(okFb){ try{ fb=firebase.apps?.length?firebase.app():firebase.initializeApp(FB_CONFIG); fs=fb.firestore();
       const auth=fb.auth(); if(!auth.currentUser) await auth.signInAnonymously(); backend="fb"; }catch(e){ console.warn("firebase init failed",e); backend="none"; } }
+  if(backend!=="fb"&&(hasClaude||inFrame)){ netFail=true; loaded=true; netFailMsg=(hasClaude?`아티팩트 임시 저장소를 열지 못했어요 (${claudeErr?.message||claudeErr||"알 수 없는 이유"}). 패널을 닫았다 다시 열거나 새로고침해 주세요.`:"아티팩트 뷰어 런타임이 들어오지 않았어요. 새로고침해 주세요.")+` [진단 ${APP_VER} · 런타임 ${hasClaude?"있음":"없음"} · iframe ${inFrame?"예":"아니오"} · ${location.host||"file"}]`; render(); return; }
   if(backend==="fb"){
     assets=cloudinaryAssets();
     if(!roomCode){ gate=true; loaded=true; render(); return; }
     connectRoom(roomDb(roomCode)); return;
   }
-  // 2) 클로드 아티팩트 안: 아티팩트 DB
-  if(hasClaude){ claude.use("assets").then(a=>{ assets=a; if($(".photo")) render(); }).catch(()=>{ assets=null; }); try{ db=await claude.use("db"); }catch(e){ db=null; } if(db){ backend="claude"; connectRoom(db); return; } }
   // 3) 서버에 닿지 못함 → 안내 + 다시 시도 (기기 전용 저장은 하지 않아요: 가족 공유 데이터와 어긋나는 걸 막기 위해)
   netFail=true; loaded=true; render();
 }
@@ -2414,6 +2450,7 @@ function fixViewer(){ if(!state) return; const L=loginM(); if(!L){ loginId=null;
 
 /* ---------- counts for badges ---------- */
 function pendingForOwner(){ return state.orders.filter(o=>o.status==="requested").length; }
+function cpSync(s,o,st){ if(o.kind!=="coupon") return; const mm=s.members.find(x=>x.id===o.buyerId), c=(mm?.coupons||[]).find(x=>x.id===o.couponId); if(c) c.status=st; }
 const packById=id=>state?.packs.find(p=>p.id===id);
 function ticketCount(m){ if(!m) return 0; return Object.entries(m.tickets||{}).reduce((a,[k,v])=>a+(packById(k)?v:0),0); }
 function cardPic(c){ const ok=c&&isBlob(c.photo);
@@ -2440,6 +2477,7 @@ function toConfirm(){ return state.orders.filter(o=>o.buyerId===viewerId&&o.stat
 
 /* ---------- render ---------- */
 function render(){
+  if(previewMode&&!$("#pvBar")){ const b=document.createElement("div"); b.id="pvBar"; b.setAttribute("role","status"); b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#3E4A70;color:#fff;font-size:.78rem;text-align:center;padding:4px 8px;pointer-events:none"; b.textContent="👀 미리보기 · 아티팩트 안에서는 가족 데이터와 별개인 임시 저장소를 써요. 실제 사용은 앱(GitHub Pages)에서 해 주세요."; document.body.appendChild(b); }
   if(tab==="check") tab="home";
   const main=$("#main"); $("#fabSlot").innerHTML=""; $("#composerSlot").innerHTML="";
   if(!loaded){ main.innerHTML='<div class="loading">불러오는 중…</div>'; return; }
@@ -2453,7 +2491,7 @@ function render(){
   document.body.dataset.tab=tab; main.innerHTML=banner+(views[tab]||homeHTML)();
   if(tab==="home") scrollChat();
   if(tab==="home"||tab==="quests") $("#fabSlot").innerHTML='<button class="fab" data-act="newQuest" aria-label="퀘스트 등록">＋</button>';
-  if(tab==="shop"&&isOwner(me())) $("#fabSlot").innerHTML='<button class="fab" data-act="newGoods" aria-label="상품 올리기">＋</button>';
+  if(tab==="shop"&&isOwner(me())) $("#fabSlot").innerHTML=`<button class="fab" data-act="${shopSeg==="gacha"?"newGacha":shopSeg==="coupon"?"cbNew":"newGoods"}" aria-label="만들기">＋</button>`;
   runMaint();
   checkLevelUp();
   questResultCheck();
@@ -2533,7 +2571,8 @@ function questCard(q){
   const mine=q.creatorId===viewerId;
   if(q.status==="open") actions=mine?`${isOwner(me())?`<button class="btn mint sm" data-act="accept" data-id="${q.id}">🙋 내가 할게요</button>`:""}<button class="btn ghost sm" data-act="qeOpen" data-id="${q.id}">✏️ 수정</button><button class="btn ghost sm" data-act="cancelQuest" data-id="${q.id}">등록 취소</button>`:`<button class="btn mint sm" data-act="accept" data-id="${q.id}">수락하기</button>`;
   if(q.status==="in_progress"&&q.assigneeId===viewerId) actions=q.edit?"":`<button class="btn pink sm" data-act="submit" data-id="${q.id}">완료 제출</button>${q.forced?"":`<button class="btn ghost sm" data-act="giveup" data-id="${q.id}">포기</button>`}`;
-  if(isOwner(me())&&!mine&&q.status!=="done"&&(isMaster(me())||!isMaster(member(q.creatorId)))) actions+=`<button class="btn ghost sm" data-act="qRemove" data-id="${q.id}">🗑 내리기</button>`;
+  if(isOwner(me())&&q.status!=="done"&&!(mine&&q.status==="open")&&(isMaster(me())||!isMaster(member(q.creatorId)))) actions+=`<button class="btn ghost sm" data-act="qRemove" data-id="${q.id}">🗑 내리기</button>`;
+  if(isOwner(me())&&q.repeatId&&(state.repeats||[]).some(r=>r.id===q.repeatId)) actions+=`<button class="btn ghost sm" data-act="repEdit" data-id="${q.repeatId}">🔁 반복 설정</button>`;
   if(q.status==="in_progress"&&mine&&!q.edit&&q.assigneeId!==viewerId) actions+=`<button class="btn ghost sm" data-act="qeOpen" data-id="${q.id}">✏️ 수정 요청</button>`;
   if(q.status==="review"&&(mine||(q.claim&&isOwner(me())))) actions=q.claim?`<button class="btn mint sm" data-act="claimApprove" data-id="${q.id}">💰 보상 정하고 승인</button><button class="btn ghost sm" data-act="reject" data-id="${q.id}">반려</button>`:`<button class="btn mint sm" data-act="approve" data-id="${q.id}">승인하고 보상 주기</button><button class="btn ghost sm" data-act="reject" data-id="${q.id}">반려</button>`;
   if(q.rejectNote&&q.status==="in_progress") extra+=`<div class="note bad">반려 사유: ${esc(q.rejectNote)}</div>`;
@@ -2555,9 +2594,20 @@ function questCard(q){
   if(q.claim) extra=`<div class="rewards"><span class="chip claim">💰 코인 요청 · ${esc(nameOf(q.assigneeId))}</span>${q.status==="review"?'<span class="chip">보상은 방장이 정해요</span>':""}</div>`+extra;
   else if(q.kind==="personal") extra=`<div class="rewards"><span class="chip personal">📜 개인 의뢰 · ${esc(nameOf(q.creatorId))}</span></div>`+extra;
   if(q.forced&&q.status!=="done") extra=`<div class="rewards"><span class="chip forced">🚨 강제 퀘스트 · ${esc(nameOf(q.assigneeId))}</span>${[q.failCoins?`코인 -${q.failCoins}`:"",q.failXp?`경험치 -${q.failXp}`:"",q.failPet?`캐릭터 -${q.failPet}`:""].filter(Boolean).map(t=>`<span class="chip pen">⚠️ ${t}</span>`).join("")}</div>`+extra;
+  // 접힌 카드: 제목 + 한 줄 요약 + 주요 버튼 1개. 나머지는 ‘자세히’
+  const who=q.status==="open"?viewerId:q.assigneeId, rx=q.rewardXp!==undefined&&cutFor(q,who)&&who===viewerId?effXp(q,who):q.rewardXp, rc=q.rewardXp!==undefined&&cutFor(q,who)&&who===viewerId?effCoins(q,who):q.rewardCoins;
+  const tk=q.rewardTickets&&packById(q.rewardTickets.packId), ci=q.rewardItems&&careById(q.rewardItems.itemId), left=q.due?q.due-Date.now():null;
+  const sum=[rx?`✦ <b>${rx}</b>`:"",rc?`● <b>${rc}</b>`:"",tk?`🎫 ${q.rewardTickets.count}`:"",ci?`${esc(ci.emoji)} ${q.rewardItems.count}`:"",q.rewardTitleId?"🏅 칭호":"",
+    q.due&&q.status!=="done"&&q.status!=="expired"?`<span class="${left!==null&&left<3*3600000?"hot":""}">⏰ ${dueText(q)}</span>`:"", q.forced?"🚨 강제":q.claim?"💰 코인 요청":q.kind==="personal"?"📜 의뢰":"", q.repeatId?"🔁":"", failOf(q)>0&&(q.status==="open"||q.status==="in_progress")?`<span class="hot">⚠️ -${failOf(q)}</span>`:""].filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
+  const btns=actions?actions.split("</button>").filter(Boolean).map(x=>x+"</button>"):[], primary=btns[0]||"", rest=btns.slice(1).join("");
+  const attention=!!(q.rejectNote&&q.status==="in_progress")||(nearFail(q)&&q.assigneeId===viewerId)||!!q.edit||q.ext?.status==="requested"||q.ext?.status==="offered"||q.status==="review"&&(mine||(q.claim&&isOwner(me())));
+  const open=qOpen.has(q.id)||attention, hasMore=!!(q.desc||extra||rest);
   return `<article class="card q ${cls} ${q.forced?"forced":""}" data-qid="${q.id}">${stamp}<div class="qt">${esc(q.title)}</div><div class="meta">${st} · ${meta}</div>
-  ${q.desc?`<div class="desc">${esc(q.desc)}</div>`:""}${rewardChips(q)}${extra}${actions?`<div class="actions">${actions}</div>`:""}</article>`;
+  <div class="qsum">${sum}</div>
+  ${open?`<div class="qmore">${q.desc?`<div class="desc">${esc(q.desc)}</div>`:""}${rewardChips(q)}${extra}${rest?`<div class="actions">${rest}</div>`:""}</div>`:""}
+  ${primary||hasMore?`<div class="qfoot">${primary}${hasMore?`<button class="qtog" data-act="qToggle" data-id="${q.id}" aria-expanded="${open}">${open?"접기 ▴":"자세히 ▾"}</button>`:""}</div>`:""}</article>`;
 }
+const qOpen=new Set();
 const qlist=(a,e)=>a.length?a.map(questCard).join(""):`<div class="empty">${e}</div>`;
 /* ---------- 퀘스트 수정 / 수정 요청 ---------- */
 const QF=["title","desc","rewardXp","rewardCoins","rewardTitleId","rewardTickets","rewardItems","due"];
@@ -2613,31 +2663,34 @@ function noticeCard(n,m){
   return `<button class="notice ${n.pin?"pin":""}" data-act="noticeView" data-id="${n.id}"><div class="nt">${n.pin?"📌":""}${esc(n.title)}${n.ts>(m.noticeSeen||0)?'<span class="newtag">NEW</span>':""}</div>
   ${n.body?`<div class="nb">${esc(n.body)}</div>`:""}<div class="nd">${fmtTime(n.ts)}</div></button>`;
 }
+let tipsOn=lsGet("fq-tips")!=="0", homeMore=false;
+const tip=t=>tipsOn?`<p class="hint tip">${t}<button class="tipx" data-act="tipsOff" aria-label="안내 문구 모두 숨기기">안내 숨기기</button></p>`:"";
+function todoRows(){ const m=me(), Q=state.quests, owner=isOwner(m), rows=[]; const add=(ic,t,act,data,urgent)=>rows.push({ic,t,act,data:data||{},urgent:!!urgent});
+  for(const p of alivePets()){ if(activeRaidOf(p)) add("🐺",`${p.nick} 집에 습격 — 지키러 가기`,"goPet",{id:p.id},1); if(nmActive(p)) add("😢",`${p.nick} 악몽 — 달래 주기`,"goPet",{id:p.id},1); if(p.sick) add("🤒",`${p.nick} 아픔 — 약 먹이기 또는 씻기기`,"goPet",{id:p.id}); }
+  myPets().filter(p=>p.away&&!p.dead).forEach(p=>add("🏚️",`${p.nick} 가출 — 선물 들고 찾아가기`,"goPet",{id:p.id},1));
+  if(myConflicts().some(c=>!c.med[viewerId])) add("⚡","캐릭터끼리 다툼 — 중재하기","goPetTab",{},1);
+  Q.filter(q=>q.assigneeId===viewerId&&q.status==="in_progress"&&(nearFail(q)||q.forced)).sort((a,b)=>(a.due||Infinity)-(b.due||Infinity)).forEach(q=>{ const pen=[failOf(q)?`코인 -${failOf(q)}`:"",q.failXp?`경험치 -${q.failXp}`:"",q.failPet?`캐릭터 -${q.failPet}`:""].filter(Boolean).join(" "); add(q.forced?"🚨":"⏰",`${q.forced?"강제 · ":""}‘${q.title}’${q.due?` · ${dueText(q)}`:""}${pen?` · 안 하면 ${pen}`:""}`,"goQuestId",{id:q.id},nearFail(q)||q.forced); });
+  if(m.role==="member") Q.filter(ownerDoing).forEach(q=>add("👑",`방장이 ‘${q.title}’ 하는 중${q.rewardCoins>0?` · 끝내면 모두 코인 -${q.rewardCoins}`:""} — 먼저 끝내고 제출`,"goQuestOpen",{id:q.id},1));
+  needyPets().forEach(({p,n})=>add(n.lv>=2?"🍙":"💗",needLine(p,n),"goPet",{id:p.id},n.lv>=2));
+  if(owner&&pendingForOwner()) add("🔔",`구매·쿠폰 요청 ${pendingForOwner()}건 — 지급 처리하기`,"goOrders");
+  const judge=reviewList().length; if(judge) add("⚖️",`심사 기다리는 퀘스트 ${judge}건`,"goQuests",{k:"review"});
+  const late=myProgress().late.length; if(late) add("⏳",`기한 지난 내 퀘스트 ${late}건 — 연장 신청 또는 정리`,"goQuests",{k:"progress"});
+  const eReq=Q.filter(q=>q.assigneeId===viewerId&&q.status==="in_progress"&&q.edit).length; if(eReq) add("✏️",`퀘스트 수정 요청 ${eReq}건 — 승낙/거절`,"goQuests",{k:"progress"});
+  if(toConfirm()) add("🎁",`받을 물건 ${toConfirm()}건 — 받았으면 ‘받았어요’`,"goShop");
+  if((m.pending||[]).length) add("🎉",`뽑기 당첨품 ${(m.pending||[]).length}건 — 인벤토리에서 지급받기`,"goBag",{seg:"pending"});
+  if(ticketCount(m)) add("🎫",`가챠 티켓 ${ticketCount(m)}장 — 인벤토리에서 뜯기`,"goBag",{seg:"tickets"});
+  return rows; }
+function todoHTML(){ const rows=todoRows(); if(!rows.length) return ""; const N=homeMore?rows.length:4;
+  return `<section class="card todo" aria-label="오늘 챙길 것"><div class="th"><b>오늘 챙길 것</b><span class="count">${rows.length}</span></div>${rows.slice(0,N).map(r=>`<button class="trow ${r.urgent?"urgent":""}" data-act="${r.act}" ${Object.entries(r.data).map(([k,v])=>`data-${k}="${esc(String(v))}"`).join(" ")}><span class="ti">${r.ic}</span><span class="tt">${esc(r.t)}</span><span class="tc">›</span></button>`).join("")}${rows.length>4?`<button class="morebtn" data-act="homeMore">${homeMore?"접기":`더 보기 (${rows.length-4})`}</button>`:""}</section>`; }
 function homeHTML(){
   const m=me(); if(!m) return "";
   const Q=state.quests, owner=isOwner(m);
-  const doing=Q.filter(q=>q.assigneeId===viewerId&&q.status==="in_progress");
-  const waiting=Q.filter(q=>q.assigneeId===viewerId&&q.status==="review");
-  const judge=Q.filter(q=>q.creatorId===viewerId&&(q.status==="review"||(q.status==="expired"&&q.ext?.status==="requested")));
-  const late=myProgress().late;
-  const ownJobs=m.role==="member"?Q.filter(q=>ownerDoing(q)):[];
-  const forcedMine=Q.filter(q=>q.forced&&q.status==="in_progress"&&q.assigneeId===viewerId);
-  let alerts=forcedMine.map(q=>`<button class="alert failalert" data-act="goQuests" data-k="progress">🚨 <span><b>강제 퀘스트: ‘${esc(q.title)}’</b><br>${q.due?`${dueText(q)} · `:""}${[q.failCoins?`코인 -${q.failCoins}`:"",q.failXp?`경험치 -${q.failXp}`:"",q.failPet?`캐릭터 상태 -${q.failPet}`:""].filter(Boolean).join(", ")||"꼭 해 주세요"}</span></button>`).join("")+ownJobs.map(q=>`<button class="alert ownalert" data-act="goQuestOpen" data-id="${q.id}">👑 <span><b>방장이 ‘${esc(q.title)}’ 퀘스트를 수행 중이에요!</b><br>먼저 처리하고 보고하세요. ${q.rewardCoins>0?`방장이 끝내면 멤버 모두 코인 -${q.rewardCoins}`:"먼저 끝내면 내가 보상을 받아요"} · 다 했으면 눌러서 제출</span></button>`).join("")+needyPets().map(({p,n})=>`<button class="alert petalert lv${n.lv}" data-act="goPet" data-id="${p.id}"><span class="pa-pic">${petPicHTML(p)}</span><span><b>${needLine(p,n)}</b><br>눌러서 바로 밥 주러 가요.</span></button>`).join("");
-  alerts=Q.filter(q=>q.assigneeId===viewerId&&nearFail(q)).map(q=>`<button class="alert failalert" data-act="goQuestId" data-id="${q.id}">⏰ <span><b>‘${esc(q.title)}’ 곧 실패해요!</b><br>마감 ${fmtDue(q.due)}${failOf(q)?` · 안 하면 코인 -${failOf(q)}`:""}${giveupPen(q)?` · 못 하면 지금 포기 -${giveupPen(q)}`:""}</span></button>`).join("")+alerts;
-  { const cr=[]; for(const p of alivePets()){ if(activeRaidOf(p)) cr.push(`🐺 ${p.nick} 습격 중`); if(nmActive(p)) cr.push(`😢 ${p.nick} 악몽`); if(p.sick) cr.push(`🤒 ${p.nick} 아픔`); } myPets().filter(p=>p.away&&!p.dead).forEach(p=>cr.push(`🏚️ ${p.nick} 가출`)); if(myConflicts().some(c=>!c.med[viewerId])) cr.push("⚡ 다툼 중재 필요");
-    if(cr.length) alerts=`<button class="alert failalert" data-act="goPetTab">🆘 <span><b>캐릭터에게 일이 생겼어요</b><br>${esc(cr.join(" · "))}</span></button>`+alerts; }
-  if(owner&&pendingForOwner()) alerts+=`<button class="alert" data-act="goOrders">🔔 <span><b>구매 요청 ${pendingForOwner()}건</b><br>물건을 주고 ‘지급 완료’를 눌러 주세요.</span></button>`;
-  const eReq=Q.filter(q=>q.assigneeId===viewerId&&q.status==="in_progress"&&q.edit).length;
-  if(judge.length) alerts+=`<button class="alert" data-act="goQuests" data-k="review">⚖️ <span><b>심사·검토 기다리는 퀘스트 ${judge.length}건</b><br>가족이 기다리고 있어요. 눌러서 심사하러 가요.</span></button>`;
-  if(late.length) alerts+=`<button class="alert" data-act="goQuests" data-k="progress">⏳ <span><b>기한이 지난 내 퀘스트 ${late.length}건</b><br>연장을 신청하거나 정리해 주세요.</span></button>`;
-  if(eReq) alerts+=`<button class="alert" data-act="goQuests" data-k="progress">✏️ <span><b>퀘스트 수정 요청 ${eReq}건</b><br>퀘스트 탭 ‘내 진행’에서 승낙하거나 거절해 주세요.</span></button>`;
-  if(ticketCount(m)) alerts+=`<button class="alert" data-act="goBag">🎫 <span><b>가챠 티켓 ${ticketCount(m)}장</b><br>인벤토리에서 뜯어 보세요.</span></button>`;
-  if(toConfirm()) alerts+=`<button class="alert" data-act="goShop">🎁 <span><b>받을 물건 ${toConfirm()}건</b><br>받았다면 상점에서 ‘받았어요’를 눌러 주세요.</span></button>`;
+  const alerts=todoHTML();
   const ns=state.notices.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
   const noticeHTML=`<h2>공지 ${owner?'<button class="h2btn" data-act="noticeNew">＋ 공지 쓰기</button>':""}</h2>
     ${ns.length?ns.slice(0,3).map(n=>noticeCard(n,m)).join("")+(ns.length>3?`<button class="morebtn" data-act="noticeAll">공지 ${ns.length}개 모두 보기</button>`:""):`<div class="empty">${owner?"가족에게 알릴 소식을 올려 보세요.":"아직 공지가 없어요."}</div>`}`;
   const guild=(()=>{ const L=Q.filter(q=>q.status==="open"&&q.kind==="personal").sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)); if(!L.length) return "";
-    return `<div class="guild"><div class="gh"><span>📜 길드 게시판</span><small>개인 의뢰 ${L.length}건</small></div>${L.slice(0,3).map(q=>`<div class="gi"><b>${esc(q.title)}</b><small>${esc(nameOf(q.creatorId))} · ${q.rewardCoins?`● ${q.rewardCoins}`:""}${q.rewardXp?` ✦ ${q.rewardXp}`:""}${q.due?` · ${dueText(q)}`:""}</small></div>`).join("")}<div class="actions" style="margin-top:8px"><button class="btn sm" data-act="goGuild">게시판 보기</button><button class="btn ghost sm" data-act="newQuestKind" data-k="personal">의뢰 올리기</button></div></div>`; })();
+    return `<button class="card gline" data-act="goGuild">📜 <b>개인 의뢰 ${L.length}건</b><small>${esc(L[0].title)} · ${esc(nameOf(L[0].creatorId))}${L.length>1?` 외 ${L.length-1}건`:""}</small><span style="color:var(--muted)">›</span></button>`; })();
   return profileHTML(m)+attendCard(m)+alerts+guild+noticeHTML+checkHTML();
 }
 function myProgress(){ const Q=state.quests; return {
@@ -2655,13 +2708,14 @@ function boardHTML(){ const Q=state.quests, now=Date.now();
       ${doing.length||rev.length?`<ul class="blist">${[...doing,...rev].map(li).join("")}</ul>`:'<p class="hint" style="margin:6px 0 0">지금 하고 있는 퀘스트가 없어요.</p>'}</div>`; }).join("");
   const open=Q.filter(q=>q.status==="open").length;
   return `<p class="hint" style="margin:0 0 8px">누가 어떤 퀘스트를 받아서 하고 있는지 보여요 · 아무도 안 받은 퀘스트 ${open}개</p>${rows}`; }
+let odShow=false;
 function questsHTML(){
   const Q=state.quests; let a;
   if(questSeg==="progress"){ const p=myProgress();
     return `<div class="seg">${segHTML()}</div>`+
       (p.late.length?`<h2 style="margin-top:4px">⏳ 기한이 지난 퀘스트 <span class="count">${p.late.length}</span></h2>${qlist(p.late,"")}`:"")+
-      `<h2 style="margin-top:4px">진행 중 <span class="count">${p.doing.length}</span></h2>${qlist(p.doing,"‘모집 중’에서 수락한 퀘스트가 여기에 와요.")}`+
-      `<h2>심사 받는 중 <span class="count">${p.waiting.length}</span></h2>${qlist(p.waiting,"완료 제출한 퀘스트가 여기서 심사를 기다려요.")}`; }
+      `<h2 style="margin-top:4px">진행 중 <span class="count">${p.doing.length}</span></h2>${qlist(p.doing,"진행 중인 퀘스트가 없어요.")}`+
+      (p.waiting.length?`<h2>심사 받는 중 <span class="count">${p.waiting.length}</span></h2>${qlist(p.waiting,"")}`:""); }
   let openBar="";
   if(questSeg==="open"){ const all=Q.filter(q=>q.status==="open"), catOf=q=>q.kind==="personal"?"personal":q.overdue||q.reopened?"again":q.repeatId?"repeat":"once";
     const cats=[["all","전체"],["repeat","반복"],["once","일회성"],["personal","📜 의뢰"],["again","다시 올라온"]];
@@ -2669,8 +2723,7 @@ function questsHTML(){
     a=openCat==="all"?all:all.filter(q=>catOf(q)===openCat);
     const val=q=>effCoins(q,viewerId)*10+effXp(q,viewerId);
     a=a.slice().sort(openSort==="reward"?(x,y)=>val(y)-val(x):openSort==="due"?(x,y)=>(x.due||Infinity)-(y.due||Infinity)||(y.createdAt||0)-(x.createdAt||0):(x,y)=>(y.reopened||y.createdAt||0)-(x.reopened||x.createdAt||0));
-    openBar=`<div class="ocats">${cats.map(([k,l])=>{ const n=k==="all"?all.length:all.filter(q=>catOf(q)===k).length; return `<button class="${openCat===k?"on":""}" data-act="openCat" data-k="${k}">${l}<span class="n">${n}</span></button>`; }).join("")}</div>
-    <div class="osort"><label for="openSort">정렬</label><select id="openSort">${[["new","새로 올라온 순"],["reward","보상 많은 순"],["due","마감 가까운 순"]].map(([k,l])=>`<option value="${k}" ${openSort===k?"selected":""}>${l}</option>`).join("")}</select></div>`; }
+    openBar=`<div class="ocats" style="overflow-x:auto">${cats.filter(([k])=>k==="all"||all.some(q=>catOf(q)===k)).map(([k,l])=>{ const n=k==="all"?all.length:all.filter(q=>catOf(q)===k).length; return `<button class="${openCat===k?"on":""}" data-act="openCat" data-k="${k}">${l}<span class="n">${n}</span></button>`; }).join("")}<select id="openSort" aria-label="정렬" style="flex:none;border:2px solid var(--line);border-radius:999px;padding:4px 8px;font-size:.8rem;background:var(--surface);color:var(--ink)">${[["new","새 순"],["reward","보상 순"],["due","마감 순"]].map(([k,l])=>`<option value="${k}" ${openSort===k?"selected":""}>${l}</option>`).join("")}</select></div>`; }
   else if(questSeg==="board") return `<div class="seg">${segHTML()}</div>${boardHTML()}`;
   else if(questSeg==="review") a=reviewList();
   else if(questSeg==="mine") a=Q.filter(q=>q.creatorId===viewerId&&(q.status==="open"||q.status==="in_progress"));
@@ -2678,27 +2731,146 @@ function questsHTML(){
   const seg=segHTML();
   const e={open:"모집 중인 퀘스트가 없어요. ＋ 버튼으로 올려 보세요.",review:"심사할 퀘스트가 없어요. 가족이 완료를 제출하면 여기에 와요.",mine:"직접 올린 퀘스트가 아직 없어요. (심사 대기 중인 것은 ‘심사’에 있어요)",done:"완료된 퀘스트가 여기에 쌓여요."}[questSeg];
   const od=questSeg==="open"?Q.filter(stealable).sort((a,b)=>(ownerDoing(b)?1:0)-(ownerDoing(a)?1:0)):[];
-  return `<div class="seg">${seg}</div>${od.length?`<h2 style="margin-top:8px">🏃 다른 사람이 하는 중 <span class="count">${od.length}</span></h2><p class="hint" style="margin-top:-4px">${isOwner(me())?"‘내가 가져가기’를 누르면 그 퀘스트가 내 진행으로 넘어와요. 멤버들에게는 방장이 시작했다는 경고가 가요.":"내가 먼저 끝냈다면 사진과 함께 ‘내가 먼저 해서 제출’로 보고하세요. 승인되면 보상은 내 것이에요."}${od.some(ownerDoing)?" 👑 방장이 하는 퀘스트는 방장이 끝내면 멤버 모두 코인이 빠져요!":""}</p>${od.map(questCard).join("")}<h2>모집 중</h2>`:""}${openBar}${qlist(a,openCat!=="all"&&questSeg==="open"?"이 분류에는 모집 중인 퀘스트가 없어요.":e)}`;
+  const odOpen=odShow||od.some(ownerDoing);
+  return `<div class="seg">${seg}</div>${openBar}${qlist(a,openCat!=="all"&&questSeg==="open"?"이 분류에는 모집 중인 퀘스트가 없어요.":e)}${od.length?`<h2 style="margin-top:14px">🏃 다른 사람이 하는 중 <span class="count">${od.length}</span>${odOpen?"":`<button class="h2btn" data-act="odToggle">펼치기</button>`}</h2>${odOpen?tip(isOwner(me())?"‘내가 가져가기’를 누르면 그 퀘스트가 내 진행으로 넘어오고, 멤버들에게 방장이 시작했다는 알림이 가요.":"내가 먼저 끝냈다면 사진과 함께 ‘내가 먼저 해서 제출’로 보고하세요. 승인되면 보상은 내 것이에요.")+od.map(questCard).join("")+(odShow?'<button class="morebtn" data-act="odToggle">접기</button>':""):""}`:""}`;
 }
 
 /* ---------- shop ---------- */
 const ST={requested:"지급 대기",delivered:"지급됨",confirmed:"거래 완료",cancelled:"취소됨"};
+const CP_ST={held:"보관 중",requested:"지급 대기",delivered:"지급됨 · 받았어요 누르기",used:"사용 완료"};
+const cpPct=(box,row)=>{ const tot=(box.pool||[]).reduce((a,r)=>a+(+r.w||0),0); return tot?Math.round((+row.w||0)/tot*1000)/10:0; };
+function couponBoxCard(box,m,owner){ const pool=box.pool||[], tot=pool.reduce((a,r)=>a+(+r.w||0),0);
+  return `<div class="card gbcard"><div class="order"><div class="pic">${esc(box.emoji||"🎟️")}</div><div class="body"><div class="qt">${esc(box.name)}</div>${box.desc?`<div class="meta">${esc(box.desc)}</div>`:""}<div class="meta">1회 ${coinHTML(box.price)}</div></div></div>
+  <div class="rewards" style="margin-top:8px">${pool.map(r=>`<span class="chip ${r.blank?"pen":""}">${esc(r.emoji||"")} ${esc(r.name)}${owner?` ${cpPct(box,r)}%`:""}</span>`).join("")||'<span class="chip">아직 쿠폰이 없어요</span>'}</div>
+  <div class="actions">${owner?`<button class="btn ghost sm" data-act="cbEdit" data-id="${box.id}">✏️ 수정</button>`:`<button class="btn pink sm" data-act="cbDraw" data-id="${box.id}" ${!tot||m.coins<box.price?"disabled":""}>${!tot?"준비 중":m.coins<box.price?"코인 부족":"🎟️ 뽑기"}</button>`}</div></div>`; }
+function couponsMineHTML(m){ const L=(m.coupons||[]).filter(c=>c.status!=="used").slice().reverse(), used=(m.coupons||[]).filter(c=>c.status==="used").length;
+  if(!L.length&&!used) return "";
+  return `<h2>내 쿠폰 <span class="count">${L.length}</span></h2>${L.map(c=>`<div class="card"><div class="order"><div class="pic">${esc(c.emoji||"🎟️")}</div><div class="body"><div class="qt">${esc(c.name)}</div><div class="meta">${fmtTime(c.ts)} 뽑음 · <span class="status st-${c.status==="held"?"confirmed":c.status}">${CP_ST[c.status]||c.status}</span></div></div></div>
+    ${c.status==="held"?`<div class="actions"><button class="btn pink sm" data-act="cpUse" data-id="${c.id}">🎁 사용 요청</button></div>`:""}</div>`).join("")}${used?`<p class="hint">사용 완료한 쿠폰 ${used}장</p>`:""}`; }
+const WHEEL_COLS=["#FF7EB3","#FFC94D","#7CC4FF","#A98BFF","#4FCFA8","#FFA06B","#F9F871","#8ED6A4"];
+const WHEEL_KINDS=[["item","키우기 아이템"],["coin","코인"],["ticket","가챠 티켓"],["blank","꽝"]];
+function wheelSegLabel(g){ if(g.kind==="blank") return "💨 꽝"; if(g.kind==="coin") return `● 코인 ${g.n||1}`; if(g.kind==="ticket"){ const pk=packById(g.refId); return `🎫 ${pk?pk.name:"티켓"} ${g.n||1}장`; } const it=careById(g.refId); return it?`${it.emoji} ${it.name}${(g.n||1)>1?` ×${g.n}`:""}`:"(지워진 아이템)"; }
+function wheelSegEmoji(g){ if(g.kind==="blank") return "💨"; if(g.kind==="coin") return "●"; if(g.kind==="ticket") return "🎫"; const it=careById(g.refId); return it?it.emoji:"❓"; }
+const wheelOk=g=>g.kind==="blank"||g.kind==="coin"||(g.kind==="ticket"&&packById(g.refId))||(g.kind==="item"&&careById(g.refId));
+function wheelSVG(w){ const segs=(w.segs||[]).filter(wheelOk), tot=segs.reduce((a,g)=>a+(+g.w||0),0)||1; let a0=-90, paths=""; const R=100;
+  segs.forEach((g,i)=>{ const a1=a0+(+g.w||0)/tot*360, big=a1-a0>180?1:0, r0=a0*Math.PI/180, r1=a1*Math.PI/180, mid=(a0+a1)/2*Math.PI/180;
+    const x0=100+R*Math.cos(r0), y0=100+R*Math.sin(r0), x1=100+R*Math.cos(r1), y1=100+R*Math.sin(r1);
+    paths+=`<path d="M100,100 L${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${big} 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${WHEEL_COLS[i%WHEEL_COLS.length]}" stroke="#fff" stroke-width="1.5"/>`;
+    const tx=100+62*Math.cos(mid), ty=100+62*Math.sin(mid); paths+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${segs.length>8?12:16}" text-anchor="middle" dominant-baseline="central">${esc(wheelSegEmoji(g))}</text>`; a0=a1; });
+  return `<svg viewBox="0 0 200 200">${paths}</svg>`; }
+function wheelCard(w,m,owner){ const segs=(w.segs||[]).filter(wheelOk), tot=segs.reduce((a,g)=>a+(+g.w||0),0);
+  return `<div class="card gbcard"><div class="order"><div class="pic">${esc(w.emoji||"🎡")}</div><div class="body"><div class="qt">${esc(w.name)}</div>${w.desc?`<div class="meta">${esc(w.desc)}</div>`:""}<div class="meta">1회 ${coinHTML(w.price)}</div></div></div>
+  <div class="rewards" style="margin-top:8px">${segs.map(g=>`<span class="chip ${g.kind==="blank"?"pen":""}">${esc(wheelSegLabel(g))}${owner&&tot?` ${Math.round((+g.w||0)/tot*1000)/10}%`:""}</span>`).join("")||'<span class="chip">아직 칸이 없어요</span>'}</div>
+  <div class="actions">${owner?`<button class="btn ghost sm" data-act="whEdit" data-id="${w.id}">✏️ 수정</button>`:`<button class="btn pink sm" data-act="whSpin" data-id="${w.id}" ${!tot||m.coins<w.price?"disabled":""}>${!tot?"준비 중":m.coins<w.price?"코인 부족":"🎡 돌리기"}</button>`}</div></div>`; }
+function wheelSheet(id){ const w=id?(state.wheels||[]).find(x=>x.id===id):null; const em=w?.emoji||"🎡";
+  const row=(g)=>`<div class="cbrow" style="margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:12px"><div class="row-inp" style="margin-bottom:6px"><select class="inp whK" style="max-width:130px">${WHEEL_KINDS.map(([k,l])=>`<option value="${k}" ${g?.kind===k?"selected":""}>${l}</option>`).join("")}</select><select class="inp whI" ${g?.kind==="item"||!g?"":"hidden"}>${state.careItems.map(it=>`<option value="${it.id}" ${g?.refId===it.id?"selected":""}>${esc(it.emoji)} ${esc(it.name)}</option>`).join("")}</select><select class="inp whT" ${g?.kind==="ticket"?"":"hidden"}>${state.packs.map(pk=>`<option value="${pk.id}" ${g?.refId===pk.id?"selected":""}>${esc(pk.name)}</option>`).join("")}</select></div>
+    <div class="row-inp"><label style="font-size:.8rem">개수</label><input class="inp whN" type="number" min="1" value="${g?.n||1}" inputmode="numeric" style="max-width:70px"><label style="font-size:.8rem">확률</label><input class="inp whW" type="number" step="any" min="0" value="${g?.w??1}" inputmode="numeric" style="max-width:70px"><span class="pct" style="font-size:.8rem;color:var(--muted);min-width:46px"></span><button type="button" class="btn ghost sm" data-act="cbRowDel">✕</button></div></div>`;
+  openSheet(`<h3>${w?"돌림판 수정":"돌림판 만들기"}</h3>
+  <div class="field"><label>아이콘</label><div class="emojis" id="emPick">${["🎡","🎯","🎰","🎪","🌀","🍀",...SHOP_EMOJI.slice(0,8)].map(e=>`<button type="button" data-act="pickEmoji" data-e="${e}" class="${e===em?"on":""}" aria-label="${e}">${e}</button>`).join("")}</div><input type="hidden" id="gEmoji" value="${em}"></div>
+  <div class="field"><label for="whName">이름</label><input id="whName" maxlength="30" value="${esc(w?.name||"")}" placeholder="예: 행운의 돌림판"></div>
+  <div class="field"><label for="whDesc">설명 (선택)</label><input id="whDesc" maxlength="100" value="${esc(w?.desc||"")}"></div>
+  <div class="field"><label for="whPrice">1회 가격 (코인)</label><input id="whPrice" type="number" min="0" value="${w?.price??20}" inputmode="numeric" style="max-width:140px"></div>
+  <div class="field"><label>칸 목록 · 확률 숫자를 적어요 <span id="whTot" style="font-weight:400;color:var(--muted)"></span></label><div id="whSegs">${(w?.segs||[]).map(row).join("")||row(null)}</div><button type="button" class="btn ghost sm" data-act="whRowAdd">＋ 칸 추가</button><p class="hint">합이 100이 되게 적으면 그 숫자가 그대로 확률(%)이에요. 합이 100이 아니면 비율대로 나눠서 계산해요(오른쪽에 실제 %가 보여요). 키우기 아이템은 관리 → 키우기 → 아이템에서 먼저 만들어 두세요. 당첨된 아이템·티켓·코인은 바로 인벤토리/지갑에 들어가요.</p></div>
+  <div class="actions"><button class="btn pink" data-act="whSave" data-id="${w?.id||""}">${w?"저장":"만들기"}</button>${w?`<button class="btn ghost" data-act="whDel" data-id="${w.id}">삭제</button>`:""}${closeBtn}</div>`);
+  window._whRow=row;
+  const live=()=>{ const rows=[...document.querySelectorAll("#whSegs .cbrow")], ws=rows.map(r=>Math.max(0,parseFloat(r.querySelector(".whW").value)||0)), tot=ws.reduce((a,b)=>a+b,0); rows.forEach((r,i)=>r.querySelector(".pct").textContent=tot?`→ ${Math.round(ws[i]/tot*1000)/10}%`:""); const t=$("#whTot"); if(t) t.textContent=tot?`· 합계 ${Math.round(tot*10)/10}${Math.abs(tot-100)<.01?" ✓":" (100이 아니라 비율로 계산)"}`:""; };
+  $("#whSegs").addEventListener("change",e=>{ const k=e.target.closest(".whK"); if(k){ const r=k.closest(".cbrow"); r.querySelector(".whI").hidden=k.value!=="item"; r.querySelector(".whT").hidden=k.value!=="ticket"; } live(); });
+  $("#whSegs").addEventListener("input",live); $("[data-act=whRowAdd]").addEventListener("click",()=>setTimeout(live,0)); $("#whSegs").addEventListener("click",e=>{ if(e.target.closest("[data-act=cbRowDel]")) setTimeout(live,0); }); live(); }
+function spinWheel(w,idx,done){ const segs=(w.segs||[]).filter(wheelOk), tot=segs.reduce((a,g)=>a+(+g.w||0),0)||1; let a=0, start=0, end=0; segs.forEach((g,i)=>{ const sz=(+g.w||0)/tot*360; if(i===idx){ start=a; end=a+sz; } a+=sz; });
+  const mid=(start+end)/2, jitter=(Math.random()-.5)*(end-start)*.7, target=360*6+(360-(mid+jitter)); // 포인터(위쪽)에 당첨 칸이 오게
+  $("#modalSlot").innerHTML=`<div class="wheelov" role="dialog" aria-modal="true"><h3>${esc(w.emoji||"🎡")} ${esc(w.name)}</h3><div class="wheelwrap"><div class="ptr"></div>${wheelSVG(w)}<div class="hub">${esc(w.emoji||"🎡")}</div></div><div class="legend">${segs.map(g=>`<span>${esc(wheelSegLabel(g))}</span>`).join("")}</div><button class="btn pink" id="whGo">돌리기!</button></div>`;
+  const svg=$(".wheelwrap svg"); $("#whGo").onclick=()=>{ $("#whGo").disabled=true; $("#whGo").textContent="돌아가는 중…"; requestAnimationFrame(()=>{ svg.style.transform=`rotate(${target}deg)`; }); const fin=()=>{ svg.removeEventListener("transitionend",fin); setTimeout(()=>{ closeSheet(); done(); },500); }; svg.addEventListener("transitionend",fin); setTimeout(fin,5000); }; }
+/* ---------- 공용 랜덤 보상 (받을 것 → 인벤토리에서 지급받기) ---------- */
+const rwOk=g=>g.kind==="blank"||g.kind==="coin"||(g.kind==="ticket"&&packById(g.refId))||(g.kind==="item"&&careById(g.refId));
+const rwLabel=g=>wheelSegLabel(g), rwEmoji=g=>wheelSegEmoji(g);
+function rwRow(g){ return `<div class="cbrow" style="margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:12px"><div class="row-inp" style="margin-bottom:6px"><select class="inp rwK" style="max-width:130px">${WHEEL_KINDS.map(([k,l])=>`<option value="${k}" ${g?.kind===k?"selected":""}>${l}</option>`).join("")}</select><select class="inp rwI" ${g?.kind==="item"||!g?"":"hidden"}>${state.careItems.map(it=>`<option value="${it.id}" ${g?.refId===it.id?"selected":""}>${esc(it.emoji)} ${esc(it.name)}</option>`).join("")}</select><select class="inp rwT" ${g?.kind==="ticket"?"":"hidden"}>${state.packs.map(pk=>`<option value="${pk.id}" ${g?.refId===pk.id?"selected":""}>${esc(pk.name)}</option>`).join("")}</select></div>
+  <div class="row-inp"><label style="font-size:.8rem">개수</label><input class="inp rwN" type="number" min="1" value="${g?.n||1}" inputmode="numeric" style="max-width:70px"><label style="font-size:.8rem">확률</label><input class="inp rwW" type="number" step="any" min="0" value="${g?.w??1}" inputmode="numeric" style="max-width:70px"><span class="pct" style="font-size:.8rem;color:var(--muted);min-width:46px"></span><button type="button" class="btn ghost sm" data-act="cbRowDel">✕</button></div></div>`; }
+function rwRead(sel){ return [...document.querySelectorAll(sel+" .cbrow")].map(r=>{ const kind=r.querySelector(".rwK").value; return {id:uid(),kind,refId:kind==="item"?r.querySelector(".rwI").value:kind==="ticket"?r.querySelector(".rwT").value:null,n:Math.max(1,parseInt(r.querySelector(".rwN").value,10)||1),w:Math.max(0,parseFloat(r.querySelector(".rwW").value)||0)}; }).filter(g=>g.w>0&&(g.kind==="blank"||g.kind==="coin"||g.refId)); }
+function rwWire(sel,totSel,addAct){ const live=()=>{ const rows=[...document.querySelectorAll(sel+" .cbrow")], ws=rows.map(r=>Math.max(0,parseFloat(r.querySelector(".rwW").value)||0)), tot=ws.reduce((a,b)=>a+b,0); rows.forEach((r,i)=>r.querySelector(".pct").textContent=tot?`→ ${Math.round(ws[i]/tot*1000)/10}%`:""); const t=$(totSel); if(t) t.textContent=tot?`· 합계 ${Math.round(tot*10)/10}${Math.abs(tot-100)<.01?" ✓":" (비율로 계산)"}`:""; };
+  const box=$(sel); box.addEventListener("change",e=>{ const k=e.target.closest(".rwK"); if(k){ const r=k.closest(".cbrow"); r.querySelector(".rwI").hidden=k.value!=="item"; r.querySelector(".rwT").hidden=k.value!=="ticket"; } live(); }); box.addEventListener("input",live); box.addEventListener("click",e=>{ if(e.target.closest("[data-act=cbRowDel]")) setTimeout(live,0); }); $(`[data-act=${addAct}]`)?.addEventListener("click",()=>setTimeout(live,0)); live(); }
+function rwPick(rows){ const tot=rows.reduce((a,g)=>a+(+g.w||0),0); let r=Math.random()*tot; for(const g of rows){ r-=(+g.w||0); if(r<0) return g; } return rows[rows.length-1]; }
+// 결과를 바로 주지 않고 '받을 것'에 넣어요
+function addPending(s,mm,g,src){ if(!g||g.kind==="blank") return; mm.pending=mm.pending||[]; mm.pending.push({id:uid(),src,kind:g.kind,refId:g.refId||null,n:g.n||1,label:rwLabel(g),emoji:rwEmoji(g),ts:Date.now()}); }
+const pendingKey=p=>p.kind+":"+(p.refId||"");
+function pendingGroups(m){ const g={}; (m.pending||[]).forEach(p=>{ const k=pendingKey(p); (g[k]=g[k]||{key:k,kind:p.kind,refId:p.refId,emoji:p.emoji,name:p.kind==="coin"?"코인":p.kind==="ticket"?(packById(p.refId)?.name||"티켓"):(careById(p.refId)?.name||"(지워진 아이템)"),total:0,cnt:0,ids:[]}); g[k].total+=p.n; g[k].cnt++; g[k].ids.push(p.id); }); return Object.values(g); }
+function pendingHTML(){ const m=me(), G=pendingGroups(m); if(!G.length) return '<div class="empty">받을 것이 없어요. 돌림판·랜덤 상자·슬롯에서 당첨되면 여기에 쌓여요.</div>';
+  return `<div class="card">${G.map(g=>`<div class="pdrow"><div class="ie">${esc(g.emoji)}</div><div class="ii"><b>${esc(g.name)}</b> ×${g.total}<small>${g.cnt}번 당첨 · ${g.kind==="coin"?"지갑으로":g.kind==="ticket"?"티켓함으로":"아이템함으로"} 들어가요</small></div><button class="btn pink sm" data-act="pdClaim" data-key="${esc(g.key)}">지급받기</button></div>`).join("")}</div><p class="hint">지급받기를 눌러야 쓸 수 있어요. 같은 것은 한 번에 여러 개 받을 수 있어요.</p>`; }
+function claimSheet(key){ const m=me(), g=pendingGroups(m).find(x=>x.key===key); if(!g) return;
+  openSheet(`<h3>${esc(g.emoji)} ${esc(g.name)} 지급받기</h3><p class="hint">받을 수 있는 것: ${g.total}개 (${g.cnt}번 당첨분)</p>
+  <div class="field"><label for="pdN">몇 개 받을까요?</label><input id="pdN" type="number" min="1" max="${g.total}" value="${g.total}" inputmode="numeric" style="max-width:140px"></div>
+  <div class="actions"><button class="btn pink" data-act="pdClaimGo" data-key="${esc(key)}">받기</button><button class="btn ghost" data-act="pdClaimAll" data-key="${esc(key)}">전부 받기</button>${closeBtn}</div>`); }
+function claimPending(key,want){ const who=viewerId; let got=0, name="";
+  commit(s=>{ const mm=s.members.find(x=>x.id===who); if(!mm||!mm.pending) return; const list=mm.pending.filter(p=>pendingKey(p)===key).sort((a,b)=>a.ts-b.ts); let left=want;
+    for(const p of list){ if(left<=0) break; const take=Math.min(left,p.n); if(p.kind==="coin") mm.coins+=take; else if(p.kind==="ticket"){ if(!s.packs.some(x=>x.id===p.refId)) { mm.pending=mm.pending.filter(x=>x!==p); continue; } mm.tickets=mm.tickets||{}; mm.tickets[p.refId]=(mm.tickets[p.refId]||0)+take; } else { if(!s.careItems.some(x=>x.id===p.refId)) { mm.pending=mm.pending.filter(x=>x!==p); continue; } mm.items=mm.items||{}; mm.items[p.refId]=(mm.items[p.refId]||0)+take; }
+      p.n-=take; left-=take; got+=take; name=p.label; if(p.n<=0) mm.pending=mm.pending.filter(x=>x!==p); } },{replay:true,reason:"받을 것 지급"});
+  closeSheet(); toast(got?`${got}개 받았어요.`:"받을 게 없어요."); }
+/* ---------- 랜덤 상자 ---------- */
+function boxCard(b,m,owner){ const pool=(b.pool||[]).filter(rwOk), tot=pool.reduce((a,g)=>a+(+g.w||0),0);
+  return `<div class="card gbcard"><div class="order"><div class="pic">${esc(b.emoji||"🎁")}</div><div class="body"><div class="qt">${esc(b.name)}</div>${b.desc?`<div class="meta">${esc(b.desc)}</div>`:""}<div class="meta">1개 ${coinHTML(b.price)}</div></div></div>
+  <div class="rewards" style="margin-top:8px">${pool.map(g=>`<span class="chip ${g.kind==="blank"?"pen":""}">${esc(rwLabel(g))}${owner&&tot?` ${Math.round((+g.w||0)/tot*1000)/10}%`:""}</span>`).join("")||'<span class="chip">아직 내용물이 없어요</span>'}</div>
+  <div class="actions">${owner?`<button class="btn ghost sm" data-act="bxEdit" data-id="${b.id}">✏️ 수정</button>`:`<button class="btn pink sm" data-act="bxOpen" data-id="${b.id}" ${!tot||m.coins<b.price?"disabled":""}>${!tot?"준비 중":m.coins<b.price?"코인 부족":"🎁 사서 열기"}</button>`}</div></div>`; }
+function boxSheet(id){ const b=id?(state.boxes||[]).find(x=>x.id===id):null; const em=b?.emoji||"🎁";
+  openSheet(`<h3>${b?"랜덤 상자 수정":"랜덤 상자 만들기"}</h3>
+  <div class="field"><label>아이콘</label><div class="emojis" id="emPick">${["🎁","📦","🧰","🪄","🎀","🧧",...SHOP_EMOJI.slice(0,8)].map(e=>`<button type="button" data-act="pickEmoji" data-e="${e}" class="${e===em?"on":""}" aria-label="${e}">${e}</button>`).join("")}</div><input type="hidden" id="gEmoji" value="${em}"></div>
+  <div class="field"><label for="bxName">이름</label><input id="bxName" maxlength="30" value="${esc(b?.name||"")}" placeholder="예: 반짝 상자"></div>
+  <div class="field"><label for="bxDesc">설명 (선택)</label><input id="bxDesc" maxlength="100" value="${esc(b?.desc||"")}"></div>
+  <div class="field"><label for="bxPrice">1개 가격 (코인)</label><input id="bxPrice" type="number" min="0" value="${b?.price??15}" inputmode="numeric" style="max-width:140px"></div>
+  <div class="field"><label>내용물 · 숫자가 확률 <span id="bxTot" style="font-weight:400;color:var(--muted)"></span></label><div id="bxPool">${(b?.pool||[]).map(rwRow).join("")||rwRow(null)}</div><button type="button" class="btn ghost sm" data-act="bxRowAdd">＋ 내용물 추가</button><p class="hint">합이 100이면 그대로 %예요. 당첨품은 인벤토리 ‘받을 것’에 쌓이고, 지급받기를 눌러야 쓸 수 있어요.</p></div>
+  <div class="actions"><button class="btn pink" data-act="bxSave" data-id="${b?.id||""}">${b?"저장":"만들기"}</button>${b?`<button class="btn ghost" data-act="bxDel" data-id="${b.id}">삭제</button>`:""}${closeBtn}</div>`);
+  rwWire("#bxPool","#bxTot","bxRowAdd"); }
+function openBoxFx(b,g,done){ $("#modalSlot").innerHTML=`<div class="wheelov boxov" role="dialog" aria-modal="true"><h3>${esc(b.name)}</h3><div class="bx" id="bxEmo">${esc(b.emoji||"🎁")}</div><p style="color:#fff;opacity:.85">상자를 흔들어 볼까요?</p><button class="btn pink" id="bxGo">열기!</button></div>`;
+  $("#bxGo").onclick=()=>{ $("#bxGo").disabled=true; $("#bxGo").textContent="두근두근…"; $("#bxEmo").classList.add("shake"); setTimeout(()=>{ $("#bxEmo").textContent="✨"; setTimeout(()=>{ closeSheet(); done(); },350); },1800); }; }
+/* ---------- 슬롯머신 ---------- */
+function slotCard(sl,m,owner){ const syms=(sl.syms||[]).filter(rwOk), tot=syms.reduce((a,g)=>a+(+g.w||0),0);
+  return `<div class="card gbcard"><div class="order"><div class="pic">${esc(sl.emoji||"🎰")}</div><div class="body"><div class="qt">${esc(sl.name)}</div>${sl.desc?`<div class="meta">${esc(sl.desc)}</div>`:""}<div class="meta">1회 ${coinHTML(sl.price)}${owner?` · 당첨 ${sl.winPct}%${sl.pairCoin?` · 2개 일치 코인 ${sl.pairCoin}`:""}`:""}</div></div></div>
+  <div class="rewards" style="margin-top:8px">${syms.map(g=>`<span class="chip">${esc(g.emoji)}${esc(g.emoji)}${esc(g.emoji)} → ${esc(rwLabel(g))}${owner&&tot?` ${Math.round((+g.w||0)/tot*1000)/10}%`:""}</span>`).join("")||'<span class="chip">아직 그림이 없어요</span>'}</div>
+  <div class="actions">${owner?`<button class="btn ghost sm" data-act="slEdit" data-id="${sl.id}">✏️ 수정</button>`:`<button class="btn pink sm" data-act="slSpin" data-id="${sl.id}" ${syms.length<2||!tot||m.coins<sl.price?"disabled":""}>${syms.length<2||!tot?"준비 중":m.coins<sl.price?"코인 부족":"🎰 당기기"}</button>`}</div></div>`; }
+function slotSheet(id){ const sl=id?(state.slots||[]).find(x=>x.id===id):null; const em=sl?.emoji||"🎰";
+  const row=(g)=>`<div class="cbrow" style="margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:12px"><div class="row-inp" style="margin-bottom:6px"><input class="inp slE" maxlength="2" value="${esc(g?.emoji||"")}" placeholder="🍒" style="max-width:56px"><select class="inp rwK" style="max-width:120px">${WHEEL_KINDS.filter(([k])=>k!=="blank").map(([k,l])=>`<option value="${k}" ${g?.kind===k?"selected":""}>${l}</option>`).join("")}</select><select class="inp rwI" ${g?.kind==="item"||!g?"":"hidden"}>${state.careItems.map(it=>`<option value="${it.id}" ${g?.refId===it.id?"selected":""}>${esc(it.emoji)} ${esc(it.name)}</option>`).join("")}</select><select class="inp rwT" ${g?.kind==="ticket"?"":"hidden"}>${state.packs.map(pk=>`<option value="${pk.id}" ${g?.refId===pk.id?"selected":""}>${esc(pk.name)}</option>`).join("")}</select></div>
+    <div class="row-inp"><label style="font-size:.8rem">개수</label><input class="inp rwN" type="number" min="1" value="${g?.n||1}" inputmode="numeric" style="max-width:70px"><label style="font-size:.8rem">비중</label><input class="inp rwW" type="number" step="any" min="0" value="${g?.w??1}" inputmode="numeric" style="max-width:70px"><span class="pct" style="font-size:.8rem;color:var(--muted);min-width:46px"></span><button type="button" class="btn ghost sm" data-act="cbRowDel">✕</button></div></div>`;
+  openSheet(`<h3>${sl?"슬롯머신 수정":"슬롯머신 만들기"}</h3>
+  <div class="field"><label>아이콘</label><div class="emojis" id="emPick">${["🎰","🍒","💎","🔔","7️⃣","🍀",...SHOP_EMOJI.slice(0,8)].map(e=>`<button type="button" data-act="pickEmoji" data-e="${e}" class="${e===em?"on":""}" aria-label="${e}">${e}</button>`).join("")}</div><input type="hidden" id="gEmoji" value="${em}"></div>
+  <div class="field"><label for="slName">이름</label><input id="slName" maxlength="30" value="${esc(sl?.name||"")}" placeholder="예: 체리 슬롯"></div>
+  <div class="field"><label for="slDesc">설명 (선택)</label><input id="slDesc" maxlength="100" value="${esc(sl?.desc||"")}"></div>
+  <div class="row-inp"><div class="field" style="flex:1"><label for="slPrice">1회 가격</label><input id="slPrice" type="number" min="0" value="${sl?.price??10}" inputmode="numeric"></div><div class="field" style="flex:1"><label for="slWin">3개 일치 확률 (%)</label><input id="slWin" type="number" step="any" min="0" max="100" value="${sl?.winPct??15}" inputmode="numeric"></div><div class="field" style="flex:1"><label for="slPair">2개 일치 코인</label><input id="slPair" type="number" min="0" value="${sl?.pairCoin??0}" inputmode="numeric"></div></div>
+  <div class="field"><label>그림과 상품 · 3개가 같은 그림이면 그 상품 <span id="slTot" style="font-weight:400;color:var(--muted)"></span></label><div id="slSyms">${(sl?.syms||[]).map(row).join("")||row(null)+row(null)+row(null)}</div><button type="button" class="btn ghost sm" data-act="slRowAdd">＋ 그림 추가</button><p class="hint">당첨이 되면 ‘비중’에 따라 어느 그림이 나올지 정해요(비중이 크면 그 상품이 잘 나와요). 그림은 2개 이상 넣어 주세요. 당첨품은 인벤토리 ‘받을 것’에 쌓여요.</p></div>
+  <div class="actions"><button class="btn pink" data-act="slSave" data-id="${sl?.id||""}">${sl?"저장":"만들기"}</button>${sl?`<button class="btn ghost" data-act="slDel" data-id="${sl.id}">삭제</button>`:""}${closeBtn}</div>`);
+  window._slRow=row; rwWire("#slSyms","#slTot","slRowAdd"); }
+function slotFx(sl,reels,win,done){ const syms=(sl.syms||[]).filter(rwOk).map(g=>g.emoji);
+  $("#modalSlot").innerHTML=`<div class="wheelov slotov" role="dialog" aria-modal="true"><h3>${esc(sl.emoji||"🎰")} ${esc(sl.name)}</h3><div class="reels">${reels.map(()=>`<div class="reel">${esc(syms[0]||"❓")}</div>`).join("")}</div><div class="legend">${(sl.syms||[]).filter(rwOk).map(g=>`<span>${esc(g.emoji)}×3 → ${esc(rwLabel(g))}</span>`).join("")}</div><button class="btn pink" id="slGo">당기기!</button></div>`;
+  const R=[...document.querySelectorAll(".slotov .reel")]; $("#slGo").onclick=()=>{ $("#slGo").disabled=true; $("#slGo").textContent="드르륵…"; const timers=R.map((el,i)=>{ el.classList.add("spin"); return setInterval(()=>{ el.textContent=syms[Math.floor(Math.random()*syms.length)]||"❓"; },70); });
+    R.forEach((el,i)=>setTimeout(()=>{ clearInterval(timers[i]); el.classList.remove("spin"); el.textContent=reels[i]; if(i===R.length-1){ if(win) R.forEach(x=>x.classList.add("hit")); setTimeout(()=>{ closeSheet(); done(); },win?900:600); } },1300+i*800)); }; }
+function couponBoxSheet(id){ const b=id?(state.couponBoxes||[]).find(x=>x.id===id):null; const em=b?.emoji||"🎟️";
+  const row=(r,i)=>`<div class="row-inp cbrow" style="margin-bottom:6px"><input class="inp cbE" maxlength="2" value="${esc(r?.emoji||"")}" placeholder="🎫" style="max-width:52px"><input class="inp cbN" maxlength="30" value="${esc(r?.name||"")}" placeholder="예: 편의점 500원권"><input class="inp cbW" type="number" step="any" min="0" value="${r?.w??1}" inputmode="numeric" style="max-width:64px" title="확률"><span class="pct" style="font-size:.75rem;color:var(--muted);min-width:40px"></span><label style="display:flex;align-items:center;gap:4px;font-size:.8rem;white-space:nowrap"><input type="checkbox" class="cbB" ${r?.blank?"checked":""} style="width:auto">꽝</label><button type="button" class="btn ghost sm" data-act="cbRowDel">✕</button></div>`;
+  openSheet(`<h3>${b?"쿠폰 뽑기 수정":"쿠폰 뽑기 만들기"}</h3>
+  <div class="field"><label>아이콘</label><div class="emojis" id="emPick">${SHOP_EMOJI.map(e=>`<button type="button" data-act="pickEmoji" data-e="${e}" class="${e===em?"on":""}" aria-label="${e}">${e}</button>`).join("")}</div><input type="hidden" id="gEmoji" value="${em}"></div>
+  <div class="field"><label for="cbName">이름</label><input id="cbName" maxlength="30" value="${esc(b?.name||"")}" placeholder="예: 편의점 쿠폰 뽑기"></div>
+  <div class="field"><label for="cbDesc">설명 (선택)</label><input id="cbDesc" maxlength="100" value="${esc(b?.desc||"")}" placeholder="예: 뽑은 쿠폰은 주말에 써요"></div>
+  <div class="field"><label for="cbPrice">1회 가격 (코인)</label><input id="cbPrice" type="number" min="0" value="${b?.price??30}" inputmode="numeric" style="max-width:140px"></div>
+  <div class="field"><label>쿠폰 목록 · 이름 옆 숫자가 확률 <span id="cbTot" style="font-weight:400;color:var(--muted)"></span></label><div id="cbPool">${(b?.pool||[]).map(row).join("")||row(null)}</div><button type="button" class="btn ghost sm" data-act="cbRowAdd">＋ 쿠폰 추가</button><p class="hint">합이 100이 되게 적으면 그대로 %예요. 아니면 비율로 계산해요. ‘꽝’을 체크한 줄은 뽑혀도 아무것도 받지 못해요. 뽑은 쿠폰은 인벤토리가 아니라 상점의 ‘내 쿠폰’에 보관되고, ‘사용 요청’을 누르면 관리 탭 주문으로 올라와요.</p></div>
+  <div class="actions"><button class="btn pink" data-act="cbSave" data-id="${b?.id||""}">${b?"저장":"만들기"}</button>${b?`<button class="btn ghost" data-act="cbDel" data-id="${b.id}">삭제</button>`:""}${closeBtn}</div>`);
+  window._cbRow=row;
+  const live=()=>{ const rows=[...document.querySelectorAll("#cbPool .cbrow")], ws=rows.map(r=>Math.max(0,parseFloat(r.querySelector(".cbW").value)||0)), tot=ws.reduce((a,b)=>a+b,0); rows.forEach((r,i)=>r.querySelector(".pct").textContent=tot?`${Math.round(ws[i]/tot*1000)/10}%`:""); const t=$("#cbTot"); if(t) t.textContent=tot?`· 합계 ${Math.round(tot*10)/10}${Math.abs(tot-100)<.01?" ✓":" (비율로 계산)"}`:""; };
+  $("#cbPool").addEventListener("input",live); $("[data-act=cbRowAdd]").addEventListener("click",()=>setTimeout(live,0)); $("#cbPool").addEventListener("click",e=>{ if(e.target.closest("[data-act=cbRowDel]")) setTimeout(live,0); }); live(); }
 function orderCard(o,mode){
   let act="";
   if(mode==="buyer"&&o.status==="delivered") act=`<button class="btn mint sm" data-act="confirmOrder" data-id="${o.id}">받았어요</button>`;
   if(mode==="owner"&&o.status==="requested") act=`<button class="btn pink sm" data-act="deliver" data-id="${o.id}">지급 완료</button><button class="btn ghost sm" data-act="cancelOrder" data-id="${o.id}">취소·환불</button>`;
   const who=mode==="owner"?`${esc(nameOf(o.buyerId))} 님 · `:"";
   return `<div class="card"><div class="order">${picHTML(o.photo,o.emoji)}<div class="body">
-  <div class="qt">${esc(o.name)}</div><div class="meta">${who}${coinHTML(o.price)} · ${fmtTime(o.ts)}</div>
+  <div class="qt">${esc(o.name)}</div><div class="meta">${who}${o.kind==="coupon"?"🎟️ 뽑은 쿠폰 사용":coinHTML(o.price)} · ${fmtTime(o.ts)}</div>
   <div style="margin-top:4px"><span class="status st-${o.status}">${ST[o.status]}</span></div></div></div>
   ${act?`<div class="actions">${act}</div>`:""}</div>`;
 }
+let shopSeg="goods";
 function shopHTML(){
   const m=me(), owner=isOwner(m);
   const items=state.shop.filter(g=>!g.hidden);
   const mine=state.orders.filter(o=>o.buyerId===viewerId&&o.status!=="confirmed"&&o.status!=="cancelled").reverse();
-  const head=(owner?`<p class="hint" style="margin-top:0">＋ 버튼으로 상품을 올려요. 구매 요청은 관리 탭에서 처리해요.</p>`
-    :`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><span>내 코인</span><b style="font-family:var(--head);font-size:1.2rem">${coinHTML(m.coins)}</b></div>`);
+  const nG=(state.wheels||[]).length+(state.boxes||[]).length+(state.slots||[]).length, nC=(state.couponBoxes||[]).length, nP=(m.pending||[]).length, nCp=(m.coupons||[]).filter(c=>c.status!=="used").length;
+  const segs=[["goods","상품"],...(nG||owner?[["gacha",`뽑기${nP?`<span class="dot">${nP}</span>`:""}`]]:[]),...(nC||owner||nCp?[["coupon",`쿠폰${nCp?`<span class="dot">${nCp}</span>`:""}`]]:[])];
+  if(!segs.some(x=>x[0]===shopSeg)) shopSeg="goods";
+  const head=`<div class="shopbar"><div class="seg">${segs.map(([k,l])=>`<button class="${shopSeg===k?"on":""}" data-act="shopSeg" data-k="${k}">${l}</button>`).join("")}</div>${owner?"":`<span class="coinpill">${coinHTML(m.coins)}</span>`}</div>`;
   const grid=items.length?`<div class="shop">${items.map(g=>{
     const out=g.stock!==null&&g.stock<=0;
     return `<div class="goods ${out?"soldout":""}">${picHTML(g.photo,g.emoji)}<div class="gn">${esc(g.name)}</div>
@@ -2707,15 +2879,21 @@ function shopHTML(){
     ${owner?`<div class="actions" style="margin-top:6px"><button class="btn ghost sm" data-act="editGoods" data-id="${g.id}">수정</button></div>`
       :`<button class="btn pink sm" style="margin-top:8px" data-act="buy" data-id="${g.id}" ${out||m.coins<g.price?"disabled":""}>${out?"품절":m.coins<g.price?"코인 부족":"구매하기"}</button>`}</div>`;}).join("")}</div>`
     :`<div class="empty">${owner?"아직 상품이 없어요. ＋ 버튼으로 첫 상품을 올려 보세요.":"아직 상품이 없어요. 방장이 올리면 여기에 보여요."}</div>`;
-  return head+(mine.length?`<h2>내 주문 <span class="count">${mine.length}</span></h2>${mine.map(o=>orderCard(o,"buyer")).join("")}`:"")+`<h2>상품${helpBtn("coin")}</h2>${grid}`;
+  const boxes=state.couponBoxes||[];
+  const cpSec=`${owner?tip("코인을 내고 확률로 쿠폰을 뽑아요. 뽑은 쿠폰은 멤버가 ‘사용 요청’하면 관리 탭 주문으로 와요. ＋ 버튼으로 만들어요."):""}${boxes.map(b=>couponBoxCard(b,m,owner)).join("")||`<div class="empty">${owner?"＋ 버튼으로 쿠폰 뽑기를 만들어 보세요.":"아직 쿠폰 뽑기가 없어요."}</div>`}`;
+  const boxes_=state.boxes||[], slots=state.slots||[], wheels=state.wheels||[];
+  const gaSec=`${owner?tip("돌림판·랜덤 상자·슬롯머신은 코인을 내고 돌려요. 당첨품은 멤버 인벤토리 ‘받을 것’에 쌓이고, 멤버가 직접 지급받기를 눌러요. ＋ 버튼으로 만들어요."):nP?`<button class="card gline" data-act="goBag" data-seg="pending">🎉 <b>받을 것 ${nP}건</b><small>인벤토리에서 지급받기</small><span style="color:var(--muted)">›</span></button>`:""}${[...wheels.map(w=>wheelCard(w,m,owner)),...boxes_.map(b=>boxCard(b,m,owner)),...slots.map(sl=>slotCard(sl,m,owner))].join("")||`<div class="empty">${owner?"＋ 버튼으로 돌림판·랜덤 상자·슬롯머신을 만들어 보세요.":"아직 뽑기가 없어요."}</div>`}`;
+  const goodsSec=(mine.length?`<h2 style="margin-top:4px">내 주문 <span class="count">${mine.length}</span></h2>${mine.map(o=>orderCard(o,"buyer")).join("")}<h2>상품${helpBtn("coin")}</h2>`:"")+grid;
+  return head+(shopSeg==="gacha"?gaSec:shopSeg==="coupon"?(owner?"":couponsMineHTML(m))+cpSec:goodsSec);
 }
 
 /* ---------- bag ---------- */
 function bagHTML(){
   const m=me();
-  const seg=[["tickets","티켓",ticketCount(m)],["items","아이템",0],["album","카드 앨범",0],["growth","성장 앨범",0],["sprout","이벤트 카드",0]].map(([k,l,b])=>`<button class="${bagSeg===k?"on":""}" data-act="bseg" data-k="${k}">${l}${b?`<span class="dot">${b}</span>`:""}</button>`).join("");
+  const seg=[...(pendingGroups(m).length?[["pending","받을 것",(m.pending||[]).length]]:[]),["tickets","티켓",ticketCount(m)],["items","아이템",0],["album","카드 앨범",0],["growth","성장 앨범",0],["sprout","이벤트 카드",0]].map(([k,l,b])=>`<button class="${bagSeg===k?"on":""}" data-act="bseg" data-k="${k}">${l}${b?`<span class="dot">${b}</span>`:""}</button>`).join("");
   let body="";
-  if(bagSeg==="items") body=itemsInvHTML();
+  if(bagSeg==="pending") body=pendingHTML();
+  else if(bagSeg==="items") body=itemsInvHTML();
   else if(bagSeg==="growth") body=growthAlbumHTML();
   else if(bagSeg==="sprout") body=eventAlbumHTML();
   else if(bagSeg==="tickets"){
@@ -4138,10 +4316,10 @@ function addTrust(x,n,why){ if(!x||x.dead) return; x.trust=clamp((x.trust??50)+n
 function careTrust(x,n){ const d=dkey(Date.now()); if(!x.tday||x.tday.day!==d) x.tday={day:d,n:0}; if(x.tday.n>=4) return; x.tday.n+=n; addTrust(x,n); } // 기본 돌보기로는 하루 +4까지
 const dayStart=dk=>{ const [y,m,d]=dk.split("-").map(Number); return new Date(y,m-1,d).getTime(); };
 const RAID_MS=3600000, CONF_MS=2*3600000;
-function raidPlan(dk){ const seed=(roomCode||"local")+"|"+dk; const n=hash(seed+"n")%4, out=[]; for(let i=0;i<n;i++){ const hr=9+hash(seed+"h"+i)%13; const start=dayStart(dk)+hr*3600000+30*60000; out.push({id:`r:${dk}:${i}`,start,until:start+RAID_MS}); } return out; } // 하루 0~3번, 09:30~21:30 사이
-function conflictPlan(dk){ const seed=(roomCode||"local")+"|cf|"+dk; if(hash(seed)%100>=40) return null; const hr=10+hash(seed+"h")%11; const start=dayStart(dk)+hr*3600000; return {id:`c:${dk}`,start,until:start+CONF_MS}; }
+function raidPlan(dk){ const seed=(roomCode||"local")+"|"+dk; const n=hash(seed+"n")%4, out=[]; for(let i=0;i<n;i++){ const hr=13+hash(seed+"h"+i)%9; const start=dayStart(dk)+hr*3600000+30*60000; out.push({id:`r:${dk}:${i}`,start,until:start+RAID_MS}); } return out; } // 하루 0~3번, 13:30~21:30 시작 (밤 11시~낮 1시는 조용히)
+function conflictPlan(dk){ const seed=(roomCode||"local")+"|cf|"+dk; if(hash(seed)%100>=40) return null; const hr=13+hash(seed+"h")%8; const start=dayStart(dk)+hr*3600000; return {id:`c:${dk}`,start,until:start+CONF_MS}; } // 13~20시 시작, 2시간
 const nightKey=ts=>dkey(ts-12*3600000);
-function nightmarePlan(p,c,ts){ if(!c?.nightmare) return null; const nk=nightKey(ts), seed=p.id+"|nm|"+nk; if(hash(seed)%100>=30) return null; const hr=22+hash(seed+"h")%6; return {key:nk,start:dayStart(nk)+hr*3600000,until:dayStart(nk)+30*3600000}; } // 22시~03시 사이 시작, 아침 6시까지
+function nightmarePlan(p,c,ts){ if(!c?.nightmare) return null; const nk=nightKey(ts), seed=p.id+"|nm|"+nk; if(hash(seed)%100>=30) return null; const mn=hash(seed+"h")%55; return {key:nk,start:dayStart(nk)+22*3600000+mn*60000,until:dayStart(nk)+37*3600000}; } // 22:00~22:54 사이 시작, 다음날 13시까지 달래면 돼요
 const candPets=s=>(s.pets||[]).filter(p=>!p.dead&&!p.away&&(s.members||[]).some(m=>m.id===p.ownerId)).sort((a,b)=>(a.bornAt||0)-(b.bornAt||0)||(a.id<b.id?-1:1));
 function pickRaidPet(s,id){ const L=candPets(s); return L.length?L[hash(id)%L.length]:null; }
 function rivalPairs(s){ const L=candPets(s), out=[]; for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const a=L[i], b=L[j]; const ca=s.chars.find(c=>c.id===a.charId), cb=s.chars.find(c=>c.id===b.charId); if(!ca||!cb) continue; if((ca.rivals||[]).includes(cb.id)||(cb.rivals||[]).includes(ca.id)) out.push([a,b]); } return out; }
@@ -4150,7 +4328,7 @@ const activeConflicts=()=>Object.values(state?.conflicts||{}).filter(c=>c.status
 const myConflicts=()=>activeConflicts().filter(c=>c.ownerA===viewerId||c.ownerB===viewerId);
 const nmActive=p=>!!(p.nm&&p.nm.status==="active"&&Date.now()<p.nm.until);
 let healthBusy=false;
-function checkHealth(){ if(!state||!loaded||healthBusy||!me()) return; if(typeof game!=="undefined"&&game) return; const now=Date.now(), dk=dkey(now);
+function checkHealth(){ if(!state||!loaded||healthBusy||!me()||previewMode) return; /* 아티팩트 미리보기에서는 습격·악몽·다툼이 쌓여 터지지 않게 꺼요 */ if(typeof game!=="undefined"&&game) return; const now=Date.now(), dk=dkey(now);
   if(!state.raidSince){ commit(s=>{ if(!s.raidSince) s.raidSince=Date.now(); },{replay:true}); return; } // 이 기능이 켜진 뒤의 일정부터만 봐요
   const since=state.raidSince, todo=[];
   for(const d of [dkey(now-86400000),dk]){
@@ -4166,17 +4344,19 @@ function checkHealth(){ if(!state||!loaded||healthBusy||!me()) return; if(typeof
   try{ commit(s=>{ s.raids=s.raids||{}; s.conflicts=s.conflicts||{}; const t=Date.now();
     for(const o of todo){
       if(o.k==="raidStart"){ if(s.raids[o.r.id]) continue; const x=pickRaidPet(s,o.r.id); if(!x){ s.raids[o.r.id]={id:o.r.id,status:"void",start:o.r.start,until:o.r.until}; continue; }
-        const r={id:o.r.id,petId:x.id,ownerId:x.ownerId,start:o.r.start,until:o.r.until,status:"active"}; s.raids[o.r.id]=r;
-        if(t>=r.until){ raidFail(s,r); continue; }
+        const pushed=!!(s.ntfy&&s.ntfy.on!==false&&s.ntfy.m&&s.ntfy.m[x.ownerId])||x.ownerId===viewerId; // 푸시가 갔거나 주인이 보고 있어야 벌칙이 있어요
+        const r={id:o.r.id,petId:x.id,ownerId:x.ownerId,start:o.r.start,until:o.r.until,status:"active",pushed}; s.raids[o.r.id]=r;
+        if(t>=r.until){ r.status="void"; r.missed=true; x.growth=x.growth||[]; x.growth.unshift({ts:t,kind:"log",text:"습격이 지나갔지만 아무도 몰랐어요 (벌칙 없음)"}); continue; }
         notify(s,x.ownerId,"🐺",`${x.nick}의 집에 습격이 왔어요! ${fmtTime(r.until).slice(-5)}까지 지켜 주세요 (주인만 지킬 수 있어요)`,"p:"+x.id); if(x.ownerId===viewerId&&!replaying) shows.push({k:"raid",p:x,r}); }
       else if(o.k==="raidEnd"){ const r=s.raids[o.id]; if(r&&r.status==="active") raidFail(s,r); }
       else if(o.k==="confStart"){ if(s.conflicts[o.c.id]) continue; const pairs=rivalPairs(s); if(!pairs.length){ s.conflicts[o.c.id]={id:o.c.id,status:"void",start:o.c.start,until:o.c.until}; continue; } const [a,b]=pairs[hash(o.c.id)%pairs.length];
-        const c={id:o.c.id,a:a.id,b:b.id,ownerA:a.ownerId,ownerB:b.ownerId,start:o.c.start,until:o.c.until,status:"active",med:{}}; s.conflicts[o.c.id]=c;
-        if(t>=c.until){ confFail(s,c); continue; }
+        const canPush=mid=>!!(s.ntfy&&s.ntfy.on!==false&&s.ntfy.m&&s.ntfy.m[mid])||mid===viewerId;
+        const c={id:o.c.id,a:a.id,b:b.id,ownerA:a.ownerId,ownerB:b.ownerId,start:o.c.start,until:o.c.until,status:"active",med:{},pushed:{[a.ownerId]:canPush(a.ownerId),[b.ownerId]:canPush(b.ownerId)}}; s.conflicts[o.c.id]=c;
+        if(t>=c.until){ c.status="void"; continue; }
         [...new Set([a.ownerId,b.ownerId])].forEach(mid=>notify(s,mid,"⚡",`${a.nick}와(과) ${b.nick}이(가) 다투고 있어요! ${fmtTime(c.until).slice(-5)}까지 중재해 주세요`,"p:"+(mid===a.ownerId?a.id:b.id))); if((a.ownerId===viewerId||b.ownerId===viewerId)&&!replaying) shows.push({k:"conf",a,b,c}); }
       else if(o.k==="confEnd"){ const c=s.conflicts[o.id]; if(c&&c.status==="active") confFail(s,c); }
       else { const x=s.pets.find(y=>y.id===o.pid); if(!x||x.dead) continue; const P=freshen(x); x.growth=x.growth||[];
-        if(o.k==="nmStart"){ if(x.nm&&x.nm.key===o.nm.key) continue; x.nm={...o.nm,status:"active"}; if(t>=x.nm.until){ nmFail(s,x); continue; } notify(s,x.ownerId,"😢",`${x.nick}이(가) 악몽을 꾸며 울고 있어요. 아침 6시 전에 달래 주세요`,"p:"+x.id); if(!replaying) shows.push({k:"nm",p:x}); }
+        if(o.k==="nmStart"){ if(x.nm&&x.nm.key===o.nm.key) continue; x.nm={...o.nm,status:"active",pushed:!!(s.ntfy&&s.ntfy.on!==false&&s.ntfy.m&&s.ntfy.m[x.ownerId])||x.ownerId===viewerId}; if(t>=x.nm.until){ x.nm.status="void"; continue; } notify(s,x.ownerId,"😢",`${x.nick}이(가) 악몽을 꾸며 울고 있어요. 다음날 오후 1시 전에 달래 주세요`,"p:"+x.id); if(!replaying) shows.push({k:"nm",p:x}); }
         else if(o.k==="nmEnd"){ if(x.nm&&x.nm.status==="active") nmFail(s,x); }
         else if(o.k==="lowClean") x.lowCleanAt=t;
         else if(o.k==="cleanOk") delete x.lowCleanAt;
@@ -4191,19 +4371,20 @@ function checkHealth(){ if(!state||!loaded||healthBusy||!me()) return; if(typeof
   const sh=shows[0]; if(!sh) return;
   setTimeout(()=>{ if(sh.k==="raid") fxOverlay({kind:"fail",title:"습격이에요!",pic:"🐺",name:`${sh.p.nick}의 집이 공격받고 있어요`,sub:`${fmtTime(sh.r.until).slice(-5)}까지 막아내지 못하면 HP -30, 신뢰 -20.\n주인인 나만 지킬 수 있어요.`,rewards:[],btn:"지키러 가기",then:()=>goPet(sh.p.id)});
     else if(sh.k==="conf") fxOverlay({kind:"fail",title:"다툼이에요!",pic:"⚡",name:`${sh.a.nick}와(과) ${sh.b.nick}이(가) 다퉈요`,sub:`${fmtTime(sh.c.until).slice(-5)}까지 두 주인이 모두 중재해야 해요.\n안 하면 둘 사이가 멀어지고 실망해요.`,rewards:[],btn:"말리러 가기",then:()=>goPet(sh.a.ownerId===viewerId?sh.a.id:sh.b.id)});
-    else if(sh.k==="nm") fxOverlay({kind:"fail",title:"악몽…",pic:petPicHTML(sh.p),name:`${sh.p.nick}이(가) 울고 있어요`,sub:"아침 6시 전에 달래 주면 더 가까워져요.\n모르고 지나치면 밤새 울어요.",rewards:[],btn:"달래러 가기",then:()=>goPet(sh.p.id)});
+    else if(sh.k==="nm") fxOverlay({kind:"fail",title:"악몽…",pic:petPicHTML(sh.p),name:`${sh.p.nick}이(가) 울고 있어요`,sub:"다음날 오후 1시 전에 달래 주면 더 가까워져요.\n모르고 지나치면 밤새 울어요.",rewards:[],btn:"달래러 가기",then:()=>goPet(sh.p.id)});
     else if(sh.k==="sick") fxOverlay({kind:"fail",title:"아파요",pic:petPicHTML(sh.p),name:`${sh.p.nick}이(가) 병에 걸렸어요`,sub:"약방의 약을 먹이거나, 깨끗하게 씻겨서 하루를 보내면 나아요.\n그동안 HP가 계속 줄어요.",rewards:[],btn:"보러 가기",then:()=>goPet(sh.p.id)});
     else if(sh.k==="away") fxOverlay({kind:"fail",title:"가출…",pic:petPicHTML(sh.p),name:`${sh.p.nick}이(가) 집을 나갔어요`,sub:"신뢰가 바닥났어요. 선물을 들고 찾아가면 돌아와요.\n돌아오기 전까지는 밥도 못 먹어요.",rewards:[],btn:"찾아가기",then:()=>goPet(sh.p.id)});
     else if(sh.k==="dead") fxOverlay({kind:"fail",title:"작별…",pic:petPicHTML(sh.p),name:`${sh.p.nick}이(가) 떠났어요`,sub:`${sh.p.dead?.cause||""}\n소생 아이템이 있으면 집에서 다시 깨울 수 있어요.`,rewards:[],btn:"알겠어요"}); },80); }
-function raidFail(s,r){ r.status="failed"; const x=s.pets.find(y=>y.id===r.petId); if(!x||x.dead||x.away){ r.status="void"; return; } const P=freshen(x); setPetStats(x,{hp:P.hp-30,mood:P.mood-15}); x.hpCause="습격으로 크게 다쳐서 떠났어요"; addTrust(x,-20,"습격을 혼자 버텼어요… 아무도 안 와 줘서 실망했어요"); notify(s,x.ownerId,"💔",`${x.nick}이(가) 습격을 혼자 버텼어요. HP -30, 신뢰 -20`,"p:"+x.id); }
+function raidFail(s,r){ r.status="failed"; const x=s.pets.find(y=>y.id===r.petId); if(!x||x.dead||x.away){ r.status="void"; return; }
+  if(!r.pushed){ r.status="void"; x.growth=x.growth||[]; x.growth.unshift({ts:Date.now(),kind:"log",text:"습격이 있었지만 알림을 받을 수 없어서 벌칙은 없었어요"}); return; } const P=freshen(x); setPetStats(x,{hp:P.hp-30,mood:P.mood-15}); x.hpCause="습격으로 크게 다쳐서 떠났어요"; addTrust(x,-20,"습격을 혼자 버텼어요… 아무도 안 와 줘서 실망했어요"); notify(s,x.ownerId,"💔",`${x.nick}이(가) 습격을 혼자 버텼어요. HP -30, 신뢰 -20`,"p:"+x.id); }
 function confFail(s,c){ c.status="failed"; const a=s.pets.find(y=>y.id===c.a), b=s.pets.find(y=>y.id===c.b);
   [[a,b,c.ownerA],[b,a,c.ownerB]].forEach(([x,o,own])=>{ if(!x||x.dead) return; const P=freshen(x); x.bond=x.bond||{}; if(o) x.bond[o.id]=Math.max(0,(x.bond[o.id]||0)-5);
-    if(!c.med[own]){ setPetStats(x,{mood:P.mood-10}); addTrust(x,-5,`${o?o.nick:"친구"}와(과) 다퉜는데 아무도 말려 주지 않았어요`); notify(s,own,"💔",`${x.nick}의 다툼을 말려 주지 못했어요. 신뢰 -5, 사이도 멀어졌어요`,"p:"+x.id); }
+    if(!c.med[own]&&(!c.pushed||c.pushed[own])){ setPetStats(x,{mood:P.mood-10}); addTrust(x,-5,`${o?o.nick:"친구"}와(과) 다퉜는데 아무도 말려 주지 않았어요`); notify(s,own,"💔",`${x.nick}의 다툼을 말려 주지 못했어요. 신뢰 -5, 사이도 멀어졌어요`,"p:"+x.id); }
     else { x.growth=x.growth||[]; x.growth.unshift({ts:Date.now(),kind:"log",text:`${o?o.nick:"친구"}와(과)의 다툼이 흐지부지 끝났어요`}); } }); }
-function nmFail(s,x){ x.nm.status="failed"; const P=freshen(x); setPetStats(x,{mood:P.mood-15,hp:P.hp-5}); addTrust(x,-8,"밤새 악몽에 시달렸는데 아무도 와 주지 않았어요"); notify(s,x.ownerId,"💔",`${x.nick}이(가) 밤새 울었어요. 신뢰 -8, HP -5`,"p:"+x.id); }
+function nmFail(s,x){ if(!x.nm.pushed){ x.nm.status="void"; return; } x.nm.status="failed"; const P=freshen(x); setPetStats(x,{mood:P.mood-15,hp:P.hp-5}); addTrust(x,-8,"밤새 악몽에 시달렸는데 아무도 와 주지 않았어요"); notify(s,x.ownerId,"💔",`${x.nick}이(가) 밤새 울었어요. 신뢰 -8, HP -5`,"p:"+x.id); }
 function crisisBars(){ const out=[]; for(const p of alivePets()){ const r=activeRaidOf(p);
     if(r) out.push(`<div class="askbar crisis"><div class="ab-pic">🐺</div><div class="ab-t"><b>${esc(p.nick)}의 집에 습격!</b><small>${fmtTime(r.until).slice(-5)}까지 · 못 막으면 HP -30, 신뢰 -20</small></div><button class="btn pink sm" data-act="defendRaid" data-id="${p.id}">🛡️ 지키기</button></div>`);
-    if(nmActive(p)) out.push(`<div class="askbar crisis"><div class="ab-pic">${petPicHTML(p)}</div><div class="ab-t"><b>${esc(p.nick)}이(가) 악몽을 꾸며 울어요</b><small>아침 6시 전에 달래 주세요 · 신뢰 +4</small></div><button class="btn mint sm" data-act="comfortPet" data-id="${p.id}">🫂 달래기</button></div>`);
+    if(nmActive(p)) out.push(`<div class="askbar crisis"><div class="ab-pic">${petPicHTML(p)}</div><div class="ab-t"><b>${esc(p.nick)}이(가) 악몽을 꾸며 울어요</b><small>다음날 오후 1시 전에 달래 주세요 · 신뢰 +4</small></div><button class="btn mint sm" data-act="comfortPet" data-id="${p.id}">🫂 달래기</button></div>`);
     if(p.sick) out.push(`<div class="askbar crisis"><div class="ab-pic">🤒</div><div class="ab-t"><b>${esc(p.nick)}이(가) 아파요</b><small>약을 먹이거나 청결 60 이상으로 하루 · HP가 계속 줄어요</small></div><button class="btn ghost sm" data-act="goPet" data-id="${p.id}">보기</button></div>`); }
   for(const p of myPets().filter(x=>x.away&&!x.dead)) out.push(`<div class="askbar crisis"><div class="ab-pic">🏚️</div><div class="ab-t"><b>${esc(p.nick)}이(가) 집을 나갔어요</b><small>선물을 들고 찾아가야 돌아와요 · 그동안 밥을 못 먹어요</small></div><button class="btn ghost sm" data-act="goPet" data-id="${p.id}">찾아가기</button></div>`);
   for(const c of myConflicts()){ const a=state.pets.find(x=>x.id===c.a), b=state.pets.find(x=>x.id===c.b); if(!a||!b) continue; const done=c.med[viewerId];
@@ -4211,7 +4392,7 @@ function crisisBars(){ const out=[]; for(const p of alivePets()){ const r=active
   return out.join(""); }
 function petCrisisHTML(p,P){ const r=activeRaidOf(p), [tl,ti]=TRUST_LV(P.trust); let h=`<p class="pb-moodtip ${P.trust>=50?"up":"down"}">${ti} 신뢰 ${tl}${P.trust<20?" · 말도 잘 안 해요. 꾸준히 돌봐 주세요 (0이 되면 가출)":P.trust>=80?" · 토벌 명중 범위가 넓어져요":""}${P.hp<40?` · ❤️ HP가 낮아요 (0이 되면 떠나요)`:""}</p>`;
   if(r) h+=`<div class="pb-warn">🐺 습격 중! ${fmtTime(r.until).slice(-5)}까지 막지 못하면 HP -30, 신뢰 -20<br><button class="btn pink sm" data-act="defendRaid" data-id="${p.id}">🛡️ 지키기</button></div>`;
-  if(nmActive(p)) h+=`<div class="pb-warn">😢 악몽을 꾸며 울고 있어요. 아침 6시 전에 달래 주세요<br><button class="btn mint sm" data-act="comfortPet" data-id="${p.id}">🫂 달래기</button></div>`;
+  if(nmActive(p)) h+=`<div class="pb-warn">😢 악몽을 꾸며 울고 있어요. 다음날 오후 1시 전에 달래 주세요<br><button class="btn mint sm" data-act="comfortPet" data-id="${p.id}">🫂 달래기</button></div>`;
   if(p.sick) h+=`<div class="pb-warn">🤒 병에 걸렸어요 · HP가 계속 줄어요. 약방의 약을 먹이거나 청결 60 이상으로 하루를 지내면 나아요.</div>`;
   for(const c of myConflicts()){ if(c.a!==p.id&&c.b!==p.id) continue; const o=state.pets.find(x=>x.id===(c.a===p.id?c.b:c.a)); h+=`<div class="pb-warn">⚡ ${esc(o?.nick||"친구")}와(과) 다투고 있어요 · ${fmtTime(c.until).slice(-5)}까지 ${c.med[viewerId]?"(내 중재 완료 · 상대 주인을 기다려요)":`<br><button class="btn mint sm" data-act="mediate" data-id="${c.id}">🤝 중재하기</button>`}</div>`; }
   return h; }
@@ -4558,7 +4739,7 @@ function charSheet(id){
   <div class="field"><label>💢 싫어하는 아이템 (주면 싫어하고 효과 반감)</label><div class="prefchips">${state.careItems.filter(it=>["food","wash","gift"].includes(itemType(it))).map(it=>`<label><input type="checkbox" name="hate" value="${it.id}" ${(c?.hate||[]).includes(it.id)?"checked":""}>${esc(it.emoji)} ${esc(it.name)}</label>`).join("")}</div></div>`:'<p class="hint">장터 아이템을 만들면 좋아하는/싫어하는 아이템도 고를 수 있어요.</p>'}<div class="field"><label for="ch_talk">말하기</label><select id="ch_talk"><option value="talk" ${c?.talk!=="mute"?"selected":""}>말을 해요</option><option value="mute" ${c?.talk==="mute"?"selected":""}>말을 못 해요 (소리·의성어만)</option></select></div>
   ${f("speech","말투 (말을 하는 경우)","예: 문장 끝에 ‘~냥’을 붙임")}
   <div class="field"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="ch_hideEmo" ${c?.hideEmo?"checked":""} style="width:auto"> 맵에서 상태 아이콘(💗🍙💨💤) 숨기기</label></div>
-  <div class="field"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="ch_nightmare" ${c?.nightmare?"checked":""} style="width:auto"> 😢 밤에 악몽을 꾸고 울 수 있어요 (주인이 아침 전에 달래 줘야 해요)</label></div>
+  <div class="field"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="ch_nightmare" ${c?.nightmare?"checked":""} style="width:auto"> 😢 밤에 악몽을 꾸고 울 수 있어요 (밤 10시쯤 시작, 다음날 오후 1시 전에 주인이 달래 줘야 해요)</label></div>
   ${state.chars.filter(x=>!c||x.id!==c.id).length?`<div class="field"><label>⚡ 다툼이 생길 수 있는 캐릭터 (관계상 갈등해도 되는 상대만)</label><div class="prefchips">${state.chars.filter(x=>!c||x.id!==c.id).map(x=>`<label><input type="checkbox" name="rival" value="${x.id}" ${(c?.rivals||[]).includes(x.id)?"checked":""}>${esc(x.name)}</label>`).join("")}</div><p class="hint">체크한 상대와만 가족 전체 하루 최대 1번 다툼 이벤트가 생겨요. 한쪽만 체크해도 돼요. 아무도 체크하지 않으면 다툼은 일어나지 않아요.</p></div>`:""}
   <div class="field"><label for="ch_sounds">자주 내는 소리·말버릇 (쉼표로 구분)</label><input id="ch_sounds" maxlength="200" value="${esc(c?.sounds||"")}" placeholder="예: 야하!, 우라?, 하…, 프르르"><p class="hint">말풍선에 이 중에서 골라서 띄우고, AI 이야기에도 그대로 써요.</p></div>
   <p class="hint">집 그림은 저장한 뒤 목록의 ‘집’ 버튼으로 넣어요.</p>
@@ -4735,7 +4916,7 @@ function settingsHTML(){
   const m=me(), owner=isOwner(m);
   const meHTML=`<h2 style="margin-top:8px">내 닉네임</h2>
     <div class="row-inp"><input id="nickIn" class="inp" maxlength="12" value="${esc(m.name)}" aria-label="닉네임"><button class="btn sm" data-act="saveNick">저장</button></div>
-    <div class="actions"><button class="btn ghost sm" data-act="ledger" data-id="${m.id}">🪙 내 코인 내역</button><button class="btn ghost sm" data-act="pinSheet">🔒 비밀번호 바꾸기</button>${isOwner(m)&&m.id===loginId?`<button class="btn ghost sm" data-act="recovNew">🔑 복구 코드 ${m.recov?"새로 만들기":"만들기"}</button>`:""}</div>
+    <div class="actions"><button class="btn ghost sm" data-act="ledger" data-id="${m.id}">🪙 내 코인 내역</button><button class="btn ghost sm" data-act="pinSheet">🔒 비밀번호 바꾸기</button><button class="btn ghost sm" data-act="${tipsOn?"tipsOff":"tipsOn"}">${tipsOn?"💬 안내 문구 숨기기":"💬 안내 문구 보이기"}</button>${isOwner(m)&&m.id===loginId?`<button class="btn ghost sm" data-act="recovNew">🔑 복구 코드 ${m.recov?"새로 만들기":"만들기"}</button>`:""}</div>
     ${isOwner(m)&&m.id===loginId&&!m.recov?'<p class="hint">복구 코드를 만들어 두면 비밀번호를 잊어도 다시 들어올 수 있어요.</p>':""}
     ${myTitlesHTML(m)}
     ${backend==="fb"?`<div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><b style="font-family:var(--head)">🏠 방 코드</b><div class="codebox" style="font-size:1.15rem;padding:8px;margin-top:6px">${roomPretty(roomCode)}</div><p class="hint" style="margin:6px 0 0">가족이 이 코드로 같은 방에 들어와요. 다른 사람에게는 알려 주지 마세요.</p></div><div class="actions" style="margin:0;flex-direction:column"><button class="btn ghost sm" data-act="roomCopy">복사</button><button class="btn ghost sm" data-act="roomLeave">다른 방으로</button></div></div>`:""}
@@ -5327,7 +5508,9 @@ const acts={
       if(Q.creatorId) notify(s,Q.creatorId,"🗑️",`${who} 님이 ‘${Q.title}’ 퀘스트를 내렸어요`,"q:"+Q.id);
       if(Q.assigneeId&&Q.assigneeId!==Q.creatorId) notify(s,Q.assigneeId,"🗑️",`하던 퀘스트 ‘${Q.title}’을(를) ${who} 님이 내렸어요`,"q:"+Q.id);
       s.quests.splice(i,1); },{replay:true,reason:"방장이 퀘스트를 내려서 환불"});
-    if(ph) dropPhotos([ph]); toast("퀘스트를 내렸어요."); },
+    if(ph) dropPhotos([ph]); toast("퀘스트를 내렸어요.");
+    const rep_=q.repeatId&&(state.repeats||[]).find(r=>r.id===q.repeatId);
+    if(rep_&&await ask(`이 퀘스트는 반복 설정 ‘${rep_.title}’에서 ${rep_.freq==="daily"?"매일":"매주"} 다시 올라와요. 반복 설정도 지울까요?`,"반복도 지우기")) commit(s=>{ s.repeats=s.repeats.filter(r=>r.id!==rep_.id); }); },
   qeSave(el){ const qid=el.dataset.id, q=state.quests.find(x=>x.id===qid), who=viewerId; if(!q||q.creatorId!==who) return;
     const owner=isOwner(member(q.creatorId)), m=me();
     const title=$("#eTitle").value.trim(); if(!title) return toast("퀘스트 이름을 입력해 주세요.");
@@ -5387,7 +5570,14 @@ const acts={
   goQuestOpen(el){ tab="quests"; questSeg="open"; render(); window.scrollTo(0,0); const id=el.dataset.id; setTimeout(()=>{ const b=document.querySelector(`[data-act="steal"][data-id="${id}"]`); if(b){ b.scrollIntoView({behavior:"smooth",block:"center"}); const c=b.closest(".card"); if(c){ c.classList.add("qflash"); setTimeout(()=>c.classList.remove("qflash"),2500); } } },80); },
   /* gacha */
   bseg(el){ bagSeg=el.dataset.k; render(); },
-  goBag(){ tab="bag"; bagSeg="tickets"; render(); },
+  goBag(el){ tab="bag"; bagSeg=el?.dataset?.seg||"tickets"; if(bagSeg==="pending"&&!pendingGroups(me()).length) bagSeg="tickets"; render(); },
+  homeMore(){ homeMore=!homeMore; render(); },
+  tipsOff(){ tipsOn=false; lsSet("fq-tips","0"); render(); toast("안내 문구를 숨겼어요. 설정 → 내 정보에서 다시 켤 수 있어요."); },
+  tipsOn(){ tipsOn=true; lsSet("fq-tips","1"); render(); },
+  qToggle(el){ const id=el.dataset.id; if(qOpen.has(id)) qOpen.delete(id); else qOpen.add(id); render(); },
+  odToggle(){ odShow=!odShow; render(); },
+  shopSeg(el){ shopSeg=el.dataset.k; render(); },
+  newGacha(){ openSheet(`<h3>어떤 뽑기를 만들까요?</h3><div class="actions" style="flex-direction:column;align-items:stretch"><button class="btn block" data-act="whNew">🎡 돌림판 — 칸을 돌려 하나</button><button class="btn block" data-act="bxNew">🎁 랜덤 상자 — 사서 열면 하나</button><button class="btn block" data-act="slNew">🎰 슬롯머신 — 세 칸 일치하면 당첨</button><button class="btn block" data-act="cbNew">🎟️ 쿠폰 뽑기 — 현실 보상 쿠폰</button>${closeBtn}</div>`); },
   openPack(el){
     const pk=packById(el.dataset.id), m=me(); if(!pk||!m) return;
     const n=el.dataset.n==="10"?10:1;
@@ -5440,6 +5630,74 @@ const acts={
     commit(s=>{ const x=s.members.find(y=>y.id===mid); if(x){ x.tickets[pid]=(x.tickets[pid]||0)+1; notify(s,mid,"🎫",`${s.packs.find(p=>p.id===pid)?.name||""} 티켓을 받았어요`); } }); giveTicketSheet(pid); toast(`${nameOf(mid)} 님에게 티켓 1장을 줬어요.`); },
   /* shop */
   newGoods(){ goodsSheet(null); },
+  pdClaim(el){ claimSheet(el.dataset.key); }, pdClaimGo(el){ claimPending(el.dataset.key,Math.max(1,parseInt($("#pdN").value,10)||1)); }, pdClaimAll(el){ claimPending(el.dataset.key,1e9); },
+  bxNew(){ boxSheet(null); }, bxEdit(el){ boxSheet(el.dataset.id); }, bxRowAdd(){ $("#bxPool")?.insertAdjacentHTML("beforeend",rwRow(null)); },
+  bxSave(el){ const name=$("#bxName").value.trim(); if(!name) return toast("이름을 적어 주세요."); const pool=rwRead("#bxPool"); if(!pool.length) return toast("내용물을 한 개 이상 넣어 주세요.");
+    const data={name,desc:$("#bxDesc").value.trim(),emoji:$("#gEmoji").value,price:num("#bxPrice",0),pool}, id=el.dataset.id;
+    commit(s=>{ s.boxes=s.boxes||[]; const b=id&&s.boxes.find(x=>x.id===id); if(b) Object.assign(b,data); else s.boxes.push({id:uid(),...data,createdAt:Date.now()}); }); closeSheet(); toast(id?"저장했어요.":"랜덤 상자를 만들었어요."); },
+  async bxDel(el){ if(!(await ask("이 랜덤 상자를 지울까요?"))) return; commit(s=>{ s.boxes=(s.boxes||[]).filter(x=>x.id!==el.dataset.id); }); closeSheet(); },
+  async bxOpen(el){ const b=(state.boxes||[]).find(x=>x.id===el.dataset.id), m=me(); if(!b||isOwner(m)) return; const pool=(b.pool||[]).filter(rwOk); if(!pool.length) return toast("아직 준비 중이에요."); if(m.coins<b.price) return toast("코인이 부족해요.");
+    if(!(await ask(`코인 ${b.price}개로 ‘${b.name}’을(를) 사서 열까요?`,"열기",false))) return; const who=viewerId, g=rwPick(pool), label=rwLabel(g); let paid=false;
+    commit(s=>{ const mm=s.members.find(x=>x.id===who), bb=(s.boxes||[]).find(x=>x.id===b.id); if(!mm||!bb||mm.coins<bb.price) return; mm.coins-=bb.price; paid=true; addPending(s,mm,g,"box"); if(g.kind!=="blank") notify(s,"owners","🎁",`${mm.name} 님이 ‘${bb.name}’에서 ${label}을(를) 뽑았어요`); },{replay:true,reason:"랜덤 상자"});
+    if(!paid) return toast("그 사이 상황이 바뀌었어요.");
+    openBoxFx(b,g,()=>{ const blank=g.kind==="blank"; fxOverlay({kind:blank?"fail":"clear",title:blank?"텅…":"나왔다!",pic:esc(rwEmoji(g)),name:label,sub:blank?"상자가 비어 있었어요.":"인벤토리 ‘받을 것’에 들어갔어요.\n지급받기를 누르면 쓸 수 있어요.",rewards:[`코인 -${b.price}`,`남은 코인 ${me().coins}`],btn:blank?"다음에…":"좋아요"}); }); },
+  slNew(){ slotSheet(null); }, slEdit(el){ slotSheet(el.dataset.id); }, slRowAdd(){ $("#slSyms")?.insertAdjacentHTML("beforeend",window._slRow(null)); },
+  slSave(el){ const name=$("#slName").value.trim(); if(!name) return toast("이름을 적어 주세요.");
+    const syms=[...document.querySelectorAll("#slSyms .cbrow")].map(r=>{ const kind=r.querySelector(".rwK").value; return {id:uid(),emoji:r.querySelector(".slE").value.trim(),kind,refId:kind==="item"?r.querySelector(".rwI").value:kind==="ticket"?r.querySelector(".rwT").value:null,n:Math.max(1,parseInt(r.querySelector(".rwN").value,10)||1),w:Math.max(0,parseFloat(r.querySelector(".rwW").value)||0)}; }).filter(g=>g.emoji&&g.w>0&&(g.kind==="coin"||g.refId));
+    if(syms.length<2) return toast("그림을 2개 이상 넣어 주세요(이모지·비중 필수)."); if(new Set(syms.map(g=>g.emoji)).size<syms.length) return toast("같은 그림이 두 번 있어요.");
+    const data={name,desc:$("#slDesc").value.trim(),emoji:$("#gEmoji").value,price:num("#slPrice",0),winPct:Math.min(100,Math.max(0,parseFloat($("#slWin").value)||0)),pairCoin:num("#slPair",0),syms}, id=el.dataset.id;
+    commit(s=>{ s.slots=s.slots||[]; const x=id&&s.slots.find(y=>y.id===id); if(x) Object.assign(x,data); else s.slots.push({id:uid(),...data,createdAt:Date.now()}); }); closeSheet(); toast(id?"저장했어요.":"슬롯머신을 만들었어요."); },
+  async slDel(el){ if(!(await ask("이 슬롯머신을 지울까요?"))) return; commit(s=>{ s.slots=(s.slots||[]).filter(x=>x.id!==el.dataset.id); }); closeSheet(); },
+  async slSpin(el){ const sl=(state.slots||[]).find(x=>x.id===el.dataset.id), m=me(); if(!sl||isOwner(m)) return; const syms=(sl.syms||[]).filter(rwOk); if(syms.length<2) return toast("아직 준비 중이에요."); if(m.coins<sl.price) return toast("코인이 부족해요.");
+    if(!(await ask(`코인 ${sl.price}개로 ‘${sl.name}’을(를) 한 번 당길까요?`,"당기기",false))) return; const who=viewerId;
+    const win=Math.random()*100<(sl.winPct||0); let g=null, reels, pair=false;
+    if(win){ g=rwPick(syms); reels=[g.emoji,g.emoji,g.emoji]; }
+    else { const E=syms.map(x=>x.emoji); pair=!!sl.pairCoin&&Math.random()<.35; if(pair&&E.length>=2){ const a=E[Math.floor(Math.random()*E.length)], others=E.filter(x=>x!==a), b=others[Math.floor(Math.random()*others.length)]; reels=[[a,a,b],[a,b,a],[b,a,a]][Math.floor(Math.random()*3)]; } else { reels=[0,0,0].map(()=>E[Math.floor(Math.random()*E.length)]); if(reels[0]===reels[1]&&reels[1]===reels[2]) reels[2]=E.find(x=>x!==reels[0])||reels[2]; if(E.length>=2&&(reels[0]===reels[1]||reels[1]===reels[2]||reels[0]===reels[2])){ const d=E.filter(x=>x!==reels[0]&&x!==reels[1]&&x!==reels[2]); if(d.length) reels[2]=d[0]; } } }
+    let paid=false;
+    commit(s=>{ const mm=s.members.find(x=>x.id===who), ss=(s.slots||[]).find(x=>x.id===sl.id); if(!mm||!ss||mm.coins<ss.price) return; mm.coins-=ss.price; paid=true;
+      if(win){ addPending(s,mm,g,"slot"); notify(s,"owners","🎰",`${mm.name} 님이 ‘${ss.name}’에서 ${g.emoji}${g.emoji}${g.emoji} 당첨! ${rwLabel(g)}`); } else if(pair) addPending(s,mm,{kind:"coin",n:ss.pairCoin},"slot"); },{replay:true,reason:"슬롯머신"});
+    if(!paid) return toast("그 사이 상황이 바뀌었어요.");
+    slotFx(sl,reels,win,()=>{ fxOverlay({kind:win?"clear":"fail",title:win?"잭팟!":pair?"아깝다!":"꽝…",pic:win?esc(rwEmoji(g)):esc(reels.join("")),name:win?rwLabel(g):pair?`2개 일치 · 코인 ${sl.pairCoin}`:"다음 기회에",sub:win||pair?"인벤토리 ‘받을 것’에 들어갔어요.\n지급받기를 누르면 쓸 수 있어요.":"세 칸이 같아야 당첨이에요.",rewards:[`코인 -${sl.price}`,`남은 코인 ${me().coins}`],btn:win?"좋아요":"다음에…"}); }); },
+  whNew(){ wheelSheet(null); }, whEdit(el){ wheelSheet(el.dataset.id); },
+  whRowAdd(){ $("#whSegs")?.insertAdjacentHTML("beforeend",window._whRow(null)); },
+  whSave(el){ const name=$("#whName").value.trim(); if(!name) return toast("이름을 적어 주세요.");
+    const segs=[...document.querySelectorAll("#whSegs .cbrow")].map(r=>{ const kind=r.querySelector(".whK").value; return {id:uid(),kind,refId:kind==="item"?r.querySelector(".whI").value:kind==="ticket"?r.querySelector(".whT").value:null,n:Math.max(1,parseInt(r.querySelector(".whN").value,10)||1),w:Math.max(0,parseFloat(r.querySelector(".whW").value)||0)}; }).filter(g=>g.w>0&&(g.kind==="blank"||g.kind==="coin"||g.refId));
+    if(!segs.length) return toast("칸을 한 개 이상 넣고 가중치를 1 이상으로 해 주세요.");
+    const data={name,desc:$("#whDesc").value.trim(),emoji:$("#gEmoji").value,price:num("#whPrice",0),segs}, id=el.dataset.id;
+    commit(s=>{ s.wheels=s.wheels||[]; const w=id&&s.wheels.find(x=>x.id===id); if(w) Object.assign(w,data); else s.wheels.push({id:uid(),...data,createdAt:Date.now()}); });
+    closeSheet(); toast(id?"저장했어요.":"돌림판을 만들었어요."); },
+  async whDel(el){ if(!(await ask("이 돌림판을 지울까요?"))) return; commit(s=>{ s.wheels=(s.wheels||[]).filter(x=>x.id!==el.dataset.id); }); closeSheet(); },
+  async whSpin(el){ const w=(state.wheels||[]).find(x=>x.id===el.dataset.id), m=me(); if(!w||isOwner(m)) return; const segs=(w.segs||[]).filter(wheelOk), tot=segs.reduce((a,g)=>a+(+g.w||0),0); if(!tot) return toast("아직 준비 중이에요."); if(m.coins<w.price) return toast("코인이 부족해요.");
+    if(!(await ask(`코인 ${w.price}개로 ‘${w.name}’을(를) 한 번 돌릴까요?`,"돌리기",false))) return;
+    const who=viewerId; let idx=segs.length-1, r=Math.random()*tot; for(let i=0;i<segs.length;i++){ r-=(+segs[i].w||0); if(r<0){ idx=i; break; } } const g=segs[idx], label=wheelSegLabel(g);
+    let paid=false;
+    commit(s=>{ const mm=s.members.find(x=>x.id===who), ww=(s.wheels||[]).find(x=>x.id===w.id); if(!mm||!ww||mm.coins<ww.price) return; mm.coins-=ww.price; paid=true;
+      addPending(s,mm,g,"wheel");
+      if(g.kind!=="blank") notify(s,"owners","🎡",`${mm.name} 님이 ‘${ww.name}’에서 ${label}을(를) 뽑았어요`); },{replay:true,reason:"돌림판"});
+    if(!paid) return toast("그 사이 상황이 바뀌었어요.");
+    spinWheel(w,idx,()=>{ const blank=g.kind==="blank"; fxOverlay({kind:blank?"fail":"clear",title:blank?"꽝…":"당첨!",pic:esc(wheelSegEmoji(g)),name:label,sub:blank?"아쉽지만 이번엔 꽝이에요.":"인벤토리 ‘받을 것’에 들어갔어요.\n지급받기를 누르면 쓸 수 있어요.",rewards:[`코인 -${w.price}`,`남은 코인 ${me().coins}`],btn:blank?"다음에…":"좋아요"}); }); },
+  cbNew(){ couponBoxSheet(null); }, cbEdit(el){ couponBoxSheet(el.dataset.id); },
+  cbRowAdd(){ $("#cbPool")?.insertAdjacentHTML("beforeend",window._cbRow(null)); }, cbRowDel(el){ el.closest(".cbrow")?.remove(); },
+  cbSave(el){ const name=$("#cbName").value.trim(); if(!name) return toast("이름을 적어 주세요.");
+    const pool=[...document.querySelectorAll("#cbPool .cbrow")].map(r=>({id:uid(),emoji:r.querySelector(".cbE").value.trim(),name:r.querySelector(".cbN").value.trim(),w:Math.max(0,parseFloat(r.querySelector(".cbW").value)||0),blank:r.querySelector(".cbB").checked})).filter(r=>r.name&&r.w>0);
+    if(!pool.length) return toast("쿠폰을 한 줄 이상 적고 가중치를 1 이상으로 해 주세요.");
+    const data={name,desc:$("#cbDesc").value.trim(),emoji:$("#gEmoji").value,price:num("#cbPrice",0),pool}, id=el.dataset.id;
+    commit(s=>{ s.couponBoxes=s.couponBoxes||[]; const b=id&&s.couponBoxes.find(x=>x.id===id); if(b) Object.assign(b,data); else s.couponBoxes.push({id:uid(),...data,createdAt:Date.now()}); });
+    closeSheet(); toast(id?"저장했어요.":"쿠폰 뽑기를 만들었어요."); },
+  async cbDel(el){ if(!(await ask("이 쿠폰 뽑기를 지울까요? 이미 뽑은 쿠폰은 남아요."))) return; commit(s=>{ s.couponBoxes=(s.couponBoxes||[]).filter(x=>x.id!==el.dataset.id); }); closeSheet(); },
+  async cbDraw(el){ const box=(state.couponBoxes||[]).find(x=>x.id===el.dataset.id), m=me(); if(!box||isOwner(m)) return; const tot=(box.pool||[]).reduce((a,r)=>a+(+r.w||0),0); if(!tot) return toast("아직 준비 중이에요."); if(m.coins<box.price) return toast("코인이 부족해요.");
+    if(!(await ask(`코인 ${box.price}개로 ‘${box.name}’을(를) 한 번 뽑을까요?`,"뽑기",false))) return;
+    const who=viewerId; let got=null; // 결과는 누를 때 한 번만 정하고, 저장이 다시 돌아도 바뀌지 않게
+    let r=Math.random()*tot; for(const row of box.pool){ r-=(+row.w||0); if(r<0){ got=row; break; } } got=got||box.pool[box.pool.length-1];
+    const cid=uid(), ts=Date.now();
+    commit(s=>{ const mm=s.members.find(x=>x.id===who), bb=(s.couponBoxes||[]).find(x=>x.id===box.id); if(!mm||!bb||mm.coins<bb.price) return; mm.coins-=bb.price;
+      if(!got.blank){ mm.coupons=mm.coupons||[]; mm.coupons.push({id:cid,boxId:bb.id,rowId:got.id,name:got.name,emoji:got.emoji||bb.emoji||"🎟️",ts,status:"held"}); notify(s,"owners","🎟️",`${mm.name} 님이 ‘${bb.name}’에서 ‘${got.name}’을(를) 뽑았어요`); } },{replay:true,reason:"쿠폰 뽑기"});
+    fxOverlay({kind:got.blank?"fail":"clear",title:got.blank?"꽝…":"당첨!",pic:esc(got.emoji||box.emoji||"🎟️"),name:got.name,sub:got.blank?"아쉽지만 이번엔 꽝이에요.\n다음엔 좋은 게 나올 거예요.":"‘내 쿠폰’에 보관됐어요.\n쓰고 싶을 때 ‘사용 요청’을 누르면 방장에게 전달돼요.",rewards:[`코인 -${box.price}`,`남은 코인 ${me().coins}`],btn:got.blank?"다음에…":"좋아요"}); },
+  async cpUse(el){ const m=me(), c=(m.coupons||[]).find(x=>x.id===el.dataset.id); if(!c||c.status!=="held") return;
+    if(!(await ask(`‘${c.name}’ 쿠폰을 지금 쓸까요? 방장에게 지급 요청이 가요.`,"사용 요청",false))) return; const who=viewerId;
+    commit(s=>{ const mm=s.members.find(x=>x.id===who), cc=(mm?.coupons||[]).find(x=>x.id===c.id); if(!cc||cc.status!=="held") return; cc.status="requested";
+      s.orders.push({id:uid(),kind:"coupon",couponId:cc.id,itemId:null,name:`[쿠폰] ${cc.name}`,emoji:cc.emoji,photo:null,price:0,qty:1,buyerId:who,status:"requested",ts:Date.now()}); notify(s,"owners","🎟️",`${mm.name} 님이 쿠폰 ‘${cc.name}’ 사용을 요청했어요. 지급해 주세요`); });
+    toast("방장에게 요청했어요. 받으면 ‘받았어요’를 눌러 주세요."); },
   editGoods(el){ goodsSheet(el.dataset.id); },
   pickEmoji(el){ document.querySelectorAll("#emPick button").forEach(b=>b.classList.toggle("on",b===el)); $("#gEmoji").value=el.dataset.e; },
   async saveGoods(el){
@@ -5489,11 +5747,11 @@ const acts={
     fxOverlay({kind:"buy",title:"구매 완료!",pic,name:g.name+(n>1?` ×${n}`:""),sub,rewards:[`코인 -${g.price*n}`,`남은 코인 ${me().coins}`],btn:"좋아요"}); setTimeout(flushPetLv,60);
   },
   buyNStep(el){ const inp=$("#buyN"); if(!inp) return; inp.value=(parseInt(inp.value,10)||1)+parseInt(el.dataset.d,10); if(inp._upd) inp._upd(); },
-  deliver(el){ commit(s=>{const o=s.orders.find(x=>x.id===el.dataset.id); if(o&&o.status==="requested"){o.status="delivered";o.deliveredAt=Date.now(); notify(s,o.buyerId,"🎁",`‘${o.name}’이(가) 지급됐어요. 받았으면 ‘받았어요’를 눌러 주세요`);}}); toast("지급 완료로 바꿨어요. 구매자가 확정하면 끝나요."); },
+  deliver(el){ commit(s=>{const o=s.orders.find(x=>x.id===el.dataset.id); if(o&&o.status==="requested"){o.status="delivered";o.deliveredAt=Date.now(); cpSync(s,o,"delivered"); notify(s,o.buyerId,"🎁",`‘${o.name}’이(가) 지급됐어요. 받았으면 ‘받았어요’를 눌러 주세요`);}}); toast("지급 완료로 바꿨어요. 구매자가 확정하면 끝나요."); },
   async cancelOrder(el){ if(!(await ask("이 주문을 취소하고 코인을 돌려줄까요?"))) return;
-    commit(s=>{const o=s.orders.find(x=>x.id===el.dataset.id); if(!o||o.status!=="requested") return; o.status="cancelled";
+    commit(s=>{const o=s.orders.find(x=>x.id===el.dataset.id); if(!o||o.status!=="requested") return; o.status="cancelled"; cpSync(s,o,"held");
       const b=s.members.find(x=>x.id===o.buyerId); if(b) b.coins+=o.price; const g=s.shop.find(x=>x.id===o.itemId); if(g&&g.stock!==null) g.stock++;}); toast("취소하고 환불했어요."); },
-  confirmOrder(el){ commit(s=>{const o=s.orders.find(x=>x.id===el.dataset.id); if(o&&o.status==="delivered"){o.status="confirmed";o.confirmedAt=Date.now(); notify(s,"owners","✅",`${nameOf(o.buyerId)} 님이 ‘${o.name}’을(를) 받았어요`);}}); toast("거래가 끝났어요."); },
+  confirmOrder(el){ commit(s=>{const o=s.orders.find(x=>x.id===el.dataset.id); if(o&&o.status==="delivered"){o.status="confirmed";o.confirmedAt=Date.now(); cpSync(s,o,"used"); notify(s,"owners","✅",`${nameOf(o.buyerId)} 님이 ‘${o.name}’을(를) 받았어요`);}}); toast("거래가 끝났어요."); },
   /* titles */
   newTitle(){ titleSheet(); },
   editTitle(el){ titleSheet(el.dataset.id); },
