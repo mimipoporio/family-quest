@@ -1917,6 +1917,12 @@ h2 .qhelp{margin-left:2px}
 .pb-moodtip{margin:8px 0 0;font-size:.78rem;color:var(--pb-sub);text-align:center}
 .pb-moodtip.up{color:#C2387A}.pb-moodtip.down{color:#6A7AA0}
 .pwear-b{position:absolute;top:-8px;right:-6px;font-size:1.3rem}
+.wear-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3;filter:none!important;transform-origin:50% 50%;transform:translate(var(--wx,0%),var(--wy,0%)) scale(var(--ws,1)) rotate(var(--wr,0deg))} .wear-img.flip{transform:scaleX(-1) translate(var(--wx,0%),var(--wy,0%)) scale(var(--ws,1)) rotate(var(--wr,0deg))}
+.fitbox{position:relative;width:min(260px,78vw);aspect-ratio:1;margin:8px auto;border-radius:14px;overflow:hidden;touch-action:none;cursor:grab;background:repeating-conic-gradient(var(--field) 0 25%,var(--surface) 0 50%) 0 0/22px 22px;border:1px solid var(--line)}
+.fitbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none} .fitbox .fit-wear{transform-origin:50% 50%;transform:translate(var(--wx,0%),var(--wy,0%)) scale(var(--ws,1)) rotate(var(--wr,0deg))}
+.fitbox .nowear[hidden]{display:none} .fitbox .nowear{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:12px}
+.fitrow{display:grid;grid-template-columns:52px 1fr 44px;gap:8px;align-items:center;font-size:.85rem;margin-top:6px} .fitrow input[type=range]{width:100%} .fitrow output{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+.pbs-face{position:relative} .pbs-face .wear-img{z-index:2} .wear-pv{position:relative;width:96px;height:96px;margin:4px auto 0;border-radius:12px;background:var(--field);display:grid;place-items:center;font-size:3rem;overflow:hidden} .wear-pv img{width:100%;height:100%;object-fit:contain}
 /* AI 연결 */
 .aistat{display:flex;flex-direction:column;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:var(--field)}
 .aistat b{font-family:var(--head);font-weight:400}
@@ -2014,7 +2020,7 @@ let db=null, ref=null, assets=null, offline=false, state=null, loaded=false;
 /* ---------- Firebase (앱용 공유 DB) ----------
    방 코드(8자리)가 곧 가족의 열쇠예요. 모든 데이터는 rooms/<방코드>/ 아래에 저장돼요. */
 const FB_CONFIG={apiKey:"AIzaSyC7PcW2jG32Ebb78UDaEQ2IPyt9MDelAs8",authDomain:"family-quest-ad893.firebaseapp.com",projectId:"family-quest-ad893",storageBucket:"family-quest-ad893.firebasestorage.app",messagingSenderId:"649105509020",appId:"1:649105509020:web:4968ea04c5e6215f1c3b59"};
-const FB_VER="13.0.0"; const APP_VER="v116";
+const FB_VER="13.0.0"; const APP_VER="v120";
 let netFail=false, previewMode=false, netFailMsg=""; let fb=null, fs=null, roomCode=null, gate=false, gateBusy=false, backend="none";
 const roomNorm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const roomValid=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
@@ -2840,6 +2846,25 @@ function slotFx(sl,reels,win,done){ const syms=(sl.syms||[]).filter(rwOk).map(g=
   $("#modalSlot").innerHTML=`<div class="wheelov slotov" role="dialog" aria-modal="true"><h3>${esc(sl.emoji||"🎰")} ${esc(sl.name)}</h3><div class="reels">${reels.map(()=>`<div class="reel">${esc(syms[0]||"❓")}</div>`).join("")}</div><div class="legend">${(sl.syms||[]).filter(rwOk).map(g=>`<span>${esc(g.emoji)}×3 → ${esc(rwLabel(g))}</span>`).join("")}</div><button class="btn pink" id="slGo">당기기!</button></div>`;
   const R=[...document.querySelectorAll(".slotov .reel")]; $("#slGo").onclick=()=>{ $("#slGo").disabled=true; $("#slGo").textContent="드르륵…"; const timers=R.map((el,i)=>{ el.classList.add("spin"); return setInterval(()=>{ el.textContent=syms[Math.floor(Math.random()*syms.length)]||"❓"; },70); });
     R.forEach((el,i)=>setTimeout(()=>{ clearInterval(timers[i]); el.classList.remove("spin"); el.textContent=reels[i]; if(i===R.length-1){ if(win) R.forEach(x=>x.classList.add("hit")); setTimeout(()=>{ closeSheet(); done(); },win?900:600); } },1300+i*800)); }; }
+/* ---------- 테스트 모드: 캐릭터 상태를 직접 만들어 보기 ---------- */
+function testSheet(pid){ if(!testOn()) return toast("관리 탭에서 테스트 모드를 켜 주세요."); const mine=myPets(); if(!mine.length) return toast("내 캐릭터가 없어요."); const p=mine.find(x=>x.id===pid)||mine.find(x=>x.id===selPet)||mine[0], P=petCalc(p), others=state.pets.filter(x=>x.id!==p.id&&!x.dead&&!x.away);
+  const num=(id,l,v,max)=>`<div class="field" style="flex:1;min-width:90px"><label for="${id}">${l}</label><input id="${id}" type="number" min="0" max="${max||100}" value="${v}" inputmode="numeric"></div>`;
+  openSheet(`<h3>🧪 ${esc(p.nick)} 상태 설정</h3><p class="hint" style="margin-top:-6px">테스트 모드에서만 보여요. 실제 데이터가 바뀌니 테스트 캐릭터에만 쓰세요.</p>
+  ${mine.length>1?`<div class="field"><label for="tsPet">캐릭터</label><select id="tsPet" data-act-change="tsPet">${mine.map(x=>`<option value="${x.id}" ${x.id===p.id?"selected":""}>${esc(x.nick)}${x.dead?" (떠남)":x.away?" (가출)":""}</option>`).join("")}</select></div>`:""}
+  <div class="row-inp" style="flex-wrap:wrap">${num("tsH","배부름",P.hunger)}${num("tsC","청결",P.clean)}${num("tsM","기분",P.mood)}${num("tsHp","HP",P.hp)}${num("tsT","신뢰",P.trust)}</div>
+  <div class="actions"><button class="btn pink sm" data-act="tsApply" data-id="${p.id}">수치 적용</button></div>
+  <h2 style="margin-top:12px">상태 만들기</h2><div class="actions" style="flex-wrap:wrap">
+    <button class="btn ghost sm" data-act="tsAway" data-id="${p.id}">${p.away?"🏠 가출 해제":"🏚️ 가출시키기"}</button>
+    <button class="btn ghost sm" data-act="tsSick" data-id="${p.id}">${p.sick?"🌤️ 병 낫게":"🤒 병 걸리게"}</button>
+    <button class="btn ghost sm" data-act="tsRaid" data-id="${p.id}" ${activeRaidOf(p)?"disabled":""}>🐺 지금 습격 (1시간)</button>
+    <button class="btn ghost sm" data-act="tsNm" data-id="${p.id}" ${nmActive(p)?"disabled":""}>😢 지금 악몽</button>
+    <button class="btn ghost sm" data-act="tsDead" data-id="${p.id}">${p.dead?"🕊️ 되살리기(무료)":"🪦 떠나게 하기"}</button>
+  </div>
+  ${others.length?`<div class="row-inp" style="margin-top:8px"><select id="tsOther" class="inp">${others.map(x=>`<option value="${x.id}">${esc(x.nick)} (${esc(nameOf(x.ownerId))})</option>`).join("")}</select><button class="btn ghost sm" data-act="tsConf" data-id="${p.id}">⚡ 다툼 (2시간)</button></div>`:""}
+  <p class="hint">습격·악몽·다툼은 ‘알림이 간 것’으로 표시돼서 시간이 지나면 실제 벌칙이 붙어요. 끝내려면 지키기/달래기/중재하기를 하거나 상태를 되돌리세요.</p>
+  <div class="actions">${closeBtn}</div>`);
+  $("#tsPet")?.addEventListener("change",e=>testSheet(e.target.value)); }
+function tsPet_(s,id){ return s.pets.find(x=>x.id===id); }
 function couponBoxSheet(id){ const b=id?(state.couponBoxes||[]).find(x=>x.id===id):null; const em=b?.emoji||"🎟️";
   const row=(r,i)=>`<div class="row-inp cbrow" style="margin-bottom:6px"><input class="inp cbE" maxlength="2" value="${esc(r?.emoji||"")}" placeholder="🎫" style="max-width:52px"><input class="inp cbN" maxlength="30" value="${esc(r?.name||"")}" placeholder="예: 편의점 500원권"><input class="inp cbW" type="number" step="any" min="0" value="${r?.w??1}" inputmode="numeric" style="max-width:64px" title="확률"><span class="pct" style="font-size:.75rem;color:var(--muted);min-width:40px"></span><label style="display:flex;align-items:center;gap:4px;font-size:.8rem;white-space:nowrap"><input type="checkbox" class="cbB" ${r?.blank?"checked":""} style="width:auto">꽝</label><button type="button" class="btn ghost sm" data-act="cbRowDel">✕</button></div>`;
   openSheet(`<h3>${b?"쿠폰 뽑기 수정":"쿠폰 뽑기 만들기"}</h3>
@@ -3105,7 +3130,7 @@ function defaultLine(P,sleep,c,seed){
 function petHTML(){
   const pets=myPets(), owner=isOwner(me());
   if(!pets.length) return `<h2 style="margin-top:8px">키우기</h2><div class="empty">아직 키우는 캐릭터가 없어요.<br>상점에서 입양권을 사거나, 가챠에서 캐릭터 카드를 뽑으면 키울 수 있어요.${owner?"<br>관리 → 키우기에서 캐릭터를 먼저 등록해 주세요.":""}</div>`;
-  const tb=testOn()?'<div class="banner" style="background:var(--pink-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1">🧪 테스트 모드: 시험·미니게임 횟수 제한과 기다리는 시간이 없어요. 시험 응시료도 무료예요.</span><button class="btn ghost sm" data-act="testLowStats">내 캐릭터 수치 30으로</button></div>':"";
+  const tb=testOn()?'<div class="banner" style="background:var(--pink-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1 1 100%">🧪 테스트 모드: 시험·미니게임 횟수 제한과 기다리는 시간이 없어요. 시험 응시료도 무료예요.</span><button class="btn ghost sm" data-act="testLowStats">내 캐릭터 수치 30으로</button><button class="btn mint sm" data-act="testSheet">🧪 상태 설정</button></div>':"";
   const maps=mapsList(); curMap=((curMap%maps.length)+maps.length)%maps.length; const m=maps[curMap];
   const band=timeBand(), night=band==="밤";
   const here=pets.filter(p=>!p.dead&&!p.away&&petLoc(p)===m.id), graves=pets.filter(p=>p.dead&&m.id==="home:"+p.id), aways=pets.filter(p=>!p.dead&&p.away&&m.id==="home:"+p.id);
@@ -3131,7 +3156,7 @@ function petHTML(){
     const say=sleep?defaultLine(P,sleep,ch_,p.id):thank?(ch_?.talk==="mute"?"💗💗":"고마워! 💗"):ask_?ask_.text:gr?gr.line:(ll&&Date.now()-ll.ts<6*3600000&&lineOk(ch_,ll.line)?ll.line:defaultLine(P,sleep,ch_,p.id));
     const emo=ch_?.hideEmo?"":sleep?"💤":P.hunger<25?"💧":P.clean<20?"💨":P.mood>80?"💗":"";
     return `<button class="walker ${sleep?"sleep":P.hunger<25?"slow":""} ${selPet===p.id?"sel":""}" style="--lane:${(i%3)*26}px;--wd:${-(((Date.now()/1000)+i*5.3)%(P.hunger<25?40:22)).toFixed(2)}s;z-index:${5-i%3}" data-act="petSel" data-id="${p.id}" aria-label="${esc(p.nick)} 선택">
-      <span class="mover">${selPet===p.id||askActive(p)?`<span class="psay ${askActive(p)&&!sleep?"ask":""}">${esc(say||"").replace(/[（(]([^()（）]{2,})[)）]/g,'<small class="tr">($1)</small>')}</span>`:""}${spriteHTML(p,m,sleep)}${p.wear&&careById(p.wear)?`<span class="pwear" aria-hidden="true">${esc(careById(p.wear).emoji)}</span>`:""}<span class="pshadow"></span>${emo?`<span class="pemo">${emo}</span>`:""}<span class="ptag">${esc(p.nick)}</span></span></button>`; }).join("");
+      <span class="mover">${selPet===p.id||askActive(p)?`<span class="psay ${askActive(p)&&!sleep?"ask":""}">${esc(say||"").replace(/[（(]([^()（）]{2,})[)）]/g,'<small class="tr">($1)</small>')}</span>`:""}${spriteHTML(p,m,sleep)}${p.wear&&careById(p.wear)?`<span class="pwear" aria-hidden="true">${isBlob(careById(p.wear).photo)?"":esc(careById(p.wear).emoji)}</span>`:""}<span class="pshadow"></span>${emo?`<span class="pemo">${emo}</span>`:""}<span class="ptag">${esc(p.nick)}</span></span></button>`; }).join("");
   const dots=maps.map((x,i)=>`<i class="${i===curMap?"on":""}"></i>`).join("");
   const stage=`<div class="petstage map-${m.pet?"home":m.id} ${night?"night":band==="저녁"?"eve":""} ${custom?"custom":""}" id="petStage" style="${custom}">
     ${deco}<div class="mapsign">${m.ic} ${esc(m.name)}</div>
@@ -3152,14 +3177,17 @@ function petHTML(){
 const ANIM_SLOTS=[["st_아기","모습: 아기 (Lv.1~4)"],["st_어린이","모습: 어린이 (Lv.5~9)"],["st_어른","모습: 어른 (Lv.10+)"],["walkR","걷기 →"],["walkL","걷기 ←"],["field","들판: 잡초 뽑기"],["guild","의뢰소: 게시판 보기"],["forest","숲: 두리번"],["hunt","토벌터: 싸우기"],["market","장터: 구경"],["ramen","라멘: 먹기"],["exam","시험장: 시험 보기"],["home","집: 쉬기"],["sleep","밤에 잠자기"],["nap","낮잠 재우기"],["eat","밥 먹기"],["bath","씻기"],["patted","쓰다듬 받기"]];
 const ACT_PROPS={exam:'<i class="prop pe1">✏️</i><i class="prop pe2">📄</i>',field:'<i class="prop pf">🌿</i>',guild:'<i class="prop pg1">📋</i><i class="prop pg2">❓</i><i class="prop pg3">❗</i>',forest:'<i class="prop pfo1">🍃</i><i class="prop pfo2">🍄</i>',hunt:'<i class="prop ph1">🗡️</i><i class="prop ph2">💥</i>',market:'<i class="prop pm1">🛍️</i><i class="prop pm2">✨</i>',ramen:'<i class="prop pr1">🍜</i><i class="prop pr2">♨️</i>',home:'<i class="prop pho">🎵</i>'};
 function animImg(c,k){ const id=c?.anim?.[k]; return isBlob(id)?`<img src="${blobURL(id)}" alt="" loading="lazy">`:null; }
+function wearFit(it,p){ const st=p?petCalc(p).stage:null, F=it.fits||{}; return (p&&(F[p.charId+":"+st]||F[p.charId]))||it.fit||{x:0,y:0,s:1,r:0}; }
+const fitStyle=f=>`--wx:${+f.x||0}%;--wy:${+f.y||0}%;--ws:${+f.s||1};--wr:${+f.r||0}deg`;
+function wearImg(p,flip){ const it=p.wear&&careById(p.wear); return it&&isBlob(it.photo)?`<img class="wear-img ${flip?"flip":""}" style="${fitStyle(wearFit(it,p))}" src="${blobURL(it.photo)}" alt="">`:""; }
 function spriteHTML(p,m,sleep){
-  const c=charById(p.charId), base=petPicHTML(p), key=m.pet?"home":m.id;
+  const c=charById(p.charId), base=petPicHTML(p), key=m.pet?"home":m.id, W=wearImg(p,false), WL=wearImg(p,true);
   const wr=animImg(c,"walkR"), wl=animImg(c,"walkL"), act=animImg(c,key);
   const R=wr||(wl?`<span class="flip" style="display:grid;width:100%;height:100%">${wl}</span>`:base);
   const L=wl||(wr?`<span class="flip" style="display:grid;width:100%;height:100%">${wr}</span>`:base);
-  return `<span class="lay wr"><span class="waddle">${R}</span></span><span class="lay wl"><span class="waddle">${L}</span></span>
-    <span class="lay act act-${key} ${act?"custom":""}"><span class="pb">${act||base}</span>${ACT_PROPS[key]||""}</span>
-    <span class="lay sl"><span class="pb">${animImg(c,"sleep")||base}</span></span>`;
+  return `<span class="lay wr"><span class="waddle">${R}${W}</span></span><span class="lay wl"><span class="waddle">${L}${WL}</span></span>
+    <span class="lay act act-${key} ${act?"custom":""}"><span class="pb">${act||base}${W}</span>${ACT_PROPS[key]||""}</span>
+    <span class="lay sl"><span class="pb">${animImg(c,"sleep")||base}${W}</span></span>`;
 }
 function animSheet(cid){
   const c=charById(cid); if(!c) return;
@@ -3175,7 +3203,7 @@ function petPanel(p,m){
   const chips=[...bondChips(p),p.frozen?'<span>🔒 성장 고정</span>':"",...(p.branches||[]).map(b=>`<span>🧭 ${esc(b)}</span>`),...Object.keys(SUBJ).map(k=>`<span>${SUBJ[k].ic} ${SUBJ[k].n} ${studyOf(p,k)}</span>`),...["weed","hunt","sake"].filter(k=>licN(p,k)).map(k=>`<span>📜 ${{weed:"잡초",hunt:"토벌",sake:"술"}[k]} ${licLabel(p,k)}</span>`),c&&!p.nick.startsWith(c.name)?`<span>원래 이름 ${esc(c.name)}</span>`:"",`<span>나를 ‘${esc(p.call||me().name)}’(이)라고 불러요</span>`].filter(Boolean).join("");
   const sv=starveInfo(p), Rl=rules();
   return `<section class="pb-card pb-status" aria-label="${esc(p.nick)} 상태">
-    <div class="pbs-top"><div class="pbs-face">${petPicHTML(p)}${p.wear&&careById(p.wear)?`<span class="pwear-b">${esc(careById(p.wear).emoji)}</span>`:""}</div><div class="pbs-name"><div><b>${esc(p.nick)}</b><span class="pb-lv">Lv.${P.lvl}</span></div><small>📍 ${esc(m.name)} · ${P.stage} · 함께한 지 ${P.days}일</small>${tr.length?`<div class="pbs-tr">${tr.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>`:""}</div>
+    <div class="pbs-top"><div class="pbs-face">${petPicHTML(p)}${wearImg(p,false)}${p.wear&&careById(p.wear)&&!isBlob(careById(p.wear).photo)?`<span class="pwear-b">${esc(careById(p.wear).emoji)}</span>`:""}</div><div class="pbs-name"><div><b>${esc(p.nick)}</b><span class="pb-lv">Lv.${P.lvl}</span></div><small>📍 ${esc(m.name)} · ${P.stage} · 함께한 지 ${P.days}일</small>${tr.length?`<div class="pbs-tr">${tr.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>`:""}</div>
       <button class="pb-pencil" data-act="petRename" aria-label="이름·호칭 바꾸기">✎</button></div>
     <div class="pbs-gauges">${g("🍙","배부름",P.hunger,100,"g-food")}${g("🫧","청결",P.clean,100,"g-clean")}${g("💗","기분",P.mood,100,"g-mood")}${g("🌱",`성장 · ${P.stage}`,P.cur,P.need,"g-grow")}${g("❤️","HP",P.hp,100,"g-hp")}${g("🤝","신뢰",P.trust,100,"g-trust")}</div>
     ${petCrisisHTML(p,P)}
@@ -4334,11 +4362,13 @@ function checkHealth(){ if(!state||!loaded||healthBusy||!me()||previewMode) retu
   for(const d of [dkey(now-86400000),dk]){
     for(const r of raidPlan(d)){ if(r.start<since) continue; const cur=(state.raids||{})[r.id]; if(!cur&&now>=r.start) todo.push({k:"raidStart",r}); else if(cur&&cur.status==="active"&&now>=cur.until) todo.push({k:"raidEnd",id:r.id}); }
     const c=conflictPlan(d); if(c&&c.start>=since){ const cur=(state.conflicts||{})[c.id]; if(!cur&&now>=c.start) todo.push({k:"confStart",c}); else if(cur&&cur.status==="active"&&now>=cur.until) todo.push({k:"confEnd",id:c.id}); } }
+  for(const r of Object.values(state.raids||{})) if(r.status==="active"&&now>=r.until&&!todo.some(o=>o.id===r.id)) todo.push({k:"raidEnd",id:r.id});
+  for(const c of Object.values(state.conflicts||{})) if(c.status==="active"&&now>=c.until&&!todo.some(o=>o.id===c.id)) todo.push({k:"confEnd",id:c.id});
   for(const p of myPets()){ if(p.dead) continue; const c=charById(p.charId), P=petCalc(p);
     if(!p.away){ const nm=nightmarePlan(p,c,now); if(nm&&nm.start>=since&&now>=nm.start&&(!p.nm||p.nm.key!==nm.key)) todo.push({k:"nmStart",pid:p.id,nm});
       if(p.nm&&p.nm.status==="active"&&now>=p.nm.until) todo.push({k:"nmEnd",pid:p.id});
       if(!p.sick){ if(P.clean<15){ if(!p.lowCleanAt) todo.push({k:"lowClean",pid:p.id}); else if(now-p.lowCleanAt>=12*3600000) todo.push({k:"sick",pid:p.id}); } else if(p.lowCleanAt) todo.push({k:"cleanOk",pid:p.id}); }
-      else { if(P.clean>=60){ if(!p.sick.okAt) todo.push({k:"sickOk",pid:p.id}); else if(now-p.sick.okAt>=24*3600000) todo.push({k:"cured",pid:p.id}); } else if(p.sick.okAt) todo.push({k:"sickNotOk",pid:p.id}); } }
+      else { if(P.clean>=60){ if(!p.sick.okAt) todo.push({k:"sickOk",pid:p.id}); else if(now-p.sick.okAt>=24*3600000||(p.sick.washes||0)>=3) todo.push({k:"cured",pid:p.id}); } } }
     if(P.hp<=0) todo.push({k:"hpDead",pid:p.id}); else if(P.trust<=0&&!p.away) todo.push({k:"runaway",pid:p.id}); }
   if(!todo.length) return; healthBusy=true; const shows=[];
   try{ commit(s=>{ s.raids=s.raids||{}; s.conflicts=s.conflicts||{}; const t=Date.now();
@@ -4385,7 +4415,7 @@ function nmFail(s,x){ if(!x.nm.pushed){ x.nm.status="void"; return; } x.nm.statu
 function crisisBars(){ const out=[]; for(const p of alivePets()){ const r=activeRaidOf(p);
     if(r) out.push(`<div class="askbar crisis"><div class="ab-pic">🐺</div><div class="ab-t"><b>${esc(p.nick)}의 집에 습격!</b><small>${fmtTime(r.until).slice(-5)}까지 · 못 막으면 HP -30, 신뢰 -20</small></div><button class="btn pink sm" data-act="defendRaid" data-id="${p.id}">🛡️ 지키기</button></div>`);
     if(nmActive(p)) out.push(`<div class="askbar crisis"><div class="ab-pic">${petPicHTML(p)}</div><div class="ab-t"><b>${esc(p.nick)}이(가) 악몽을 꾸며 울어요</b><small>다음날 오후 1시 전에 달래 주세요 · 신뢰 +4</small></div><button class="btn mint sm" data-act="comfortPet" data-id="${p.id}">🫂 달래기</button></div>`);
-    if(p.sick) out.push(`<div class="askbar crisis"><div class="ab-pic">🤒</div><div class="ab-t"><b>${esc(p.nick)}이(가) 아파요</b><small>약을 먹이거나 청결 60 이상으로 하루 · HP가 계속 줄어요</small></div><button class="btn ghost sm" data-act="goPet" data-id="${p.id}">보기</button></div>`); }
+    if(p.sick) out.push(`<div class="askbar crisis"><div class="ab-pic">🤒</div><div class="ab-t"><b>${esc(p.nick)}이(가) 아파요</b><small>약 먹이기, 또는 씻기기 ${Math.min(3,p.sick.washes||0)}/3번 뒤 청결 60 이상 · HP가 계속 줄어요</small></div><button class="btn ghost sm" data-act="goPet" data-id="${p.id}">보기</button></div>`); }
   for(const p of myPets().filter(x=>x.away&&!x.dead)) out.push(`<div class="askbar crisis"><div class="ab-pic">🏚️</div><div class="ab-t"><b>${esc(p.nick)}이(가) 집을 나갔어요</b><small>선물을 들고 찾아가야 돌아와요 · 그동안 밥을 못 먹어요</small></div><button class="btn ghost sm" data-act="goPet" data-id="${p.id}">찾아가기</button></div>`);
   for(const c of myConflicts()){ const a=state.pets.find(x=>x.id===c.a), b=state.pets.find(x=>x.id===c.b); if(!a||!b) continue; const done=c.med[viewerId];
     out.push(`<div class="askbar crisis"><div class="ab-pic">⚡</div><div class="ab-t"><b>${esc(a.nick)} vs ${esc(b.nick)} 다툼!</b><small>${fmtTime(c.until).slice(-5)}까지 · ${done?"내 중재는 끝났어요. 상대 주인을 기다려요":"두 주인이 모두 중재해야 풀려요"}</small></div>${done?"":`<button class="btn mint sm" data-act="mediate" data-id="${c.id}">🤝 중재하기</button>`}</div>`); }
@@ -4393,7 +4423,7 @@ function crisisBars(){ const out=[]; for(const p of alivePets()){ const r=active
 function petCrisisHTML(p,P){ const r=activeRaidOf(p), [tl,ti]=TRUST_LV(P.trust); let h=`<p class="pb-moodtip ${P.trust>=50?"up":"down"}">${ti} 신뢰 ${tl}${P.trust<20?" · 말도 잘 안 해요. 꾸준히 돌봐 주세요 (0이 되면 가출)":P.trust>=80?" · 토벌 명중 범위가 넓어져요":""}${P.hp<40?` · ❤️ HP가 낮아요 (0이 되면 떠나요)`:""}</p>`;
   if(r) h+=`<div class="pb-warn">🐺 습격 중! ${fmtTime(r.until).slice(-5)}까지 막지 못하면 HP -30, 신뢰 -20<br><button class="btn pink sm" data-act="defendRaid" data-id="${p.id}">🛡️ 지키기</button></div>`;
   if(nmActive(p)) h+=`<div class="pb-warn">😢 악몽을 꾸며 울고 있어요. 다음날 오후 1시 전에 달래 주세요<br><button class="btn mint sm" data-act="comfortPet" data-id="${p.id}">🫂 달래기</button></div>`;
-  if(p.sick) h+=`<div class="pb-warn">🤒 병에 걸렸어요 · HP가 계속 줄어요. 약방의 약을 먹이거나 청결 60 이상으로 하루를 지내면 나아요.</div>`;
+  if(p.sick) h+=`<div class="pb-warn">🤒 병에 걸렸어요 · HP가 계속 줄어요. 약을 먹이거나, 씻기기 ${Math.min(3,p.sick.washes||0)}/3번 (또는 청결 60 이상으로 하루) 뒤 청결이 60 이상이면 나아요.</div>`;
   for(const c of myConflicts()){ if(c.a!==p.id&&c.b!==p.id) continue; const o=state.pets.find(x=>x.id===(c.a===p.id?c.b:c.a)); h+=`<div class="pb-warn">⚡ ${esc(o?.nick||"친구")}와(과) 다투고 있어요 · ${fmtTime(c.until).slice(-5)}까지 ${c.med[viewerId]?"(내 중재 완료 · 상대 주인을 기다려요)":`<br><button class="btn mint sm" data-act="mediate" data-id="${c.id}">🤝 중재하기</button>`}</div>`; }
   return h; }
 function awayPanel(p){ const m=me(), gifts=state.careItems.filter(it=>itemType(it)==="gift"&&(m.items[it.id]||0)>0);
@@ -4770,11 +4800,24 @@ function shopEditSheet(id){ const sh=id?shops().find(x=>x.id===id):null; const e
   <p class="hint">어느 가게에서 팔지는 ‘키우기 아이템’ 수정 화면에서 고를 수 있어요.${sh&&(sh.types||[]).length?` 따로 정하지 않은 ${sh.types.map(t=>ITEM_TYPES[t]).join("·")}은(는) 이 가게에 나와요.`:""}</p>
   <div class="actions"><button class="btn pink" data-act="shopSave" data-id="${sh?.id||""}">${sh?"저장":"열기"}</button>${sh&&shops().length>1?`<button class="btn ghost" data-act="shopDel" data-id="${sh.id}">가게 닫기</button>`:""}${closeBtn}</div>`); }
 function careSheet(id){
-  const it=id?careById(id):null; const em=it?.emoji||CARE_EMOJI[0], ty=it?itemType(it):"food";
+  const it=id?careById(id):null; pendingPhoto=null; dropPhoto=false; const em=it?.emoji||CARE_EMOJI[0], ty=it?itemType(it):"food";
   openSheet(`<h3>${it?"아이템 수정":"키우기 아이템 등록"}</h3>
   <div class="field"><label for="ci_type">종류</label><select id="ci_type">${Object.entries(ITEM_TYPES).map(([k,l])=>`<option value="${k}" ${ty===k?"selected":""}>${l}${k==="food"?" (밥 먹이기)":k==="wash"?" (씻기기)":k==="revive"?" (떠난 아이 깨우기)":""}</option>`).join("")}</select></div>
   <div class="field"><label>아이콘</label><div class="emojis" id="emPick">${CARE_EMOJI.map(e=>`<button type="button" data-act="pickEmoji" data-e="${e}" class="${e===em?"on":""}" aria-label="${e}">${e}</button>`).join("")}</div><input type="hidden" id="gEmoji" value="${em}"></div>
   <div class="field"><label for="ci_name">이름</label><input id="ci_name" maxlength="20" value="${esc(it?.name||"")}" placeholder="예: 딸기 케이크"></div>
+  <div id="ciWear" ${ty==="wear"?"":"hidden"}>${photoField(it?.photo||null,"배경이 투명한 옷 그림(PNG)을 올리고, 아래에서 캐릭터 위에 직접 맞춰 주세요. 없으면 아이콘이 머리 위에 떠요.")}
+    ${(()=>{ const opts=[]; state.chars.forEach(c=>{ if(isBlob(c.photo)) opts.push([c.id,c.name,c.photo]); ["아기","어린이","어른"].forEach(st=>{ const k=c.anim?.["st_"+st]; if(isBlob(k)) opts.push([c.id+":"+st,`${c.name} · ${st}`,k]); }); });
+      if(!opts.length) return '<p class="hint">그림이 있는 캐릭터가 없어서 입혀 볼 수 없어요. 캐릭터에 그림을 먼저 넣어 주세요.</p>';
+      return `<div class="field"><label>입혀 보기 · 그림을 끌어서 옮기고, 아래 막대로 크기·회전을 맞춰요</label>
+      <div class="row-inp"><select id="fitChar" class="inp">${opts.map(o=>`<option value="${o[0]}" data-pic="${esc(o[2])}">${esc(o[1])}</option>`).join("")}</select><label style="display:flex;gap:6px;align-items:center;font-size:.8rem;white-space:nowrap"><input type="checkbox" id="fitOnly" style="width:auto">이 캐릭터만 따로</label></div>
+      <div class="fitbox" id="fitBox"><img class="fit-base" id="fitBase" src="${blobURL(esc(opts[0][2]))}" alt=""><img class="fit-wear" id="fitWear" src="${it?.photo&&isBlob(it.photo)?blobURL(it.photo):""}" alt="" ${it?.photo&&isBlob(it.photo)?"":"hidden"}><div class="nowear" id="fitNo" ${it?.photo&&isBlob(it.photo)?"hidden":""}>위에서 옷 그림을 고르면 여기에 나타나요</div></div>
+      <div class="fitrow"><span>크기</span><input type="range" id="fitS" min="0.2" max="2.5" step="0.01" value="1"><output id="fitSo">1.00</output></div>
+      <div class="fitrow"><span>좌우</span><input type="range" id="fitX" min="-60" max="60" step="0.5" value="0"><output id="fitXo">0</output></div>
+      <div class="fitrow"><span>상하</span><input type="range" id="fitY" min="-60" max="60" step="0.5" value="0"><output id="fitYo">0</output></div>
+      <div class="fitrow"><span>회전</span><input type="range" id="fitR" min="-45" max="45" step="0.5" value="0"><output id="fitRo">0°</output></div>
+      <div class="actions"><button type="button" class="btn ghost sm" data-act="fitReset">가운데로</button></div>
+      <p class="hint">기본은 모든 캐릭터에 같은 위치로 들어가요. 체형이 다른 캐릭터는 ‘이 캐릭터만 따로’를 켜고 맞추면 그 캐릭터(또는 그 성장 단계)에만 따로 저장돼요.</p></div>`; })()}
+  </div>
   <div id="ciEvent" ${ty==="event"?"":"hidden"} class="field"><label for="ci_event">일어나는 사건</label><textarea id="ci_event" maxlength="400" placeholder="예: 숲에서 반짝이는 보물 지도를 발견하고 모험을 떠난다">${esc(it?.event||"")}</textarea><p class="hint">주면 AI가 이 사건으로 특별한 이야기를 써요.</p></div>
   <div id="ciLock" ${ty==="freeze"?"":"hidden"} class="field"><label for="ci_lock">효과</label><select id="ci_lock"><option value="lock" ${it?.lock!=="unlock"?"selected":""}>성장 멈추기 (지금 모습 그대로)</option><option value="unlock" ${it?.lock==="unlock"?"selected":""}>다시 자라게 하기</option></select></div>
   <p class="hint">수치는 빼기(-)도 넣을 수 있어요. 예: 매운 라면은 배부름 +30, 기분 -10</p>
@@ -4787,7 +4830,26 @@ function careSheet(id){
   <div class="field"><label for="ci_trait">성향 키워드</label><input id="ci_trait" maxlength="8" value="${esc(it?.trait||"")}" placeholder="예: 용기"></div>
   <p class="hint">성향 키워드를 많이 받으면 그 성향이 이야기에 드러나요.</p>
   <div class="actions"><button class="btn pink" data-act="saveCare" data-id="${it?.id||""}">${it?"저장":"등록"}</button>${it?`<button class="btn ghost" data-act="delCare" data-id="${it.id}">삭제</button>`:""}${closeBtn}</div>`);
+  wireFit(it);
 }
+// 옷 맞추기 편집기: fitWork={fit, fits} 를 만지고 저장 때 읽어요
+let fitWork=null, fitKey=null;
+function wireFit(it){ fitWork={fit:{x:0,y:0,s:1,r:0,...(it?.fit||{})},fits:JSON.parse(JSON.stringify(it?.fits||{}))}; const sel=$("#fitChar"); if(!sel) return;
+  const S=$("#fitS"),X=$("#fitX"),Y=$("#fitY"),R=$("#fitR"),W=$("#fitWear"),only=$("#fitOnly");
+  const cur=()=>({x:+X.value,y:+Y.value,s:+S.value,r:+R.value});
+  const paint=()=>{ const f=cur(); W.style.cssText=fitStyle(f); $("#fitSo").textContent=f.s.toFixed(2); $("#fitXo").textContent=f.x; $("#fitYo").textContent=f.y; $("#fitRo").textContent=f.r+"°"; };
+  const store=()=>{ if(!fitKey) return; const f=cur(); if(only.checked) fitWork.fits[fitKey]=f; else { delete fitWork.fits[fitKey]; fitWork.fit=f; } };
+  const load=()=>{ fitKey=sel.value; const base=fitKey.split(":")[0]; const f=fitWork.fits[fitKey]||fitWork.fits[base]||fitWork.fit; only.checked=!!fitWork.fits[fitKey]; S.value=f.s??1; X.value=f.x??0; Y.value=f.y??0; R.value=f.r??0; $("#fitBase").src=blobURL(sel.selectedOptions[0].dataset.pic); paint(); };
+  load();
+  sel.addEventListener("change",()=>{ load(); }); // 바꾸기 전 값은 입력 때마다 store 돼 있어요
+  [S,X,Y,R].forEach(el=>el.addEventListener("input",()=>{ paint(); store(); }));
+  only.addEventListener("change",()=>{ if(!only.checked) delete fitWork.fits[fitKey]; store(); });
+  const box=$("#fitBox"); let drag=null;
+  box.addEventListener("pointerdown",e=>{ if(W.hidden) return; drag={px:e.clientX,py:e.clientY,x:+X.value,y:+Y.value}; box.setPointerCapture(e.pointerId); box.style.cursor="grabbing"; });
+  box.addEventListener("pointermove",e=>{ if(!drag) return; const r=box.getBoundingClientRect(); X.value=Math.max(-60,Math.min(60,drag.x+(e.clientX-drag.px)/r.width*100)).toFixed(1); Y.value=Math.max(-60,Math.min(60,drag.y+(e.clientY-drag.py)/r.height*100)).toFixed(1); paint(); store(); });
+  const up=()=>{ drag=null; box.style.cursor="grab"; }; box.addEventListener("pointerup",up); box.addEventListener("pointercancel",up);
+  $("#gFile")?.addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return; W.src=URL.createObjectURL(f); W.hidden=false; const n=$("#fitNo"); if(n) n.hidden=true; });
+  $("#clrPhoto")?.addEventListener("click",()=>{ W.hidden=true; const n=$("#fitNo"); if(n) n.hidden=false; }); }
 function giveCareSheet(id){ const it=careById(id);
   openSheet(`<h3>${esc(it.emoji)} ${esc(it.name)} 주기</h3>${state.members.map(x=>`<div class="member">${avSmall(x)}<div class="info"><div class="n">${esc(x.name)}</div><div class="s">가진 개수 ${x.items[id]||0}</div></div><button class="btn mint sm" data-act="giveCare" data-id="${id}" data-m="${x.id}">＋1</button></div>`).join("")}<div class="actions">${closeBtn}</div>`); }
 function giveCharSheet(id){ const c=charById(id);
@@ -5630,6 +5692,14 @@ const acts={
     commit(s=>{ const x=s.members.find(y=>y.id===mid); if(x){ x.tickets[pid]=(x.tickets[pid]||0)+1; notify(s,mid,"🎫",`${s.packs.find(p=>p.id===pid)?.name||""} 티켓을 받았어요`); } }); giveTicketSheet(pid); toast(`${nameOf(mid)} 님에게 티켓 1장을 줬어요.`); },
   /* shop */
   newGoods(){ goodsSheet(null); },
+  testSheet(){ testSheet(selPet); },
+  tsApply(el){ const id=el.dataset.id, v={hunger:num("#tsH",50),clean:num("#tsC",50),mood:num("#tsM",50),hp:num("#tsHp",100),trust:num("#tsT",50)}; commit(s=>{ const x=tsPet_(s,id); if(!x) return; freshen(x); setPetStats(x,v); },{replay:true}); testSheet(id); toast("적용했어요."); },
+  tsAway(el){ const id=el.dataset.id; commit(s=>{ const x=tsPet_(s,id); if(!x) return; if(x.away){ delete x.away; x.trust=Math.max(20,x.trust??0); } else { x.away={ts:Date.now(),reason:"테스트로 가출했어요"}; x.trust=0; } },{replay:true}); testSheet(id); },
+  tsSick(el){ const id=el.dataset.id; commit(s=>{ const x=tsPet_(s,id); if(!x) return; const P=freshen(x); if(x.sick) delete x.sick; else { x.sick={ts:Date.now()}; setPetStats(x,{hp:P.hp}); x.hpCause="병이 깊어져서 떠났어요"; } },{replay:true}); testSheet(id); },
+  tsRaid(el){ const id=el.dataset.id, who=viewerId; commit(s=>{ const x=tsPet_(s,id); if(!x||x.dead||x.away) return; s.raids=s.raids||{}; const rid="t:"+uid(), t=Date.now(); s.raids[rid]={id:rid,petId:x.id,ownerId:x.ownerId,start:t,until:t+RAID_MS,status:"active",pushed:true,test:true}; notify(s,x.ownerId,"🐺",`(테스트) ${x.nick}의 집에 습격이 왔어요! ${fmtTime(t+RAID_MS).slice(-5)}까지 지켜 주세요`,"p:"+x.id); },{replay:true}); closeSheet(); goPet(id); },
+  tsNm(el){ const id=el.dataset.id; commit(s=>{ const x=tsPet_(s,id); if(!x||x.dead||x.away) return; const t=Date.now(); x.nm={key:"t:"+uid(),start:t,until:t+3600000*3,status:"active",pushed:true}; notify(s,x.ownerId,"😢",`(테스트) ${x.nick}이(가) 악몽을 꾸며 울고 있어요`,"p:"+x.id); },{replay:true}); closeSheet(); goPet(id); },
+  tsConf(el){ const id=el.dataset.id, oid=$("#tsOther")?.value; if(!oid) return; commit(s=>{ const a=tsPet_(s,id), b=tsPet_(s,oid); if(!a||!b) return; s.conflicts=s.conflicts||{}; const cid="t:"+uid(), t=Date.now(); s.conflicts[cid]={id:cid,a:a.id,b:b.id,ownerA:a.ownerId,ownerB:b.ownerId,start:t,until:t+CONF_MS,status:"active",med:{},pushed:{[a.ownerId]:true,[b.ownerId]:true},test:true}; [...new Set([a.ownerId,b.ownerId])].forEach(mid=>notify(s,mid,"⚡",`(테스트) ${a.nick}와(과) ${b.nick}이(가) 다투고 있어요!`,"p:"+(mid===a.ownerId?a.id:b.id))); },{replay:true}); closeSheet(); goPet(id); },
+  tsDead(el){ const id=el.dataset.id; commit(s=>{ const x=tsPet_(s,id); if(!x) return; if(x.dead){ delete x.dead; delete x.critical; x.hp=60; x.hpAt=Date.now(); freshen(x); setPetStats(x,{hunger:60,clean:60,mood:60}); } else { x.dead={ts:Date.now(),cause:"테스트로 떠났어요"}; delete x.away; delete x.sick; } },{replay:true}); testSheet(id); },
   pdClaim(el){ claimSheet(el.dataset.key); }, pdClaimGo(el){ claimPending(el.dataset.key,Math.max(1,parseInt($("#pdN").value,10)||1)); }, pdClaimAll(el){ claimPending(el.dataset.key,1e9); },
   bxNew(){ boxSheet(null); }, bxEdit(el){ boxSheet(el.dataset.id); }, bxRowAdd(){ $("#bxPool")?.insertAdjacentHTML("beforeend",rwRow(null)); },
   bxSave(el){ const name=$("#bxName").value.trim(); if(!name) return toast("이름을 적어 주세요."); const pool=rwRead("#bxPool"); if(!pool.length) return toast("내용물을 한 개 이상 넣어 주세요.");
@@ -5798,7 +5868,7 @@ const acts={
   async comeBack(el){ const p=state.pets.find(x=>x.id===selPet), it=careById(el.dataset.id), m=me(); if(!p||!p.away||!it||!(m.items[it.id]>0)) return;
     if(!(await ask(`${it.name}을(를) 들고 ${p.nick}을(를) 찾아갈까요?`,"찾아가기",false))) return; const who=viewerId;
     commit(s=>{ const x=s.pets.find(y=>y.id===p.id), mm=s.members.find(y=>y.id===who); if(!x||!x.away||!mm||!(mm.items[it.id]>0)) return; mm.items[it.id]--; if(mm.items[it.id]<=0) delete mm.items[it.id]; const P=freshen(x); delete x.away; x.trust=Math.max(20,x.trust??0); setPetStats(x,{mood:P.mood+10}); x.given[it.id]=(x.given[it.id]||0)+1; x.growth=x.growth||[]; x.growth.unshift({ts:Date.now(),kind:"revive",text:`${it.name}을(를) 받고 집으로 돌아왔어요`}); },{replay:true});
-    fxOverlay({kind:"lv",title:"돌아왔어요",pic:petPicHTML(p),name:`${p.nick}이(가) 집으로 돌아왔어요`,sub:"이번엔 실망시키지 않을게.\n신뢰 20부터 다시 시작해요.",rewards:[],btn:"다행이야"}); },
+    fxOverlay({kind:"lv",title:"돌아왔어요",pic:petPicHTML(p),name:`${p.nick}이(가) 집으로 돌아왔어요`,sub:"이번엔 실망시키지 않을게.\n신뢰 20부터 다시 시작해요.",rewards:[],btn:"다행이야",then:()=>evOnItem(p.id,it.id)}); },
   petSel(el){ const id=el.dataset.id; if(selPet===id){ selPet=null; } else { selPet=id; holdLoc(id); } render(); if(selPet){ markVisit(id); } },
   mapGo(el){ curMap+=parseInt(el.dataset.d,10); selPet=null; render(); },
   petPat(){ const p=state.pets.find(x=>x.id===selPet); if(!p) return; const now=Date.now();
@@ -5810,7 +5880,7 @@ const acts={
     if(petLeft(p,lk)<=0) return toast("오늘은 다 했어요. 내일 또 해 주세요."); closeSheet();
     careFx(k,p,k==="food"?"🍙":"🧼",bonus=>{ const now=Date.now(), who=viewerId;
       commit(s=>{ const x=s.pets.find(y=>y.id===p.id); if(!x||petLeft(x,lk)<=0) return; const P=freshen(x); petInc(x,lk);
-        if(k==="food"){ x.lastFeed=now; setPetStats(x,{hunger:P.hunger+25,mood:P.mood+2+bonus}); } else { x.lastWash=now; setPetStats(x,{clean:P.clean+35,mood:P.mood+2+bonus}); } addGxp(x,1); careTrust(x,1); bump(s,who,k==="food"?"feed":"wash"); fulfillAsk(s,x,k==="food"?"feed":"wash"); },{replay:true});
+        if(k==="food"){ x.lastFeed=now; setPetStats(x,{hunger:P.hunger+25,mood:P.mood+2+bonus}); } else { x.lastWash=now; setPetStats(x,{clean:P.clean+35,mood:P.mood+2+bonus}); if(x.sick){ x.sick.washes=(x.sick.washes||0)+1; if(!x.sick.okAt&&x.clean>=60) x.sick.okAt=now; } } addGxp(x,1); careTrust(x,1); bump(s,who,k==="food"?"feed":"wash"); fulfillAsk(s,x,k==="food"?"feed":"wash"); },{replay:true});
       setTimeout(()=>{ stageFx(p.id,k); petDo(p.id,k==="food"?"eat":"bath"); flushPetLv(); },50); toast((k==="food"?"주먹밥을 먹였어요.":"보송보송하게 씻겼어요.")+(bonus?` 기분 +${bonus} 보너스!`:"")); }); },
   cfSkip(){ if(cfx) cfx.close(0); },
   petGive(el){ const p=state.pets.find(x=>x.id===selPet), it=careById(el.dataset.id), m=me(); if(!p||!it||!(m.items[it.id]>0)) return;
@@ -5819,7 +5889,7 @@ const acts={
     if(ty==="event"){ closeSheet(); return runPetEvent(p.id,it,viewerId); }
     if(ty==="medicine"){ if(!p.sick) return toast(`${p.nick}은(는) 지금 아프지 않아요.`); const who=viewerId;
       commit(s=>{ const x=s.pets.find(y=>y.id===p.id), mm=s.members.find(y=>y.id===who); if(!x||!x.sick||!mm||!(mm.items[it.id]>0)) return; mm.items[it.id]--; if(mm.items[it.id]<=0) delete mm.items[it.id]; const P=freshen(x); delete x.sick; delete x.lowCleanAt; setPetStats(x,{hp:P.hp+20,mood:P.mood+5}); addTrust(x,3,`${it.name}을(를) 먹고 병이 나았어요`); x.given[it.id]=(x.given[it.id]||0)+1; },{replay:true});
-      closeSheet(); setTimeout(()=>stageFx(p.id,"gift",it.emoji),50); return toast(`${it.name}을(를) 먹였어요. 병이 나았어요! HP +20, 신뢰 +3`); }
+      closeSheet(); setTimeout(()=>{ stageFx(p.id,"gift",it.emoji); evOnItem(p.id,it.id); },50); return toast(`${it.name}을(를) 먹였어요. 병이 나았어요! HP +20, 신뢰 +3`); }
     if(ty==="decor"&&(p.furn||[]).length>=FURN_MAX) return toast(`가구는 ${FURN_MAX}개까지 놓을 수 있어요. 먼저 정리해 주세요.`);
     if(ty==="decor"||ty==="wear"){ const who=viewerId;
       commit(s=>{ const x=s.pets.find(y=>y.id===p.id), mm=s.members.find(y=>y.id===who); if(!x||!mm||!(mm.items[it.id]>0)) return; const P=freshen(x);
@@ -6093,10 +6163,16 @@ const acts={
     commit(s=>{ s.chars=s.chars.filter(x=>x.id!==id); s.pets=s.pets.filter(p=>p.charId!==id); s.packs.forEach(pk=>pk.cards.forEach(x=>{ if(x.charId===id) x.charId=null; })); });
     [c?.photo,c?.house,...Object.values(c?.anim||{})].filter(Boolean).forEach(cleanupPhoto); closeSheet(); toast("캐릭터를 지웠어요."); },
   careSheet(el){ careSheet(el.dataset.id||null); },
-  saveCare(el){ const name=$("#ci_name").value.trim(); if(!name) return toast("이름을 입력해 주세요."); const id=el.dataset.id;
+  fitReset(){ ["fitS","fitX","fitY","fitR"].forEach((id,i)=>{ const el=$("#"+id); if(el){ el.value=i===0?1:0; el.dispatchEvent(new Event("input",{bubbles:true})); } }); },
+  async saveCare(el){ const name=$("#ci_name").value.trim(); if(!name) return toast("이름을 입력해 주세요."); const id=el.dataset.id;
     const sn=id=>{ const v=parseInt($(id).value,10); return Number.isFinite(v)?v:0; };
     const data={name,type:$("#ci_type").value,emoji:$("#gEmoji").value,food:sn("#ci_food"),clean:sn("#ci_clean"),mood:sn("#ci_mood"),grow:sn("#ci_grow"),event:$("#ci_event").value.trim(),lock:$("#ci_lock").value,acorn:Math.max(0,sn("#ci_acorn")),shop:$("#ci_shop")?.value||"",trait:$("#ci_trait").value.trim().replace(/[#\s]/g,"").slice(0,8)};
-    commit(s=>{ if(id) Object.assign(s.careItems.find(c=>c.id===id),data); else s.careItems.push({id:uid(),...data}); }); closeSheet(); toast(id?"아이템을 수정했어요.":"아이템을 등록했어요."); },
+    const old=id?careById(id)?.photo||null:null; let ph; try{ ph=await uploadPending(el,id?"저장":"등록"); }catch(e){ return; }
+    if(ph!==undefined) data.photo=ph; if(data.type!=="wear"&&!ph) delete data.photo;
+    if(data.type==="wear"&&fitWork){ data.fit=fitWork.fit; data.fits=fitWork.fits; }
+    commit(s=>{ if(id) Object.assign(s.careItems.find(c=>c.id===id),data); else s.careItems.push({id:uid(),...data}); });
+    if(old&&("photo" in data)&&data.photo!==old) cleanupPhoto(old);
+    pendingPhoto=null; dropPhoto=false; closeSheet(); toast(id?"아이템을 수정했어요.":"아이템을 등록했어요."); },
   async delCare(el){ if(!(await ask("이 아이템을 지울까요? 모두의 인벤토리에서도 사라져요."))) return; const id=el.dataset.id;
     commit(s=>{ s.careItems=s.careItems.filter(c=>c.id!==id); s.members.forEach(m=>{ delete m.items[id]; }); s.quests.forEach(q=>{ if(q.rewardItems?.itemId===id) q.rewardItems=null; }); }); closeSheet(); toast("아이템을 지웠어요."); },
   giveCareSheet(el){ giveCareSheet(el.dataset.id); },
@@ -6194,7 +6270,7 @@ document.addEventListener("change",ev=>{
   if(ev.target.id==="openSort"){ openSort=ev.target.value; render(); }
   if(ev.target.id==="rFreq"){ const d=$("#rDays"); if(d) d.hidden=ev.target.value!=="weekly"; }
   if(ev.target.id==="qRep"){ const d=$("#repDays"), b=$("#dueBox"), t=$("#repTimeBox"); if(d) d.hidden=ev.target.value!=="weekly"; if(b) b.hidden=!!ev.target.value; if(t) t.hidden=!ev.target.value; }
-  if(ev.target.id==="ci_type"){ const v=ev.target.value; const e=$("#ciEvent"), l=$("#ciLock"); if(e) e.hidden=v!=="event"; if(l) l.hidden=v!=="freeze"; }
+  if(ev.target.id==="ci_type"){ const v=ev.target.value; const e=$("#ciEvent"), l=$("#ciLock"), w=$("#ciWear"); if(e) e.hidden=v!=="event"; if(l) l.hidden=v!=="freeze"; if(w) w.hidden=v!=="wear"; }
   if(ev.target.id==="gKind"){ const v=ev.target.value; [["#tkOpts","ticket"],["#ciOpts","care"],["#chOpts","char"]].forEach(([id,k])=>{ const t=$(id); if(t) t.hidden=v!==k; }); }
   if(ev.target.id==="gFiles"&&ev.target.files.length){ const fs_=[...ev.target.files].slice(0,Math.max(0,MAX_PHOTOS-pendingPhotos.length)); if(fs_.length<ev.target.files.length) toast(`사진은 ${MAX_PHOTOS}장까지예요.`);
     Promise.all(fs_.map(f=>shrink(f))).then(bs=>{ pendingPhotos.push(...bs); renderPvs(); }); ev.target.value=""; return; }
